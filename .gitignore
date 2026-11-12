@@ -1,4 +1,28 @@
+# Dependencies
 node_modules/
-*.js
-package*.json
-*.md
+**/node_modules/
+
+# Production build outputs
+dist/
+dist-ssr/
+website/dist/
+website/scratch_gh_pages/
+ae-export
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
