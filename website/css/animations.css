@@ -3,57 +3,9 @@
    GSAP-compatible animation classes
    ═══════════════════════════════════════════ */
 
-/* ═══════ BASE HIDDEN STATES ═══════ */
+/* ═══════ BASE STATES (Visible by default; GSAP animates via fromTo) ═══════ */
 [data-anim] {
-  opacity: 0;
-}
-
-[data-anim="fade-up"] {
-  opacity: 0;
-  transform: translateY(40px);
-}
-
-[data-anim="fade-down"] {
-  opacity: 0;
-  transform: translateY(-40px);
-}
-
-[data-anim="scale-in"] {
-  opacity: 0;
-  transform: scale(0.9);
-}
-
-[data-anim="slide-in"] {
-  opacity: 0;
-  transform: translateX(60px);
-}
-
-[data-anim="split-lines"],
-[data-anim="split-words"] {
-  opacity: 1;
-}
-
-[data-anim="split-lines"] .line,
-[data-anim="split-words"] .word-group,
-[data-anim="split-words"] .word-accent,
-[data-anim="split-words"] .word-highlight {
-  opacity: 0;
-  transform: translateY(100%);
-  display: inline-block;
-}
-
-[data-anim="draw-svg"] {
-  opacity: 0;
-}
-
-[data-anim="card-3d"] {
-  opacity: 0;
-  transform: translateY(50px) rotateX(5deg);
-}
-
-[data-anim="counter"] {
-  opacity: 0;
-  transform: translateY(30px);
+  will-change: transform, opacity;
 }
 
 /* ═══════ ANIMATED STATES (added by GSAP) ═══════ */

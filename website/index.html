@@ -6,36 +6,44 @@
   <title>Econovus — Engineered Packaging Solutions | India's First Carbon-Neutral Packaging</title>
   <meta name="description" content="Econovus delivers sustainable, engineered industrial packaging solutions. Reduce carbon footprint by 93% with India's first carbon-neutral packaging company.">
   <meta name="keywords" content="Econovus, sustainable packaging, industrial packaging, export packaging, carbon neutral, engineered packaging, India">
-  <meta name="theme-color" content="#0e5314">
+  <meta name="theme-color" content="#054610">
   <link rel="icon" type="image/svg+xml" href="./assets/logos/econovus-icon.svg">
 
   <script>
-    // Force scroll to top on page reload to ensure intro plays correctly
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
-    window.addEventListener('beforeunload', function() {
-      window.scrollTo(0, 0);
-    });
   </script>
 
-  <!-- Fonts -->
+  <!-- Fonts: Plus Jakarta Sans, Inter, DM Serif Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="./css/style.css">
   <link rel="stylesheet" href="./css/animations.css">
   <link rel="stylesheet" href="./css/intro-page.css">
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
-<body>
+<body class="page-home">
 
-  <!-- ═══════ INTERACTIVE INTRO GATEWAY ═══════ -->
+  <!-- ═══════ 1. INTERACTIVE INTRO GATEWAY (Logo Animation Preloader -> Draw a Circle -> Full-Screen Logo Portal Fill) ═══════ -->
   <div id="intro-gateway">
-    <!-- Background -->
+    <!-- Phase A: Official Econovus Logo Animation on Load -->
+    <div id="intro-video-stage" class="intro-video-stage">
+      <video
+        id="intro-logo-video"
+        class="intro-logo-video"
+        src="./videos/logo-intro.mp4"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+      ></video>
+    </div>
+
+    <!-- Phase B: Clean Forest "Draw a Circle" Gateway (Zero boxes overlapping text!) -->
     <div class="intro-bg"></div>
     <div class="intro-grain"></div>
     <div class="intro-vignette"></div>
@@ -57,13 +65,15 @@
           <stop offset="100%" style="stop-color: #56891b; stop-opacity: 1" />
         </linearGradient>
         <filter id="intro-glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
       </defs>
+      <circle class="guide-ring-bg" cx="160" cy="160" r="140" />
+      <circle class="guide-ring-progress" cx="160" cy="160" r="140" transform="rotate(-90 160 160)" />
     </svg>
 
     <!-- Start dot beacon -->
@@ -73,570 +83,710 @@
     <div class="intro-prompt">
       <div class="intro-prompt-title">Draw a Circle</div>
       <div class="intro-prompt-subtitle">Unlock the future of packaging</div>
+      <div class="intro-progress-pill" id="intro-progress-pill">0%</div>
     </div>
 
-    <!-- Cinematic Completion Text -->
-    <div class="intro-cinematic-text" style="pointer-events: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 90vw; max-width: 1200px; z-index: 100;">
-      <h2 style="font-family: var(--font-primary); font-size: clamp(40px, 6vw, 84px); font-weight: 300; color: var(--white); line-height: 1.05; letter-spacing: -2px; text-shadow: 0 10px 40px rgba(0,0,0,0.9);">
-        <div style="overflow: hidden; padding-bottom: 10px;">
-          <span class="cinematic-word" style="display: inline-block; opacity: 0; transform: scale(1.5); filter: blur(20px) brightness(4);">India's First</span>
-        </div>
-        <div style="overflow: hidden; padding-bottom: 10px;">
-          <strong id="cinematic-glow-word" class="cinematic-word" style="display: inline-block; font-weight: 900; color: var(--eco-lime); opacity: 0; transform: scale(1.5); filter: blur(20px) brightness(4);">carbon neutral</strong>
-        </div>
-        <div style="overflow: hidden; padding-bottom: 10px;">
-          <span class="cinematic-word" style="display: inline-block; opacity: 0; transform: scale(1.5); filter: blur(20px) brightness(4);">packaging company.</span>
-        </div>
-      </h2>
+    <!-- Phase C: Full-Screen Asset 1.svg Logo Portal Fill on Circle Completion -->
+    <div id="intro-portal-logo" class="intro-portal-logo" aria-hidden="true">
+      <svg id="intro-portal-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 289.17 263.41">
+        <defs>
+          <style>
+            #intro-portal-svg .cls-1 { fill: #0e5314; }
+            #intro-portal-svg .cls-2 { fill: #27651a; }
+            #intro-portal-svg .cls-3 { fill: #a4bb12; }
+            #intro-portal-svg .cls-4 { fill: #56891b; }
+            #intro-portal-svg .cls-5 { fill: #054610; }
+          </style>
+        </defs>
+        <g>
+          <path class="cls-4" d="M119.06,69.92l-2.54,3.78c-9.73,5.84-18.57,12.99-27,20.55l-.14,3.19-27.14-13.59-.11,44.45-2.05,8.7c-13.25,29.62-14.07,63.48-3.07,93.94l-.31,4.81c-8.5-4.66-15.15-11.96-22.26-18.97-3.74-3.68-6.83-7.11-8.47-11.27-12.68-21.74-13.51-50.73-8.25-74.91,6.94-31.94,27.5-63.03,54.46-81.69.57-.39,1.31-.55,2.09-.69s1.65-.15,2.49-.12l42.28,21.81Z"/>
+          <path class="cls-3" d="M76.78,48.11C25.03,83.78,2.76,146.34,25.99,205.52-16.55,150.28-5.33,77.19,48.38,33.29l28.41,14.82Z"/>
+          <path class="cls-2" d="M56.71,235.76c-13.98-34.98-12.29-74.43,5.42-107.46l-.02,111.14c-2.73-.54-3.84-2.83-5.41-3.69Z"/>
+          <g>
+            <path class="cls-5" d="M275.08,110.31c-1.04,1.42-2.33,2.16-4.24,3.4l-132.01,70.37.11,37.26,150.24-81.91c-2.11,33.54-17.64,62.5-41.11,84.32-23.39,21.71-52.73,34.74-84.49,38.38-17.72,2.45-34.76,1.2-51.69-2.26-2.51-.68-4.13-1.92-4.87-3.73-6.26-75.37,49.76-135.03,122.07-147.3,7.8-1.32,37.32-4.36,43.43-1.09,1.12.6,2,1.4,2.58,2.56Z"/>
+            <path class="cls-1" d="M276.16,110.58c-.24.12-.78-.2-1.08-.27-8.68-1.96-18.24-2.04-27.79-1.5-79.98,4.5-145.93,67.25-138.14,149.07,1.19.58,2.27,1.24,2.73,1.99-4.78-.98-9.8-1.71-14.58-4.2l.05-109.03,1.3-4.63c14.89-21.86,36.62-39.13,60.57-49.93l4.92,1.05,32.43,16.7,6.14-2.8c5.5-.26,10.03-2.17,13.59-5.74,2.59.03,14.14-7.8,14.38-8.61.03-.1-.12-1.41-.39-1.94-3.78-2.39-7.26-5.72-1.61-7.96,6.46-2.55,42.72,3.78,49.18,8.33,4.78,3.37,9.15,13.39,1.36,15.41l-3.07,4.07Z"/>
+            <path class="cls-4" d="M263.61,57.77c4.22,3.41,7.11,8.59,9.54,13.97l-5.25-.58c-32.72-17.63-67.08-20.49-103.29-15.52-.41.06-.77.45-1.11.95l-48.96-25.39c-1.1-1.67-.94-2.54.8-3.28,23.78-10.08,62.37-8.9,87.27-2.92,21.92,5.27,45.93,15.74,61.01,32.77Z"/>
+            <path class="cls-3" d="M263.61,57.77c-17.39-14.04-36.86-24.5-59.05-30.22-29.09-7.5-59.07-6.85-87.71,1.9-1.15.35-1.79,1.05-2.31,1.75l-33.81-17.79C142.59-13.39,214.7.52,258.68,50.36c2.16,2.45,3.79,4.74,4.94,7.41Z"/>
+            <path class="cls-2" d="M164.13,93.14c-2.25-.16-3.9.63-6.11,1.66-24.83,11.58-45.27,29.6-60.68,51.84l-.04-45.42-7.91-3.78-2.8-3.21c10.12-9.2,20.42-17.61,32.47-24.31l45.07,23.22Z"/>
+            <path class="cls-2" d="M273.15,71.73c4.3,4.95,6.44,12.11,8.97,18.54l-4.92.37c-18.51-6.91-38.56-9.38-58.22-8.48,1.26.63,1.26,1.65.71,3.06l-56.2-28.63c-.09-.69-.68-1.19-.58-2.34,37.88-7.4,76.56-1.45,110.23,17.49Z"/>
+            <path class="cls-1" d="M282.12,90.27c1.86,4.72,3.19,9.64,4.44,15.1l-10.4,5.21c.45-1.65.34-3.65,1.54-5.54l4.07-1.88c-.96-10.94-7.36-12.37-17.26-14.64l-9.88-2.27c-3.36-.77-6.44-.74-9.91-1.07-6.13-.59-11.8-1.42-17.52-.06,1.63,3.77,2.71,5.56,5.47,5.71.48.4.57,1.88,0,2.08-5.63,2.05-5.47,8.27-15.46,9.7-2.06,4.53-10.32,6.58-14.52,4.43l27.82-15.49-10.83-6.33-6.18-4.7c23.08-2.16,46.65,1.59,68.61,9.76Z"/>
+          </g>
+        </g>
+      </svg>
     </div>
+
+    <!-- Portal Green-to-Blue Flood Backdrop -->
+    <div id="intro-portal-flood" class="intro-portal-flood"></div>
 
     <!-- Completion flash -->
     <div class="intro-flash"></div>
 
     <!-- Logo watermark -->
     <div class="intro-logo">
-      <img src="./assets/logos/econovus-wordmark.svg" alt="Econovus">
+      <img src="./figma/wordmark-footer.svg" alt="Econovus" width="399" height="48">
     </div>
 
     <!-- Skip button -->
-    <button class="intro-skip">
-      <span>Skip</span>
+    <button class="intro-skip" id="intro-skip-btn" type="button">
+      <span>Skip Intro</span>
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
         <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </button>
   </div>
 
-  <!-- ═══════ 3D CANVAS ═══════ -->
-  <canvas id="webgl-canvas" class="webgl-canvas"></canvas>
+  <!-- ═══════ 2. PERSISTENT SCROLL-DRIVEN MORPHING LOGO LAYER (Background-Integrated) ═══════ -->
+  <div id="traveling-logo-stage" class="traveling-logo-stage" aria-hidden="true"></div>
 
-  <!-- ═══════ PRELOADER ═══════ -->
-  <div id="preloader" class="preloader">
-    <div class="preloader-inner">
-      <model-viewer 
-        src="./models/logo.glb" 
-        class="preloader-logo" 
-        auto-rotate 
-        auto-rotate-delay="0"
-        rotation-per-second="60deg"
-        disable-zoom 
-        disable-pan 
-        interaction-prompt="none" 
-        environment-image="neutral" 
-        shadow-intensity="1">
-      </model-viewer>
-      <div class="preloader-text">ECONOVUS</div>
-      <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
-    </div>
-  </div>
+  <!-- Part Tooltip for Deconstructed 3D Boxes -->
+  <div id="box-part-tooltip" class="box-part-tooltip" aria-hidden="true"></div>
 
-  <!-- ═══════ SCROLL PROGRESS BAR ═══════ -->
-  <div class="scroll-progress" id="scroll-progress"></div>
-
-  <!-- ═══════ INTERACTIVE HERO OVERLAY ═══════ -->
-  <div class="hero-overlay-layer" id="hero-overlay">
-    <!-- Branding -->
-    <div class="hero-brand" id="hero-brand">
-      <img src="./assets/logos/econovus-wordmark.svg" alt="Econovus" style="height: 30px; width: auto;">
-    </div>
-
-    <!-- Main Headline -->
-    <div class="hero-text-block" id="hero-text-block">
-      <p class="hero-overline" id="hero-overline">
-        <span class="hero-overline-dot"></span>
-        India's First carbon neutral packaging company
-      </p>
-      <h1 class="hero-main-title" id="hero-main-title">
-        <span class="hero-title-line" data-hero-anim="line">Engineering</span>
-        <span class="hero-title-line hero-title-accent" data-hero-anim="line">Sustainable</span>
-        <span class="hero-title-line" data-hero-anim="line">Packaging.</span>
-      </h1>
-      <p class="hero-description" id="hero-description">
-        Precision-engineered industrial packaging that reduces your carbon footprint by 93% — without compromising strength.
-      </p>
-      <div class="hero-cta-group" id="hero-cta-group">
-        <a href="#contact" class="btn btn-primary btn-hero" id="hero-cta-btn">
-          <span>Explore Solutions</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="#solutions" class="btn btn-ghost btn-hero" id="hero-ghost-btn">
-          <span>View Process</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Mini Stats Strip -->
-    <div class="hero-stats-strip" id="hero-stats-strip">
-      <div class="hero-mini-stat" data-hero-anim="stat">
-        <span class="hero-mini-value">93%</span>
-        <span class="hero-mini-label">Carbon Reduction</span>
-      </div>
-      <div class="hero-mini-divider"></div>
-      <div class="hero-mini-stat" data-hero-anim="stat">
-        <span class="hero-mini-value">500+</span>
-        <span class="hero-mini-label">Projects Delivered</span>
-      </div>
-      <div class="hero-mini-divider"></div>
-      <div class="hero-mini-stat" data-hero-anim="stat">
-        <span class="hero-mini-value">1 Ton+</span>
-        <span class="hero-mini-label">Heavy-Duty Capacity</span>
-      </div>
-    </div>
-
-
-  </div>
-
-  <!-- ═══════ HEADER ═══════ -->
-  <header id="main-header" class="header" style="opacity: 0; pointer-events: none; transform: translateY(-100%);">
-    <div class="header-inner">
-      <a href="#" class="header-logo" id="header-logo">
-        <img src="./assets/logos/econovus-wordmark.svg" alt="Econovus" style="height: 30px; width: auto;">
+  <!-- ═══════ 3. SHARED WEBSITE HEADER (Figma Node 2182:1661) ═══════ -->
+  <header id="main-header" class="f-header" data-node-id="2182:1661">
+    <div class="f-header-inner">
+      <a href="./index.html" class="f-header-logo" data-node-id="I2182:1661;2005:2" aria-label="Econovus Home">
+        <img src="./figma/wordmark-header.svg" alt="Econovus" width="399" height="48">
       </a>
-      <nav class="header-nav" id="header-nav">
-        <a href="#hero" class="nav-link">Home</a>
-        <a href="#solutions" class="nav-link">Solutions</a>
-        <a href="#industries" class="nav-link">Industries</a>
-        <a href="#sustainability" class="nav-link">Sustainability</a>
-        <a href="#contact" class="nav-link">Contact</a>
+
+      <nav class="f-header-nav" id="header-nav" aria-label="Primary Navigation">
+        <a href="./about.html" class="f-nav-link" data-node-id="I2182:1661;2004:58">About us</a>
+        <a href="#solutions" class="f-nav-link" data-node-id="I2182:1661;2004:59">Solutions</a>
+        <a href="#sustainability" class="f-nav-link" data-node-id="I2182:1661;2004:60">Sustainability</a>
+        <a href="#engineering" class="f-nav-link" data-node-id="I2182:1661;2004:61">Technology</a>
+        <a href="#inside-econovus" class="f-nav-link" data-node-id="I2182:1661;2004:62">Insights</a>
       </nav>
-      <div class="header-cta">
-        <a href="#contact" class="btn btn-primary" id="header-cta-btn">
-          <span>Get Assessment</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+
+      <a href="#contact" class="f-btn-rect f-btn-header" data-node-id="I2182:1661;2004:63">
+        <span>Let’s talk</span>
+        <span class="f-btn-arrow">↗</span>
+      </a>
+
+      <button class="f-mobile-toggle" id="mobile-menu-btn" aria-label="Toggle Menu" type="button">
         <span></span><span></span><span></span>
       </button>
     </div>
+    <div class="f-header-divider" data-node-id="I2182:1661;2004:66"></div>
   </header>
 
-  <main>
-    <!-- ═══════ SECTION 1: CINEMATIC HERO ═══════ -->
-    <section id="hero" class="section section-hero" style="height: 100vh;">
-      <!-- Content removed for product-focused scroll -->
+  <!-- ═══════ MAIN CONTENT (Figma Node 2182:1660) ═══════ -->
+  <main class="f-main">
 
-      <button class="scroll-indicator" id="scroll-indicator" aria-label="Scroll down" style="opacity: 0;">
-        <span class="scroll-text">Scroll to explore</span>
-        <div class="scroll-arrow">
-          <svg width="16" height="60" viewBox="0 0 16 60" fill="none">
-            <line x1="8" y1="0" x2="8" y2="50" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M1 43l7 7 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- ─── 01 / CINEMATIC HERO (Figma Node 2186:1989) ─── -->
+    <section id="hero" class="f-section f-hero" data-node-id="2186:1989">
+      <!-- Background Video + Fallback Panorama (Figma Node 2186:1993) -->
+      <div class="f-hero-media-wrap" data-node-id="2186:1993">
+        <video
+          class="f-hero-video"
+          id="hero-bg-video"
+          src="./videos/hero-bg.mp4"
+          poster="./figma/manufacturing-export.png"
+          autoplay
+          loop
+          muted
+          playsinline
+        ></video>
+        <img
+          src="./figma/manufacturing-export.png"
+          alt="Econovus Manufacturing Panorama"
+          class="f-hero-fallback-img"
+        >
+      </div>
+
+      <!-- Forest cinematic gradient overlay (Figma Node 2186:1994) -->
+      <div class="f-hero-gradient-overlay" data-node-id="2186:1994"></div>
+
+      <!-- Soft lime atmospheric light (Figma Node 2186:2004) -->
+      <div class="f-hero-atmos-light" data-node-id="2186:2004">
+        <img src="./figma/light-hero.svg" alt="" width="1472" height="1314">
+      </div>
+
+      <!-- Signature flowing contours (Figma Node 2186:2010) -->
+      <div class="f-hero-contours" data-node-id="2186:2010">
+        <img src="./figma/contours-hero.svg" alt="" width="2033" height="1939">
+      </div>
+
+      <div class="f-container f-hero-container">
+        <div class="f-hero-copy">
+          <p class="f-overline f-overline-lime" data-node-id="2186:1995" data-anim="fade-up">
+            ENGINEERED FOR INDUSTRY. DESIGNED FOR THE PLANET.
+          </p>
+
+          <h1 class="f-hero-title" data-node-id="2186:1996">
+            <span class="f-hero-line" data-anim="fade-up">Engineering</span>
+            <span class="f-hero-line f-hero-line-gradient" data-anim="fade-up">Sustainable</span>
+            <span class="f-hero-line" data-anim="fade-up">Packaging.</span>
+          </h1>
+
+          <div class="f-hero-desc" data-node-id="2186:1997" data-anim="fade-up">
+            <p>India’s first carbon-neutral packaging company.</p>
+            <p>From complex cargo to circular systems, we protect</p>
+            <p>what matters — without costing the earth.</p>
+          </div>
+
+          <div class="f-hero-actions" data-anim="fade-up">
+            <a href="#solutions" class="f-btn-rect f-btn-lime-white" data-node-id="2186:1998">
+              <span>Explore solutions</span>
+              <span class="f-btn-arrow">↗</span>
+            </a>
+            <a href="#sustainability" class="f-btn-rect f-btn-dark-teal" data-node-id="2186:2001">
+              <span>Our sustainability story</span>
+              <span class="f-btn-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Target Anchor 1 for 3D Morphing Logo (Figma Node 2186:2006) -->
+        <div class="f-hero-logo-slot" id="logo-anchor-hero" data-node-id="2186:2006">
+          <div class="f-hero-logo-static">
+            <img src="./figma/asset-1.svg" alt="Econovus Emblem" class="f-logo-ref-img" width="289" height="263">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 02 / PURPOSE & 03 / ENGINEERING WRAPPER (Split Morphing Logo Section) ─── -->
+    <div class="f-purpose-eng-wrapper" id="purpose-eng-wrapper">
+
+      <!-- 02 / PURPOSE (Figma Node 2182:1678) -->
+      <section id="purpose" class="f-section f-purpose" data-node-id="2182:1678">
+        <!-- Decorative Top-Right Wireframe Outline Logo built directly from SVG/Asset 1.svg (Figma Node 2182:1686) -->
+        <div class="f-purpose-outline-logo" id="logo-anchor-outline" data-node-id="2182:1686" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 301.17 275.41" fill="none">
+            <g stroke="#133f2d" stroke-opacity="0.28" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M119.06,69.92l-2.54,3.78c-9.73,5.84-18.57,12.99-27,20.55l-.14,3.19-27.14-13.59-.11,44.45-2.05,8.7c-13.25,29.62-14.07,63.48-3.07,93.94l-.31,4.81c-8.5-4.66-15.15-11.96-22.26-18.97-3.74-3.68-6.83-7.11-8.47-11.27-12.68-21.74-13.51-50.73-8.25-74.91,6.94-31.94,27.5-63.03,54.46-81.69.57-.39,1.31-.55,2.09-.69s1.65-.15,2.49-.12l42.28,21.81Z"/>
+              <path d="M76.78,48.11C25.03,83.78,2.76,146.34,25.99,205.52-16.55,150.28-5.33,77.19,48.38,33.29l28.41,14.82Z"/>
+              <path d="M56.71,235.76c-13.98-34.98-12.29-74.43,5.42-107.46l-.02,111.14c-2.73-.54-3.84-2.83-5.41-3.69Z"/>
+              <path d="M275.08,110.31c-1.04,1.42-2.33,2.16-4.24,3.4l-132.01,70.37.11,37.26,150.24-81.91c-2.11,33.54-17.64,62.5-41.11,84.32-23.39,21.71-52.73,34.74-84.49,38.38-17.72,2.45-34.76,1.2-51.69-2.26-2.51-.68-4.13-1.92-4.87-3.73-6.26-75.37,49.76-135.03,122.07-147.3,7.8-1.32,37.32-4.36,43.43-1.09,1.12.6,2,1.4,2.58,2.56Z"/>
+              <path d="M276.16,110.58c-.24.12-.78-.2-1.08-.27-8.68-1.96-18.24-2.04-27.79-1.5-79.98,4.5-145.93,67.25-138.14,149.07,1.19.58,2.27,1.24,2.73,1.99-4.78-.98-9.8-1.71-14.58-4.2l.05-109.03,1.3-4.63c14.89-21.86,36.62-39.13,60.57-49.93l4.92,1.05,32.43,16.7,6.14-2.8c5.5-.26,10.03-2.17,13.59-5.74,2.59.03,14.14-7.8,14.38-8.61.03-.1-.12-1.41-.39-1.94-3.78-2.39-7.26-5.72-1.61-7.96,6.46-2.55,42.72,3.78,49.18,8.33,4.78,3.37,9.15,13.39,1.36,15.41l-3.07,4.07Z"/>
+              <path d="M263.61,57.77c4.22,3.41,7.11,8.59,9.54,13.97l-5.25-.58c-32.72-17.63-67.08-20.49-103.29-15.52-.41.06-.77.45-1.11.95l-48.96-25.39c-1.1-1.67-.94-2.54.8-3.28,23.78-10.08,62.37-8.9,87.27-2.92,21.92,5.27,45.93,15.74,61.01,32.77Z"/>
+              <path d="M263.61,57.77c-17.39-14.04-36.86-24.5-59.05-30.22-29.09-7.5-59.07-6.85-87.71,1.9-1.15.35-1.79,1.05-2.31,1.75l-33.81-17.79C142.59-13.39,214.7.52,258.68,50.36c2.16,2.45,3.79,4.74,4.94,7.41Z"/>
+              <path d="M164.13,93.14c-2.25-.16-3.9.63-6.11,1.66-24.83,11.58-45.27,29.6-60.68,51.84l-.04-45.42-7.91-3.78-2.8-3.21c10.12-9.2,20.42-17.61,32.47-24.31l45.07,23.22Z"/>
+              <path d="M273.15,71.73c4.3,4.95,6.44,12.11,8.97,18.54l-4.92.37c-18.51-6.91-38.56-9.38-58.22-8.48,1.26.63,1.26,1.65.71,3.06l-56.2-28.63c-.09-.69-.68-1.19-.58-2.34,37.88-7.4,76.56-1.45,110.23,17.49Z"/>
+              <path d="M282.12,90.27c1.86,4.72,3.19,9.64,4.44,15.1l-10.4,5.21c.45-1.65.34-3.65,1.54-5.54l4.07-1.88c-.96-10.94-7.36-12.37-17.26-14.64l-9.88-2.27c-3.36-.77-6.44-.74-9.91-1.07-6.13-.59-11.8-1.42-17.52-.06,1.63,3.77,2.71,5.56,5.47,5.71.48.4.57,1.88,0,2.08-5.63,2.05-5.47,8.27-15.46,9.7-2.06,4.53-10.32,6.58-14.52,4.43l27.82-15.49-10.83-6.33-6.18-4.7c23.08-2.16,46.65,1.59,68.61,9.76Z"/>
+            </g>
           </svg>
         </div>
-      </button>
-    </section>
 
+        <!-- Top Half of Split Giant Emblem (Figma Node 2182:1685) -->
+        <div class="f-split-logo-top" id="logo-anchor-purpose-split" data-node-id="2182:1685">
+          <img src="./figma/purpose-logo-top.svg" alt="" width="1615" height="1561">
+        </div>
 
-    <!-- ═══════ SECTION 3: SOLUTIONS SHOWCASE ═══════ -->
-    <section id="solutions" class="section section-solutions">
-      <div class="container">
-        <div class="solutions-showcase-layout">
-          <!-- Left: copy slides (stacked, only one visible at a time) -->
-          <div class="solutions-copy-area">
-            <p class="overline" data-anim="fade-up">Our Solutions</p>
+        <div class="f-container f-purpose-container">
+          <p class="f-overline f-overline-dark" data-node-id="2182:1679" data-anim="fade-up">
+            01 / INTRODUCTION
+          </p>
+          <h2 class="f-display-title f-title-dark" data-node-id="2182:1680" data-anim="fade-up">
+            <span>Packaging is more than protection.</span>
+            <span>It’s progress, engineered.</span>
+          </h2>
 
-            <!-- Slides Wrapper -->
-            <div class="solutions-slides-wrapper" style="position: relative; min-height: 280px;">
-              <!-- Slide 1: Industrial Containers -->
-              <div class="solutions-slide active" id="solutions-slide-1">
-                <span class="solutions-slide-num">01</span>
-                <h2 class="solutions-slide-title">Engineered for<br><strong>every challenge.</strong></h2>
-                <p class="solutions-slide-desc">Heavy-duty industrial containers built to withstand the toughest logistics environments. Designed for multi-trip use, reducing waste and cost.</p>
-                <div class="solutions-slide-tags">
-                  <span class="solutions-tag">Multi-Trip</span>
-                  <span class="solutions-tag">1 Ton+ Capacity</span>
-                  <span class="solutions-tag">Foldable</span>
-                </div>
-              </div>
-
-              <!-- Slide 2: Export Packaging -->
-              <div class="solutions-slide" id="solutions-slide-2">
-                <span class="solutions-slide-num">02</span>
-                <h2 class="solutions-slide-title">Export-ready<br><strong>packaging systems.</strong></h2>
-                <p class="solutions-slide-desc">ISPM-15 compliant packaging engineered for safe global transit. Custom-fit solutions that protect high-value machinery and components.</p>
-                <div class="solutions-slide-tags">
-                  <span class="solutions-tag">ISPM-15</span>
-                  <span class="solutions-tag">Custom-Fit</span>
-                  <span class="solutions-tag">Global Transit</span>
-                </div>
-              </div>
-
-              <!-- Slide 3: Returnable Packaging -->
-              <div class="solutions-slide" id="solutions-slide-3">
-                <span class="solutions-slide-num">03</span>
-                <h2 class="solutions-slide-title">Sustainable<br><strong>returnable systems.</strong></h2>
-                <p class="solutions-slide-desc">Closed-loop returnable packaging that eliminates single-use waste. Engineered for durability across hundreds of shipping cycles.</p>
-                <div class="solutions-slide-tags">
-                  <span class="solutions-tag">Closed-Loop</span>
-                  <span class="solutions-tag">Zero Waste</span>
-                  <span class="solutions-tag">500+ Cycles</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide progress indicator -->
-            <div class="solutions-slide-progress">
-              <div class="solutions-progress-dot active" data-slide="1"></div>
-              <div class="solutions-progress-dot" data-slide="2"></div>
-              <div class="solutions-progress-dot" data-slide="3"></div>
-            </div>
-          </div>
-
-          <!-- Right: 3D container rendered by Three.js canvas (no HTML needed) -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════ SECTION 4: STATS COUNTER ═══════ -->
-    <section id="stats" class="section section-stats">
-      <div class="stats-bg">
-        <div class="stats-gradient"></div>
-      </div>
-      <div class="container">
-        <div class="stats-content">
-          <div class="stats-header" data-anim="fade-up">
-            <p class="overline overline-light">Impact & Scale</p>
-            <h2 class="section-title section-title-light">Numbers that<br><strong>define our mission.</strong></h2>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-item" data-anim="counter" data-delay="0">
-              <div class="stat-value">
-                <span class="stat-number" data-target="93">0</span><span class="stat-suffix">%</span>
-              </div>
-              <div class="stat-label">Carbon Footprint<br>Reduction</div>
-              <div class="stat-bar"><div class="stat-bar-fill" data-width="93"></div></div>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item" data-anim="counter" data-delay="0.15">
-              <div class="stat-value">
-                <span class="stat-number" data-target="15">0</span><span class="stat-suffix">%</span>
-              </div>
-              <div class="stat-label">Cost Savings<br>for Clients</div>
-              <div class="stat-bar"><div class="stat-bar-fill" data-width="65"></div></div>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item" data-anim="counter" data-delay="0.3">
-              <div class="stat-value">
-                <span class="stat-prefix">1</span><span class="stat-suffix"> Ton+</span>
-              </div>
-              <div class="stat-label">Heavy-Duty<br>Capacity</div>
-              <div class="stat-bar"><div class="stat-bar-fill" data-width="100"></div></div>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item" data-anim="counter" data-delay="0.45">
-              <div class="stat-value">
-                <span class="stat-number" data-target="500">0</span><span class="stat-suffix">+</span>
-              </div>
-              <div class="stat-label">Projects<br>Delivered</div>
-              <div class="stat-bar"><div class="stat-bar-fill" data-width="80"></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════ SECTION 5: INDUSTRIES SERVED ═══════ -->
-    <section id="industries" class="section section-industries">
-      <div class="container">
-        <div class="section-head" data-anim="fade-up">
-          <p class="overline">Industries We Serve</p>
-          <h2 class="section-title">Packaging solutions<br><strong>for your industry.</strong></h2>
-        </div>
-      </div>
-      <div class="industries-track" id="industries-track">
-        <div class="industry-card" data-anim="slide-in" data-delay="0">
-          <div class="industry-image">
-            <img src="./assets/images/industry-automotive.png" alt="Automotive Industry" loading="lazy">
-          </div>
-          <div class="industry-overlay">
-            <span class="industry-tag">01</span>
-            <h3>Automotive</h3>
-            <p>OEM parts, assemblies, and complete vehicle component packaging</p>
-          </div>
-        </div>
-        <div class="industry-card" data-anim="slide-in" data-delay="0.1">
-          <div class="industry-image">
-            <img src="./assets/images/industry-renewable.png" alt="Renewable Energy" loading="lazy">
-          </div>
-          <div class="industry-overlay">
-            <span class="industry-tag">02</span>
-            <h3>Renewable Energy</h3>
-            <p>Solar panels, wind turbine components, battery systems</p>
-          </div>
-        </div>
-        <div class="industry-card" data-anim="slide-in" data-delay="0.2">
-          <div class="industry-image">
-            <img src="./assets/images/industry-defence.png" alt="Defence" loading="lazy">
-          </div>
-          <div class="industry-overlay">
-            <span class="industry-tag">03</span>
-            <h3>Defence</h3>
-            <p>Military-grade packaging for sensitive equipment and armaments</p>
-          </div>
-        </div>
-        <div class="industry-card" data-anim="slide-in" data-delay="0.3">
-          <div class="industry-image">
-            <img src="./assets/images/hero-packaging.png" alt="Heavy Industry" loading="lazy">
-          </div>
-          <div class="industry-overlay">
-            <span class="industry-tag">04</span>
-            <h3>Heavy Industry</h3>
-            <p>Large-scale industrial equipment and machinery packaging</p>
-          </div>
-        </div>
-        <div class="industry-card" data-anim="slide-in" data-delay="0.4">
-          <div class="industry-image">
-            <img src="./assets/images/factory-aerial.png" alt="Export Logistics" loading="lazy">
-          </div>
-          <div class="industry-overlay">
-            <span class="industry-tag">05</span>
-            <h3>Export Logistics</h3>
-            <p>End-to-end containerisation and global shipping solutions</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════ SECTION 6: SUSTAINABILITY ═══════ -->
-    <section id="sustainability" class="section section-sustainability">
-      <div class="sustainability-bg">
-        <img src="./assets/images/sustainability-forest.png" alt="" class="sustainability-bg-img" loading="lazy">
-        <div class="sustainability-overlay"></div>
-      </div>
-      <div class="container sustainability-content">
-        <div class="sustainability-badge" data-anim="fade-up">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C6 2 3 5 3 9c0 5 7 9 7 9s7-4 7-9c0-4-3-7-7-7z" fill="currentColor" opacity="0.3"/><path d="M10 6v4l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <span>Sustainability</span>
-        </div>
-        <h2 class="sustainability-title" data-anim="split-lines">
-          India's First<br>Carbon-Neutral<br>Packaging Company.
-        </h2>
-        <div class="sustainability-metrics">
-          <div class="sust-metric" data-anim="fade-up" data-delay="0.2">
-            <span class="sust-metric-value">100%</span>
-            <span class="sust-metric-label">Sustainable Materials</span>
-          </div>
-          <div class="sust-metric" data-anim="fade-up" data-delay="0.4">
-            <span class="sust-metric-value">Zero</span>
-            <span class="sust-metric-label">Waste to Landfill</span>
-          </div>
-          <div class="sust-metric" data-anim="fade-up" data-delay="0.6">
-            <span class="sust-metric-value">Patented</span>
-            <span class="sust-metric-label">Green Technology</span>
-          </div>
-        </div>
-        <div class="sustainability-locations" data-anim="fade-up" data-delay="0.8">
-          <div class="location-dot"></div>
-          <span>Manufacturing: Pune</span>
-          <div class="location-divider"></div>
-          <span>Chennai</span>
-          <div class="location-divider"></div>
-          <span>Expanding to 10-12 plants across India</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════ SECTION 7: CLIENT TRUST ═══════ -->
-    <section id="trust" class="section section-trust">
-      <div class="container">
-        <div class="section-head" data-anim="fade-up">
-          <p class="overline">Trusted By Industry Leaders</p>
-          <h2 class="section-title">Delivering excellence to<br><strong>global enterprises.</strong></h2>
-        </div>
-        <div class="trust-marquee" data-anim="fade-up">
-          <div class="marquee-track">
-            <div class="marquee-item">Stellantis</div>
-            <div class="marquee-item">General Motors</div>
-            <div class="marquee-item">Tata Motors</div>
-            <div class="marquee-item">Mahindra</div>
-            <div class="marquee-item">Bajaj Auto</div>
-            <div class="marquee-item">Bharat Forge</div>
-            <div class="marquee-item">L&T</div>
-            <div class="marquee-item">Adani</div>
-            <!-- duplicate for infinite scroll -->
-            <div class="marquee-item">Stellantis</div>
-            <div class="marquee-item">General Motors</div>
-            <div class="marquee-item">Tata Motors</div>
-            <div class="marquee-item">Mahindra</div>
-            <div class="marquee-item">Bajaj Auto</div>
-            <div class="marquee-item">Bharat Forge</div>
-            <div class="marquee-item">L&T</div>
-            <div class="marquee-item">Adani</div>
-          </div>
-        </div>
-        <div class="trust-testimonial" data-anim="fade-up" data-delay="0.3">
-          <div class="testimonial-card">
-            <svg class="quote-icon" width="40" height="40" viewBox="0 0 40 40" fill="none">
-              <path d="M10 25c-3 0-5-2-5-5 0-5 4-10 10-12l1 2c-4 2-6 5-6 7 1 0 2 0 3 1s2 2 2 4c0 1-1 2-2 3h-3zm15 0c-3 0-5-2-5-5 0-5 4-10 10-12l1 2c-4 2-6 5-6 7 1 0 2 0 3 1s2 2 2 4c0 1-1 2-2 3h-3z" fill="currentColor" opacity="0.15"/>
-            </svg>
-            <blockquote>
-              "Econovus transformed our export packaging operations. Their engineering-first approach reduced our logistics costs by 15% while making our entire supply chain carbon-neutral."
-            </blockquote>
-            <div class="testimonial-author">
-              <div class="author-info">
-                <strong>Supply Chain Director</strong>
-                <span>Leading Automotive OEM</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════ SECTION 8: CONTACT CTA ═══════ -->
-    <section id="contact" class="section section-contact">
-      <div class="contact-bg"></div>
-      <div class="container">
-        <div class="contact-layout">
-          <div class="contact-text">
-            <p class="overline overline-light" data-anim="fade-up">Get Started</p>
-            <h2 class="contact-title" data-anim="split-lines">
-              Is there untapped<br>potential in your<br>packaging?
-            </h2>
-            <p class="contact-subtitle" data-anim="fade-up" data-delay="0.3">
-              Discover how Econovus can engineer a solution that reduces your costs by up to 15% and your carbon footprint by 93%.
+          <div class="f-purpose-right-col" data-anim="fade-up">
+            <p class="f-purpose-body" data-node-id="2182:1681">
+              We bring material science, intelligent design and manufacturing together to build packaging that performs in transit and makes a difference beyond it.
             </p>
-            <div class="contact-info" data-anim="fade-up" data-delay="0.5">
-              <div class="info-item">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 7l7 5 7-5" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
-                <span>info@econovus.co.in</span>
+            <a href="./about.html" class="f-btn-rect f-btn-dark-teal f-btn-purpose" data-node-id="2182:1682">
+              <span>Get to know Econovus</span>
+              <span class="f-btn-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / ENGINEERING & MANUFACTURING (Figma Node 2182:1687) -->
+      <section id="engineering" class="f-section f-engineering" data-node-id="2182:1687">
+        <!-- Bottom Half of Split Giant Emblem (Figma Node 2182:1702) -->
+        <div class="f-split-logo-bottom" id="logo-anchor-eng-split" data-node-id="2182:1702">
+          <img src="./figma/eng-logo-bottom.svg" alt="" width="1619" height="1555">
+        </div>
+
+        <div class="f-container f-eng-container">
+          <div class="f-eng-header" data-anim="fade-up">
+            <p class="f-overline f-overline-lime" data-node-id="2182:1700">
+              FROM FIRST SKETCH TO FINAL SHIPMENT
+            </p>
+            <h2 class="f-display-title f-title-light f-text-right" data-node-id="2182:1701">
+              <span>One partner.</span>
+              <span>Every stage of the journey.</span>
+            </h2>
+          </div>
+
+          <div class="f-eng-grid">
+            <div class="f-eng-col" data-anim="fade-up">
+              <span class="f-eng-num" data-node-id="2182:1688">01</span>
+              <h3 class="f-eng-col-title" data-node-id="2182:1689">Design &amp; engineer</h3>
+              <p class="f-eng-col-desc" data-node-id="2182:1690">
+                CAD-led development, simulation and fit-for-purpose material selection.
+              </p>
+              <div class="f-editorial-rule" data-node-id="2182:1691"></div>
+            </div>
+
+            <div class="f-eng-col" data-anim="fade-up">
+              <span class="f-eng-num" data-node-id="2182:1692">02</span>
+              <h3 class="f-eng-col-title" data-node-id="2182:1693">Manufacture &amp; test</h3>
+              <p class="f-eng-col-desc" data-node-id="2182:1694">
+                Precision production and validation for demanding real-world supply chains.
+              </p>
+              <div class="f-editorial-rule" data-node-id="2182:1695"></div>
+            </div>
+
+            <div class="f-eng-col" data-anim="fade-up">
+              <span class="f-eng-num" data-node-id="2182:1696">03</span>
+              <h3 class="f-eng-col-title" data-node-id="2182:1697">Pack &amp; deploy</h3>
+              <p class="f-eng-col-desc" data-node-id="2182:1698">
+                Onsite support, container optimization and just-in-time integration.
+              </p>
+              <div class="f-editorial-rule" data-node-id="2182:1699"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ─── 04 / SOLUTIONS — DIMENSIONAL PRODUCT SHOWCASE (Figma Node 2182:1703) ─── -->
+    <section id="solutions" class="f-section f-solutions" data-node-id="2182:1703">
+      <!-- Signature flowing contours (Figma Node 2182:1710) -->
+      <div class="f-solutions-contours" data-node-id="2182:1710">
+        <img src="./figma/contours-solutions.svg" alt="" width="2867" height="2645">
+      </div>
+
+      <div class="f-container f-solutions-container">
+        <div class="f-solutions-top">
+          <div class="f-solutions-headings" data-anim="fade-up">
+            <p class="f-overline f-overline-dark" data-node-id="2182:1705">
+              02 / OUR SOLUTIONS
+            </p>
+            <h2 class="f-display-title f-title-dark f-title-xl" data-node-id="2182:1706">
+              <span>Complex challenges.</span>
+              <span>Considered solutions.</span>
+            </h2>
+          </div>
+
+          <a href="#contact" class="f-btn-rect f-btn-dark-teal f-btn-solutions-top" data-node-id="2182:1707" data-anim="fade-up">
+            <span>View all solutions</span>
+            <span class="f-btn-arrow">↗</span>
+          </a>
+        </div>
+
+        <!-- ROW 1: Asymmetric Featured Cards (01 UN Certified Battery + 02 Heavy Duty Export) -->
+        <div class="f-solutions-row-featured">
+          <!-- Card 01: UN certified battery (Interactive 3D Deconstructed Box #1) -->
+          <article class="f-sol-card f-sol-card-lg" data-node-id="2182:1711" data-box-card="battery" data-anim="fade-up">
+            <div class="f-sol-media f-sol-media-3d" data-node-id="I2182:1711;2004:980">
+              <img src="./figma/solution-0.png" alt="UN certified battery packaging" class="f-sol-poster">
+              <div class="f-box-3d-viewport" data-box-type="battery"></div>
+            </div>
+            <div class="f-sol-meta">
+              <p class="f-sol-tag" data-node-id="I2182:1711;2004:981">01 / SOLUTION</p>
+              <div class="f-sol-title-row">
+                <h3 class="f-sol-title" data-node-id="I2182:1711;2004:982">UN certified battery</h3>
+                <span class="f-sol-arrow" data-node-id="I2182:1711;2004:983">↗</span>
               </div>
-              <div class="info-item">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C6 2 3 5.5 3 10c0 6 7 8 7 8s7-2 7-8c0-4.5-3-8-7-8z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
-                <span>Pune &amp; Chennai, India</span>
+            </div>
+          </article>
+
+          <!-- Card 02: Heavy duty export (Interactive 3D Deconstructed Box #2) -->
+          <article class="f-sol-card f-sol-card-md" data-node-id="2182:1712" data-box-card="export" data-anim="fade-up">
+            <div class="f-sol-media f-sol-media-3d" data-node-id="I2182:1712;2004:985">
+              <img src="./figma/solution-1.png" alt="Heavy duty export packaging" class="f-sol-poster">
+              <div class="f-box-3d-viewport" data-box-type="export"></div>
+            </div>
+            <div class="f-sol-meta">
+              <p class="f-sol-tag" data-node-id="I2182:1712;2004:986">02 / SOLUTION</p>
+              <div class="f-sol-title-row">
+                <h3 class="f-sol-title" data-node-id="I2182:1712;2004:987">Heavy duty export</h3>
+                <span class="f-sol-arrow" data-node-id="I2182:1712;2004:988">↗</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ROW 2: 4 Equal Cards (03 Returnable, 04 Design & Engineering, 05 Expendable, 06 CKD/SKD/CBU) -->
+        <div class="f-solutions-row-grid">
+          <!-- Card 03: Returnable packaging (Interactive 3D Deconstructed Box #3) -->
+          <article class="f-sol-card f-sol-card-sm" data-node-id="2182:1713" data-box-card="returnable" data-anim="fade-up">
+            <div class="f-sol-media f-sol-media-3d" data-node-id="I2182:1713;2004:990">
+              <img src="./figma/solution-2.png" alt="Returnable packaging" class="f-sol-poster">
+              <div class="f-box-3d-viewport" data-box-type="returnable"></div>
+            </div>
+            <div class="f-sol-meta">
+              <p class="f-sol-tag" data-node-id="I2182:1713;2004:991">03 / SOLUTION</p>
+              <div class="f-sol-title-row">
+                <h3 class="f-sol-title" data-node-id="I2182:1713;2004:992">Returnable packaging</h3>
+                <span class="f-sol-arrow" data-node-id="I2182:1713;2004:993">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 04: Design & engineering (Interactive 3D Deconstructed Box #4) -->
+          <article class="f-sol-card f-sol-card-sm" data-node-id="2182:1714" data-box-card="engineering" data-anim="fade-up">
+            <div class="f-sol-media f-sol-media-3d" data-node-id="I2182:1714;2004:995">
+              <img src="./figma/solution-3.png" alt="Design and engineering" class="f-sol-poster">
+              <div class="f-box-3d-viewport" data-box-type="engineering"></div>
+            </div>
+            <div class="f-sol-meta">
+              <p class="f-sol-tag" data-node-id="I2182:1714;2004:996">04 / SOLUTION</p>
+              <div class="f-sol-title-row">
+                <h3 class="f-sol-title" data-node-id="I2182:1714;2004:997">Design &amp; engineering</h3>
+                <span class="f-sol-arrow" data-node-id="I2182:1714;2004:998">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 05: Expendable packaging (Interactive 3D Deconstructed Box #5) -->
+          <article class="f-sol-card f-sol-card-sm" data-node-id="2182:1715" data-box-card="expendable" data-anim="fade-up">
+            <div class="f-sol-media f-sol-media-3d" data-node-id="I2182:1715;2004:1000">
+              <img src="./figma/solution-4.png" alt="Expendable packaging" class="f-sol-poster">
+              <div class="f-box-3d-viewport" data-box-type="expendable"></div>
+            </div>
+            <div class="f-sol-meta">
+              <p class="f-sol-tag" data-node-id="I2182:1715;2004:1001">05 / SOLUTION</p>
+              <div class="f-sol-title-row">
+                <h3 class="f-sol-title" data-node-id="I2182:1715;2004:1002">Expendable packaging</h3>
+                <span class="f-sol-arrow" data-node-id="I2182:1715;2004:1003">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 06: CKD / SKD / CBU (Interactive 3D Deconstructed Box #6) -->
+          <article class="f-sol-card f-sol-card-sm" data-node-id="2182:1716" data-box-card="ckd" data-anim="fade-up">
+            <div class="f-sol-media f-sol-media-3d" data-node-id="I2182:1716;2004:1005">
+              <img src="./figma/solution-5.png" alt="CKD / SKD / CBU packaging" class="f-sol-poster">
+              <div class="f-box-3d-viewport" data-box-type="ckd"></div>
+            </div>
+            <div class="f-sol-meta">
+              <p class="f-sol-tag" data-node-id="I2182:1716;2004:1006">06 / SOLUTION</p>
+              <div class="f-sol-title-row">
+                <h3 class="f-sol-title" data-node-id="I2182:1716;2004:1007">CKD / SKD / CBU</h3>
+                <span class="f-sol-arrow" data-node-id="I2182:1716;2004:1008">↗</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ROW 3: Card 07 Onsite packaging + Circular by intention Banner -->
+        <div class="f-solutions-row-bottom">
+          <!-- Card 07: Onsite packaging -->
+          <article class="f-sol-card f-sol-card-sm" data-node-id="2182:1724" data-box-card="onsite" data-anim="fade-up">
+            <div class="f-sol-media f-sol-media-3d" data-node-id="I2182:1724;2004:1010">
+              <img src="./figma/solution-6.png" alt="Onsite packaging" class="f-sol-poster">
+              <div class="f-box-3d-viewport" data-box-type="onsite"></div>
+            </div>
+            <div class="f-sol-meta">
+              <p class="f-sol-tag" data-node-id="I2182:1724;2004:1011">07 / SOLUTION</p>
+              <div class="f-sol-title-row">
+                <h3 class="f-sol-title" data-node-id="I2182:1724;2004:1012">Onsite packaging</h3>
+                <span class="f-sol-arrow" data-node-id="I2182:1724;2004:1013">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Circular by intention Banner (Figma Node 2182:1717) -->
+          <div class="f-circular-banner-wrap" data-anim="fade-up">
+            <div class="f-circular-accent-bar" data-node-id="2182:1704"></div>
+            <div class="f-circular-banner" data-node-id="2182:1717">
+              <div class="f-circular-contours" data-node-id="2182:1718">
+                <img src="./figma/contours-circular.svg" alt="" width="1111" height="924">
+              </div>
+              <div class="f-circular-content">
+                <h3 class="f-circular-title" data-node-id="2182:1719">
+                  <span>Less material.</span>
+                  <span>More ingenuity.</span>
+                </h3>
+                <div class="f-circular-bottom">
+                  <div class="f-circular-desc" data-node-id="2182:1720">
+                    <p>Built around your product.</p>
+                    <p>Designed around the planet.</p>
+                  </div>
+                  <a href="#contact" class="f-btn-rect f-btn-aqua-blue" data-node-id="2182:1721">
+                    <span>Find your solution</span>
+                    <span class="f-btn-arrow">↗</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
-          <div class="contact-form-wrap" data-anim="fade-up" data-delay="0.2">
-            <form class="contact-form" id="contact-form">
-              <h3 class="form-title">Request a Packaging Assessment</h3>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="company">Company *</label>
-                  <input type="text" id="company" name="company" placeholder="Your company name" required>
-                </div>
-                <div class="form-group">
-                  <label for="name">Full Name *</label>
-                  <input type="text" id="name" name="name" placeholder="Your full name" required>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="email">Email *</label>
-                  <input type="email" id="email" name="email" placeholder="work@company.com" required>
-                </div>
-                <div class="form-group">
-                  <label for="phone">Phone</label>
-                  <input type="tel" id="phone" name="phone" placeholder="+91 XXXXXXXXXX">
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="industry">Industry</label>
-                <select id="industry" name="industry">
-                  <option value="">Select your industry</option>
-                  <option value="automotive">Automotive</option>
-                  <option value="renewable">Renewable Energy</option>
-                  <option value="defence">Defence</option>
-                  <option value="heavy-industry">Heavy Industry</option>
-                  <option value="export-logistics">Export Logistics</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="message">Requirement Details</label>
-                <textarea id="message" name="message" rows="4" placeholder="Tell us about your packaging needs..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary btn-lg btn-full" id="submit-btn">
-                <span>Get Your Free Assessment</span>
-                <svg width="20" height="20" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 07 / SUSTAINABILITY & MEASURABLE IMPACT (Figma Node 2182:1733) ─── -->
+    <section id="sustainability" class="f-section f-impact" data-node-id="2182:1733">
+      <!-- Signature flowing contours (Figma Node 2182:1753) -->
+      <div class="f-impact-contours" data-node-id="2182:1753">
+        <img src="./figma/contours-impact.svg" alt="" width="2604" height="2841">
+      </div>
+
+      <!-- Target Anchor for 3D Morphing Logo in Sustainability -->
+      <div id="logo-anchor-impact" class="f-impact-logo-anchor" aria-hidden="true"></div>
+
+      <div class="f-container f-impact-container">
+        <div class="f-impact-top" data-anim="fade-up">
+          <h2 class="f-display-title f-title-light f-impact-headline" data-node-id="2182:1734">
+            <span>Strong on protection.</span>
+            <span>Light on the planet.</span>
+          </h2>
+          <div class="f-impact-top-sub" data-node-id="2182:1735">
+            <p>Sustainability is not a layer we add.</p>
+            <p>It is the foundation we build on.</p>
           </div>
+        </div>
+
+        <div class="f-editorial-rule f-rule-impact-full" data-node-id="2182:1736"></div>
+
+        <div class="f-impact-mid" data-anim="fade-up">
+          <p class="f-overline f-overline-lime" data-node-id="2182:1737">
+            03 / IMPACT THAT ADDS UP
+          </p>
+          <h3 class="f-impact-subheadline" data-node-id="2182:1738">
+            Better packaging. Bigger impact.
+          </h3>
+          <p class="f-impact-lead" data-node-id="2182:1739">
+            The numbers behind a more sustainable supply chain.
+          </p>
+        </div>
+
+        <div class="f-impact-metrics-layout">
+          <!-- Left: Massive 93% Metric -->
+          <div class="f-impact-primary-metric" data-anim="fade-up">
+            <p class="f-overline f-overline-lime" data-node-id="2182:1740">
+              A LIGHTER FOOTPRINT
+            </p>
+            <div class="f-metric-giant f-figma-motion-stat" data-node-id="2182:1741" data-count-target="93" data-count-suffix="%">
+              93%
+            </div>
+            <h4 class="f-metric-giant-title" data-node-id="2182:1742">
+              Carbon Reduction
+            </h4>
+            <p class="f-metric-giant-desc" data-node-id="2182:1743">
+              Less carbon. More care for the planet.
+            </p>
+          </div>
+
+          <!-- Right: Stacked 15%, 1 Ton+, 500+ -->
+          <div class="f-impact-secondary-metrics">
+            <div class="f-metric-row" data-anim="fade-up">
+              <div class="f-metric-val f-val-lime f-figma-motion-stat" data-node-id="2182:1744" data-count-target="15" data-count-suffix="%">15%</div>
+              <p class="f-metric-label" data-node-id="2182:1745">Cost Savings</p>
+              <div class="f-editorial-rule f-anim-rule" data-node-id="2182:1746"></div>
+            </div>
+
+            <div class="f-metric-row" data-anim="fade-up">
+              <div class="f-metric-val f-val-blue f-figma-motion-stat" data-node-id="2182:1747" data-count-target="1" data-count-suffix=" Ton+" data-count-decimals="1">1 Ton+</div>
+              <p class="f-metric-label" data-node-id="2182:1748">Engineered Capacity</p>
+              <div class="f-editorial-rule f-anim-rule" data-node-id="2182:1749"></div>
+            </div>
+
+            <div class="f-metric-row" data-anim="fade-up">
+              <div class="f-metric-val f-val-lime f-figma-motion-stat" data-node-id="2182:1750" data-count-target="500" data-count-suffix="+">500+</div>
+              <p class="f-metric-label" data-node-id="2182:1751">Projects. Real-world performance.</p>
+              <div class="f-editorial-rule f-anim-rule" data-node-id="2182:1752"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 06 / INSIDE ECONOVUS — MADE WITH PURPOSE (Figma Node 2182:1725) ─── -->
+    <section id="inside-econovus" class="f-section f-inside" data-node-id="2182:1725">
+      <!-- Top Decorative Color Bars (Figma Nodes 2182:1731 & 2182:1732) -->
+      <div class="f-inside-top-bar-olive" data-node-id="2182:1731"></div>
+      <div class="f-inside-top-bar-grad" data-node-id="2182:1732"></div>
+
+      <div class="f-inside-layout">
+        <!-- Left Media Column with Video + Green Offset Backing (Figma Nodes 2182:1726 & 2182:1729) -->
+        <div class="f-inside-media-col" data-anim="fade-up">
+          <div class="f-inside-green-backing" data-node-id="2182:1726"></div>
+          <div class="f-inside-video-frame" data-node-id="2182:1729">
+            <video
+              class="f-inside-video"
+              id="made-with-purpose-video"
+              src="./videos/purpose-video.mp4"
+              poster="./figma/manufacturing-people.png"
+              autoplay
+              loop
+              muted
+              playsinline
+            ></video>
+          </div>
+        </div>
+
+        <!-- Right Copy Column -->
+        <div class="f-inside-copy-col" data-anim="fade-up">
+          <p class="f-overline f-overline-forest" data-node-id="2182:1730">
+            04 / INSIDE ECONOVUS
+          </p>
+          <h2 class="f-inside-title" data-node-id="2182:1727">
+            <span>Made with</span>
+            <span>purpose.</span>
+            <span>Built to perform.</span>
+          </h2>
+          <p class="f-inside-desc" data-node-id="2182:1728">
+            Step inside the thinking, people and processes behind our packaging. See how better design becomes real-world impact.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 08 / INDIA. BUILT FOR THE WORLD. (Figma Node 2182:1754) ─── -->
+    <section id="global-expertise" class="f-section f-global" data-node-id="2182:1754">
+      <div class="f-global-top">
+        <div class="f-global-left" data-anim="fade-up">
+          <p class="f-overline f-overline-dark" data-node-id="2182:1756">
+            08 / GLOBAL EXPERTISE
+          </p>
+          <h2 class="f-global-title" data-node-id="2182:1757">
+            <span>India.</span>
+            <span>Built for the world.</span>
+          </h2>
+        </div>
+
+        <div class="f-global-right-panel" data-node-id="2182:1755" data-anim="fade-up">
+          <div class="f-global-right-inner">
+            <div class="f-global-lead" data-node-id="2182:1758">
+              <p>Carbon-neutral thinking.</p>
+              <p>Industrial-strength engineering.</p>
+            </div>
+            <p class="f-global-sub" data-node-id="2182:1759">
+              From complex cargo to circular systems, we protect what matters — without costing the earth.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wide Factory Exterior Panorama (Figma Node 2182:1760) -->
+      <div class="f-global-panorama" data-node-id="2182:1760">
+        <img src="./figma/manufacturing-export.png" alt="Econovus Manufacturing Facility India">
+      </div>
+    </section>
+
+    <!-- ─── 09 / START A CONVERSATION (Figma Node 2182:1761) ─── -->
+    <section id="contact" class="f-section f-contact" data-node-id="2182:1761">
+      <!-- Soft lime atmospheric light (Figma Node 2182:1783) -->
+      <div class="f-contact-atmos-light" data-node-id="2182:1783">
+        <img src="./figma/light-contact.svg" alt="" width="1693" height="1512">
+      </div>
+
+      <!-- Signature flowing contours (Figma Node 2182:1765) -->
+      <div class="f-contact-contours" data-node-id="2182:1765">
+        <img src="./figma/contours-contact.svg" alt="" width="3476" height="2055">
+      </div>
+
+      <div class="f-container f-contact-container">
+        <!-- Left Copy + Final 3D Logo Anchor -->
+        <div class="f-contact-left">
+          <div class="f-contact-headings" data-anim="fade-up">
+            <p class="f-overline f-overline-dark" data-node-id="2182:1762">
+              LET’S BUILD SOMETHING BETTER
+            </p>
+            <h2 class="f-display-title f-title-dark" data-node-id="2182:1763">
+              <span>Your next shipment.</span>
+              <span>A better starting point.</span>
+            </h2>
+            <div class="f-contact-lead" data-node-id="2182:1764">
+              <p>Tell us what you need to protect. We’ll help</p>
+              <p>you find a smarter, more sustainable way.</p>
+            </div>
+          </div>
+
+          <!-- Target Anchor 4 for 3D Morphing Logo (Figma Node 2182:1784) -->
+          <div class="f-contact-logo-slot" id="logo-anchor-contact" data-node-id="2182:1784">
+            <img src="./figma/asset-1.svg" alt="Econovus Circular Emblem" class="f-logo-ref-img" width="289" height="263">
+          </div>
+        </div>
+
+        <!-- Right Enquiry Form Card (Figma Node 2182:1766) -->
+        <div class="f-contact-form-card" data-node-id="2182:1766" data-anim="fade-up">
+          <form id="contact-form" class="f-enquiry-form">
+            <div class="f-form-field">
+              <label for="full-name" data-node-id="2182:1767">Full name</label>
+              <input type="text" id="full-name" name="name" placeholder="Enter full name" required data-node-id="2182:1768">
+              <div class="f-form-rule" data-node-id="2182:1769"></div>
+            </div>
+
+            <div class="f-form-field">
+              <label for="work-email" data-node-id="2182:1770">Work email</label>
+              <input type="email" id="work-email" name="email" placeholder="Enter work email" required data-node-id="2182:1771">
+              <div class="f-form-rule" data-node-id="2182:1772"></div>
+            </div>
+
+            <div class="f-form-field">
+              <label for="company" data-node-id="2182:1773">Company</label>
+              <input type="text" id="company" name="company" placeholder="Enter company" required data-node-id="2182:1774">
+              <div class="f-form-rule" data-node-id="2182:1775"></div>
+            </div>
+
+            <div class="f-form-field">
+              <label for="requirement" data-node-id="2182:1776">What are you looking to package?</label>
+              <textarea id="requirement" name="message" rows="2" placeholder="Tell us about your product and requirements…" data-node-id="2182:1777"></textarea>
+              <div class="f-form-rule" data-node-id="2182:1778"></div>
+            </div>
+
+            <p class="f-form-privacy" data-node-id="2182:1779">
+              By submitting, you agree to our privacy policy.
+            </p>
+
+            <button type="submit" class="f-btn-rect f-btn-dark-teal f-btn-submit" id="submit-btn" data-node-id="2182:1780">
+              <span data-node-id="2182:1781">Send enquiry</span>
+              <span class="f-btn-arrow" data-node-id="2182:1782">↗</span>
+            </button>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ═══════ FOOTER ═══════ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <img src="./assets/logos/econovus-wordmark.svg" alt="Econovus" height="30">
-          <p class="footer-tagline">Engineered Packaging Solutions for a sustainable future.</p>
+  <!-- ═══════ 4. SHARED WEBSITE FOOTER (Figma Node 2182:1662) ═══════ -->
+  <footer class="f-footer" data-node-id="2182:1662">
+    <div class="f-container f-footer-container">
+      <div class="f-footer-top">
+        <div class="f-footer-brand">
+          <a href="./index.html" class="f-footer-logo" data-node-id="I2182:1662;2004:67">
+            <img src="./figma/wordmark-footer.svg" alt="Econovus" width="399" height="48">
+          </a>
+          <div class="f-footer-tagline" data-node-id="I2182:1662;2004:89">
+            <p>Better packaging.</p>
+            <p>A lighter footprint.</p>
+          </div>
         </div>
-        <div class="footer-links">
-          <div class="footer-col">
-            <h4>Solutions</h4>
-            <a href="#">Export Packaging</a>
-            <a href="#">Dangerous Goods</a>
-            <a href="#">Automotive</a>
-            <a href="#">Returnable Systems</a>
+
+        <div class="f-footer-cols">
+          <div class="f-footer-col">
+            <h4 class="f-footer-heading" data-node-id="I2182:1662;2004:90">EXPLORE</h4>
+            <a href="./about.html" data-node-id="I2182:1662;2004:1693">About us</a>
+            <a href="#solutions" data-node-id="I2182:1662;2004:1694">Solutions</a>
+            <a href="#sustainability" data-node-id="I2182:1662;2004:1695">Sustainability</a>
           </div>
-          <div class="footer-col">
-            <h4>Company</h4>
-            <a href="#">About Us</a>
-            <a href="#">Sustainability</a>
-            <a href="#">Technology</a>
-            <a href="#">Careers</a>
+
+          <div class="f-footer-col">
+            <h4 class="f-footer-heading" data-node-id="I2182:1662;2004:92">CONNECT</h4>
+            <a href="#engineering" data-node-id="I2182:1662;2004:1696">Technology</a>
+            <a href="#inside-econovus" data-node-id="I2182:1662;2004:1697">Articles &amp; insights</a>
+            <a href="#contact" data-node-id="I2182:1662;2004:1698">Get in touch</a>
           </div>
-          <div class="footer-col">
-            <h4>Connect</h4>
-            <a href="#">LinkedIn</a>
-            <a href="#">Instagram</a>
-            <a href="#">Facebook</a>
-            <a href="#">Contact Us</a>
+
+          <div class="f-footer-col f-footer-col-statement">
+            <h4 class="f-footer-heading" data-node-id="I2182:1662;2004:94">INDIA. BUILT FOR THE WORLD.</h4>
+            <div class="f-footer-statement" data-node-id="I2182:1662;2004:95">
+              <p>Carbon-neutral thinking.</p>
+              <p>Industrial-strength engineering.</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© 2026 Econovus Packaging Pvt. Ltd. All rights reserved.</span>
-        <div class="footer-legal">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms & Conditions</a>
+
+      <div class="f-footer-divider" data-node-id="I2182:1662;2004:96"></div>
+
+      <div class="f-footer-bottom">
+        <p class="f-footer-copy" data-node-id="I2182:1662;2004:97">© Econovus. All rights reserved.</p>
+        <div class="f-footer-legal" data-node-id="I2182:1662;2004:98">
+          <a href="#privacy">Privacy policy</a>
+          <a href="#terms">Terms of use</a>
+          <a href="https://in.linkedin.com/in/econovus" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
       </div>
     </div>
   </footer>
-
-  <!-- Floating Chatbot Widget -->
-  <div class="chatbot-widget" id="chatbotWidget">
-      <div class="chatbot-header">
-          <div style="display: flex; align-items: center; gap: 10px;">
-              <div class="chatbot-avatar">
-                  <img src="./assets/logos/econovus-icon.svg" alt="Econovus" style="width: 24px; height: 24px;">
-              </div>
-              <div>
-                  <div style="font-weight: 600; font-size: 15px;">Econovus AI</div>
-                  <div style="font-size: 12px; opacity: 0.8; display: flex; align-items: center; gap: 4px;">
-                      <span style="width: 8px; height: 8px; background-color: #48bb78; border-radius: 50%; display: inline-block;"></span> Online
-                  </div>
-              </div>
-          </div>
-          <button class="chatbot-close" id="closeChat" aria-label="Close Chat">×</button>
-      </div>
-      <div class="chatbot-messages" id="chatbotMessages">
-          <div class="message ai-message">
-              Hello! I am the Econovus AI Assistant. How can I help you learn more about our engineered packaging solutions or website requirements?
-          </div>
-      </div>
-      <div class="chatbot-suggestions" id="chatbotSuggestions">
-          <button class="suggestion-chip">What is carbon-neutral packaging?</button>
-          <button class="suggestion-chip">How much does it cost?</button>
-          <button class="suggestion-chip">Contact an engineer</button>
-      </div>
-      <div class="chatbot-input-area">
-          <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Type your message..." autocomplete="off">
-          <button class="chatbot-send" id="sendChat" aria-label="Send Message">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-          </button>
-      </div>
-  </div>
-
-  <button class="chatbot-toggle" id="toggleChat" aria-label="Toggle Chat">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-  </button>
 
   <!-- Scripts -->
   <script type="module" src="./js/main.js"></script>

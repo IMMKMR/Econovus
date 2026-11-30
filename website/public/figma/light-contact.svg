@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1693" height="1512" viewBox="0 0 1693 1512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Soft lime / atmospheric light" cx="846.5" cy="756" rx="846.5" ry="756" fill="url(#paint0_radial_0_118)" fill-opacity="0.44"/>
+<defs>
+<radialGradient id="paint0_radial_0_118" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(846.5 756) scale(846.5 756)">
+<stop stop-color="#3AA0E6" stop-opacity="0.7"/>
+<stop offset="0.55" stop-color="#3AA0E6" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#3AA0E6" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

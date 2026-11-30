@@ -26,3 +26,8 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Python & Blender auto-backups
+**/__pycache__/
+*.pyc
+*.blend1

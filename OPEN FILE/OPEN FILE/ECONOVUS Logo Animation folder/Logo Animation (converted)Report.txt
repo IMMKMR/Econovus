@@ -1,0 +1,61 @@
+Report created: 
+	11/23/2026	8:03:43 PM
+
+Project name: Logo Animation (converted).aep
+
+Source files collected to: 
+	E:\2026\Covana Works\2026\November\Echonovas\OPEN FILE\ECONOVUS Logo Animation folder
+
+Source files collected: For all comps
+
+Collected comps:  
+	Main
+	Frame 1
+	Frame 2
+	▽ grid
+	Frame 3
+	▽ Clip path group
+	▽ clippath
+	▽ Group
+	▽ Group 2
+	▽ clippath-1
+	Frame 4
+	▽ Group 3
+	▽ Clip path group 2
+	▽ clippath-2
+	▽ Group 4
+	▽ Group 5
+	Asset 1.svg
+	Asset 1.svg 2
+	Logo forming
+	Final
+	Pre-comp 1
+	Asset 1.svg Comp 1
+	Final  with sfx
+	Final  with sfx 2
+	
+Number of collected files:  7
+
+Size of collected files:  407 KB
+
+Collected source files: 
+	E:\2026\Covana Works\2026\November\Echonovas\econovus_logo_1.jpg
+	E:\2026\Covana Works\2026\November\Echonovas\sfx\amadozapana-fx-logo-elegant-and-minimalist-287876.mp3
+	E:\2026\Covana Works\2026\November\Echonovas\sfx\cardboard_box_closin_#4-1794838187691.mp3
+	E:\2026\Covana Works\2026\November\Echonovas\sfx\freesound_community-paper-rustle-81855.mp3
+	E:\2026\Covana Works\2026\November\Echonovas\sfx\oxidvideos-cardbord-box-impact-453028.mp3
+	E:\2026\Covana Works\2026\November\Echonovas\sfx\universfield-swoosh-026-454861.mp3
+	E:\2026\Covana Works\2026\November\Echonovas\sfx\universfield-swoosh-07-351043.mp3
+	
+Rendering plug-ins:
+	Classic 3D
+	
+Effects used:  3
+
+Effect:  Bass & Treble
+	
+Effect:  Echo
+	
+Effect:  Tritone
+	
+
