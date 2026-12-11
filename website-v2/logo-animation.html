@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECONOVUS — Packaging to Identity (5-Second Logo Animation)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --bg-studio: #F8F9F5;
+      --bg-pure: #FFFFFF;
+      --ink: #084913;
+      --forest: #0A733A;
+      --natural: #29671C;
+      --olive: #578B1C;
+      --lime: #A4BC17;
+      --text-muted: #5b685c;
+      --surface: rgba(255, 255, 255, 0.88);
+      --border: rgba(8, 73, 19, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-studio);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease;
+    }
+
+    body.bg-pure {
+      background-color: var(--bg-pure);
+    }
+
+    /* Studio Stage */
+    .stage-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.95) 0%, rgba(248, 249, 245, 0) 70%);
+      perspective: 1200px;
+      user-select: none;
+    }
+
+    body.bg-pure .stage-wrapper {
+      background: #FFFFFF;
+    }
+
+    .stage {
+      position: relative;
+      width: min(95vw, 1320px);
+      height: min(82vh, 740px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Full-Stage Custom CAD Isometric & Ribbon Canvas */
+    .cad-stage-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      z-index: 3;
+    }
+
+    .cad-line {
+      stroke: rgba(60, 45, 30, 0.14);
+      stroke-width: 0.6;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .cad-line-thin {
+      stroke: none;
+    }
+
+    .pkg-label-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      fill: #1E3522;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+
+    .pkg-label-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 8.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      fill: #578B1C;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+
+    body.labels-off .pkg-label-group {
+      opacity: 0 !important;
+    }
+
+    /* Grounded Contact Shadow for Emblem */
+    .contact-shadow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 220px;
+      height: 24px;
+      transform: translate(-50%, 108px) scale(0.7);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(8, 73, 19, 0.18) 0%, rgba(8, 73, 19, 0.05) 52%, rgba(8, 73, 19, 0) 76%);
+      filter: blur(7px);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* Standalone Emblem (Asset 1.svg) */
+    .emblem-container {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 236px;
+      height: 215px;
+      transform: translate(-50%, -54%);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .emblem-3d-rig {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 53.77% 50.57%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .emblem-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .emblem-svg-depth {
+      transform: translate3d(-2.5px, 3.5px, -12px);
+      opacity: 0;
+      filter: blur(0.4px);
+    }
+
+    .emblem-svg-depth path {
+      fill: #084913 !important;
+      opacity: 0.22;
+    }
+
+    .emblem-svg-main .emblem-part {
+      transform-box: fill-box;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .e-cls-1 { fill: #0e5314; }
+    .e-cls-2 { fill: #27651a; }
+    .e-cls-3 { fill: #a4bb12; }
+    .e-cls-4 { fill: #56891b; }
+    .e-cls-5 { fill: #054610; }
+
+    /* Wordmark Container (Asset 2.svg Lockup) */
+    .wordmark-container {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(76vw, 760px);
+      transform: translate(-50%, -58%) scale(1.015);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      will-change: transform;
+      z-index: 6;
+    }
+
+    .wordmark-reveal-box {
+      width: 100%;
+      position: relative;
+      filter: drop-shadow(0 10px 22px rgba(8, 73, 19, 0.07));
+    }
+
+    .wordmark-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .wordmark-matte-group {
+      will-change: opacity;
+    }
+
+    .w-cls-1  { fill: #a4bc17; }
+    .w-cls-2  { fill: #0a733a; }
+    .w-cls-3  { fill: #29671c; }
+    .w-cls-4  { fill: #28661b; }
+    .w-cls-5  { fill: #578b1c; }
+    .w-cls-6  { fill: #0a733b; }
+    .w-cls-7  { fill: #0f5415; }
+    .w-cls-8  { fill: #0d753d; }
+    .w-cls-10 { fill: #0c743c; }
+    .w-cls-11 { fill: #09733a; }
+    .w-cls-12 { fill: #084913; }
+
+    /* Taglines (Scene 04–05) */
+    .tagline-block {
+      margin-top: clamp(20px, 3vw, 34px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .tagline-primary {
+      font-size: clamp(10px, 1.25vw, 14px);
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(8px);
+      padding-left: 0.32em;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    .tagline-pillars {
+      font-size: clamp(9px, 0.95vw, 11px);
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--olive);
+      opacity: 0;
+      transform: translateY(6px);
+      padding-left: 0.28em;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    @media (max-width: 640px) {
+      .tagline-primary, .tagline-pillars {
+        letter-spacing: 0.16em;
+        padding-left: 0.16em;
+        white-space: normal;
+      }
+      .emblem-container {
+        width: 174px;
+        height: 158px;
+      }
+    }
+
+    /* ── Studio Control Dock ── */
+    .controls-dock {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: min(94vw, 840px);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 12px 36px rgba(8, 73, 19, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    body.ui-hidden .controls-dock,
+    body.ui-hidden .top-badge {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(16px);
+    }
+
+    body.ui-hidden .top-badge {
+      transform: translateY(-12px);
+    }
+
+    .top-badge {
+      position: fixed;
+      top: 20px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 100;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .badge-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px rgba(164, 188, 23, 0.8);
+    }
+
+    .scene-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .scene-label {
+      color: var(--forest);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timecode {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    .scrubber-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(8, 73, 19, 0.12);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--forest);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.25);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+
+    .scrubber::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    .scrubber::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--forest);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.25);
+      cursor: grab;
+    }
+
+    .buttons-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #f0f4ec;
+      border-color: rgba(8, 73, 19, 0.28);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+    }
+
+    .ctrl-btn.primary:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .ctrl-btn.active {
+      background: #e9f3df;
+      border-color: var(--olive);
+      color: var(--ink);
+    }
+
+    .ctrl-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .hint-float {
+      position: fixed;
+      bottom: 8px;
+      right: 16px;
+      font-size: 10px;
+      color: rgba(8, 73, 19, 0.42);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 100;
+    }
+
+    body.ui-hidden .hint-float {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Info Badges -->
+  <div class="top-badge">
+    <div class="badge-pill">
+      <span class="badge-dot"></span>
+      <span>Econovus · Packaging to Identity</span>
+    </div>
+    <div class="badge-pill">
+      <span>25 FPS · 125 Frames · Custom CAD Isometric</span>
+    </div>
+  </div>
+
+  <!-- Main Stage -->
+  <main class="stage-wrapper" id="stage-wrapper">
+    <div class="stage" id="stage">
+      <div class="contact-shadow" id="contact-shadow"></div>
+
+      <!-- ═════════════════════════════════════════════════════════════════
+           CUSTOM SOLIDWORKS / CAD ISOMETRIC PACKAGING STAGE (1280 x 720)
+           Authentic bespoke illustrations matching Econovus's actual products:
+           1. UN-3480 Framed Plywood Battery Crate (Top-Left)
+           2. Telescopic Corrugated Sleeve Box on Pallet (Top-Right)
+           3. Returnable Plastic Sleeve-Pack Pallet Container (Bottom-Left)
+           4. Automotive Exploded Slotted Dunnage & Crate (Bottom-Right)
+           ═════════════════════════════════════════════════════════════════ -->
+      <svg class="cad-stage-svg" id="cad-stage-svg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="ribbon-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <!-- Circular Merge Clip so converging boxes round off cleanly into the exact R=112 circle -->
+          <clipPath id="units-merge-clip">
+            <circle id="units-clip-circle" cx="648" cy="343" r="420" />
+          </clipPath>
+        </defs>
+
+        <g id="cad-blueprint-guides" opacity="0"></g>
+
+        <g id="units-clip-wrapper" clip-path="url(#units-merge-clip)">
+          <!-- ─────────────────────────────────────────────────────────────
+               BOX 1 (Back-Right Kraft Box -> Circle Upper-Right -18°):
+               Clean 3-Face Smooth-Shaded Isometric Solid Box (Exact 2:1 Isometric)
+               ───────────────────────────────────────────────────────────── -->
+          <g id="unit-export" transform="translate(722, 316) scale(0.84)">
+            <polygon id="exp-shadow" points="0,8 84,50 0,92 -84,50" fill="#084913" opacity="0.09" />
+            <polygon id="exp-wall-left"  class="cad-line" points="-78,-14 0,25 0,83 -78,44" fill="#CCA57C" />
+            <polygon id="exp-wall-right" class="cad-line" points="0,25 78,-14 78,44 0,83" fill="#B0885E" />
+            <polygon id="exp-lid-top"    class="cad-line" points="0,-53 78,-14 0,25 -78,-14" fill="#E3C49F" />
+            <!-- Subtle Kraft Tape Strip across top seam -->
+            <polygon class="box-tape" points="-42,-35 36,4 42,1 -36,-38" fill="#D5B187" opacity="0.75" />
+            <polygon class="box-tape" points="36,4 42,1 42,14 36,17" fill="#BC966B" opacity="0.7" />
+          </g>
+
+          <!-- ─────────────────────────────────────────────────────────────
+               BOX 2 (Central Architectural Pedestal Cube -> Circle Upper-Left 198°):
+               Clean Warm-Ivory Pedestal Cube (Matching reference stack photo!)
+               ───────────────────────────────────────────────────────────── -->
+          <g id="unit-battery" transform="translate(626, 362) scale(1.06)">
+            <polygon id="bat-shadow" points="0,6 94,53 0,100 -94,53" fill="#084913" opacity="0.11" />
+            <polygon id="bat-wall-left"  class="cad-line" points="-88,-16 0,28 0,88 -88,44" fill="#E4DFD5" />
+            <polygon id="bat-wall-right" class="cad-line" points="0,28 88,-16 88,44 0,88" fill="#CBC4B6" />
+            <polygon id="bat-lid-top"    class="cad-line" points="0,-60 88,-16 0,28 -88,-16" fill="#F6F3EC" />
+          </g>
+
+          <!-- ─────────────────────────────────────────────────────────────
+               BOX 3 (Top Hero Box Sitting FLUSH on Central Pedestal -> Circle Top -90°):
+               Clean Eco-Kraft Solid Box with Subtle Green Eco-Tape Strip
+               ───────────────────────────────────────────────────────────── -->
+          <g id="unit-carbon" transform="translate(626, 286) scale(0.76)">
+            <polygon id="carb-shadow" points="0,24 80,64 0,104 -80,64" fill="#084913" opacity="0.10" />
+            <polygon id="carb-wall-left"  class="cad-line" points="-76,-14 0,24 0,80 -76,42" fill="#CEAC82" />
+            <polygon id="carb-wall-right" class="cad-line" points="0,24 76,-14 76,42 0,80" fill="#B38F64" />
+            <polygon id="carb-lid-top"    class="cad-line" points="0,-52 76,-14 0,24 -76,-14" fill="#E6C8A3" />
+            <!-- Subtle Carbon-Neutral Eco-Green Tape Strip -->
+            <polygon class="box-tape" points="-40,-34 36,4 40,2 -36,-36" fill="#88A844" opacity="0.82" />
+            <polygon class="box-tape" points="36,4 40,2 40,15 36,17" fill="#578B1C" opacity="0.78" />
+          </g>
+
+          <!-- ─────────────────────────────────────────────────────────────
+               BOX 4 (Front-Left Floor Box -> Circle Lower-Left 126°):
+               Clean Smooth-Shaded Solid Box
+               ───────────────────────────────────────────────────────────── -->
+          <g id="unit-returnable" transform="translate(510, 404) scale(0.82)">
+            <polygon id="ret-shadow" points="0,8 84,50 0,92 -84,50" fill="#084913" opacity="0.10" />
+            <polygon id="ret-wall-left"  class="cad-line" points="-78,-14 0,25 0,83 -78,44" fill="#C7A076" />
+            <polygon id="ret-wall-right" class="cad-line" points="0,25 78,-14 78,44 0,83" fill="#AB8358" />
+            <polygon id="ret-lid-top"    class="cad-line" points="0,-53 78,-14 0,25 -78,-14" fill="#DFC09A" />
+            <polygon class="box-tape" points="-40,-34 38,5 42,3 -36,-36" fill="#D1AE84" opacity="0.75" />
+            <polygon class="box-tape" points="-40,-34 -36,-32 -36,-19 -40,-21" fill="#B89267" opacity="0.7" />
+          </g>
+
+          <!-- ─────────────────────────────────────────────────────────────
+               BOX 5 (Front-Right Floor Box -> Circle Lower-Right 54°):
+               Clean Smooth-Shaded Solid Box
+               ───────────────────────────────────────────────────────────── -->
+          <g id="unit-automotive" transform="translate(744, 404) scale(0.84)">
+            <polygon id="auto-shadow" points="0,8 84,50 0,92 -84,50" fill="#084913" opacity="0.10" />
+            <polygon id="auto-wall-left"  class="cad-line" points="-78,-14 0,25 0,83 -78,44" fill="#CFA87D" />
+            <polygon id="auto-wall-right" class="cad-line" points="0,25 78,-14 78,44 0,83" fill="#B48C60" />
+            <polygon id="auto-lid-top"    class="cad-line" points="0,-53 78,-14 0,25 -78,-14" fill="#E6C8A2" />
+            <polygon class="box-tape" points="-40,-34 38,5 42,3 -36,-36" fill="#D8B68C" opacity="0.75" />
+            <polygon class="box-tape" points="38,5 42,3 42,16 38,18" fill="#BF996E" opacity="0.7" />
+          </g>
+        </g>
+
+        <g id="solid-circle-rig" opacity="0"></g>
+      </svg>
+
+      <!-- ═════════════════════════════════════════════════════════════════
+           EXACT ECONOVUS EMBLEM (Asset 1.svg — Zero Distortion!)
+           Contains the Solid Green Circle disc (#emblem-solid-disc) in the
+           EXACT same coordinate space (cx=155.5, cy=133.2, r=130.2) so the
+           Solid Circle rotates and carves directly into the 10 Emblem layers!
+           ═════════════════════════════════════════════════════════════════ -->
+      <div class="emblem-container" id="emblem-container">
+        <div class="emblem-3d-rig" id="emblem-3d-rig">
+          <svg class="emblem-svg emblem-svg-depth" id="emblem-depth" viewBox="0 0 289.17 263.41" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g id="depth-paths"></g>
+          </svg>
+
+          <svg class="emblem-svg emblem-svg-main" id="emblem-svg" viewBox="0 0 289.17 263.41" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="energy-glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <!-- Pure Perfect Circle Clip for the Solid Multi-Crescent Circle (00:01 in reference video!) -->
+              <clipPath id="perfect-circle-clip">
+                <circle cx="155.5" cy="133.2" r="130.4" />
+              </clipPath>
+
+              <clipPath id="emblem-outer-bound">
+                <circle cx="155.5" cy="133.2" r="131.2" />
+                <path d="M76.78,48.11C25.03,83.78,2.76,146.34,25.99,205.52-16.55,150.28-5.33,77.19,48.38,33.29l28.41,14.82Z"/>
+              </clipPath>
+
+              <linearGradient id="solid-disc-grad" x1="12%" y1="8%" x2="88%" y2="92%">
+                <stop offset="0%"   stop-color="#A4BB12" />
+                <stop offset="28%"  stop-color="#56891B" />
+                <stop offset="58%"  stop-color="#27651A" />
+                <stop offset="82%"  stop-color="#0E5314" />
+                <stop offset="100%" stop-color="#054610" />
+              </linearGradient>
+
+              <clipPath id="emblem-silhouette-clip">
+                <path d="M119.06,69.92l-2.54,3.78c-9.73,5.84-18.57,12.99-27,20.55l-.14,3.19-27.14-13.59-.11,44.45-2.05,8.7c-13.25,29.62-14.07,63.48-3.07,93.94l-.31,4.81c-8.5-4.66-15.15-11.96-22.26-18.97-3.74-3.68-6.83-7.11-8.47-11.27-12.68-21.74-13.51-50.73-8.25-74.91,6.94-31.94,27.5-63.03,54.46-81.69.57-.39,1.31-.55,2.09-.69s1.65-.15,2.49-.12l42.28,21.81Z"/>
+                <path d="M76.78,48.11C25.03,83.78,2.76,146.34,25.99,205.52-16.55,150.28-5.33,77.19,48.38,33.29l28.41,14.82Z"/>
+                <path d="M56.71,235.76c-13.98-34.98-12.29-74.43,5.42-107.46l-.02,111.14c-2.73-.54-3.84-2.83-5.41-3.69Z"/>
+                <path d="M275.08,110.31c-1.04,1.42-2.33,2.16-4.24,3.4l-132.01,70.37.11,37.26,150.24-81.91c-2.11,33.54-17.64,62.5-41.11,84.32-23.39,21.71-52.73,34.74-84.49,38.38-17.72,2.45-34.76,1.2-51.69-2.26-2.51-.68-4.13-1.92-4.87-3.73-6.26-75.37,49.76-135.03,122.07-147.3,7.8-1.32,37.32-4.36,43.43-1.09,1.12.6,2,1.4,2.58,2.56Z"/>
+                <path d="M276.16,110.58c-.24.12-.78-.2-1.08-.27-8.68-1.96-18.24-2.04-27.79-1.5-79.98,4.5-145.93,67.25-138.14,149.07,1.19.58,2.27,1.24,2.73,1.99-4.78-.98-9.8-1.71-14.58-4.2l.05-109.03,1.3-4.63c14.89-21.86,36.62-39.13,60.57-49.93l4.92,1.05,32.43,16.7,6.14-2.8c5.5-.26,10.03-2.17,13.59-5.74,2.59.03,14.14-7.8,14.38-8.61.03-.1-.12-1.41-.39-1.94-3.78-2.39-7.26-5.72-1.61-7.96,6.46-2.55,42.72,3.78,49.18,8.33,4.78,3.37,9.15,13.39,1.36,15.41l-3.07,4.07Z"/>
+                <path d="M263.61,57.77c4.22,3.41,7.11,8.59,9.54,13.97l-5.25-.58c-32.72-17.63-67.08-20.49-103.29-15.52-.41.06-.77.45-1.11.95l-48.96-25.39c-1.1-1.67-.94-2.54.8-3.28,23.78-10.08,62.37-8.9,87.27-2.92,21.92,5.27,45.93,15.74,61.01,32.77Z"/>
+                <path d="M263.61,57.77c-17.39-14.04-36.86-24.5-59.05-30.22-29.09-7.5-59.07-6.85-87.71,1.9-1.15.35-1.79,1.05-2.31,1.75l-33.81-17.79C142.59-13.39,214.7.52,258.68,50.36c2.16,2.45,3.79,4.74,4.94,7.41Z"/>
+                <path d="M164.13,93.14c-2.25-.16-3.9.63-6.11,1.66-24.83,11.58-45.27,29.6-60.68,51.84l-.04-45.42-7.91-3.78-2.8-3.21c10.12-9.2,20.42-17.61,32.47-24.31l45.07,23.22Z"/>
+                <path d="M273.15,71.73c4.3,4.95,6.44,12.11,8.97,18.54l-4.92.37c-18.51-6.91-38.56-9.38-58.22-8.48,1.26.63,1.26,1.65.71,3.06l-56.2-28.63c-.09-.69-.68-1.19-.58-2.34,37.88-7.4,76.56-1.45,110.23,17.49Z"/>
+                <path d="M282.12,90.27c1.86,4.72,3.19,9.64,4.44,15.1l-10.4,5.21c.45-1.65.34-3.65,1.54-5.54l4.07-1.88c-.96-10.94-7.36-12.37-17.26-14.64l-9.88-2.27c-3.36-.77-6.44-.74-9.91-1.07-6.13-.59-11.8-1.42-17.52-.06,1.63,3.77,2.71,5.56,5.47,5.71.48.4.57,1.88,0,2.08-5.63,2.05-5.47,8.27-15.46,9.7-2.06,4.53-10.32,6.58-14.52,4.43l27.82-15.49-10.83-6.33-6.18-4.7c23.08-2.16,46.65,1.59,68.61,9.76Z"/>
+              </clipPath>
+
+              <linearGradient id="sweep-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                <stop offset="38%" stop-color="#e9f5a3" stop-opacity="0.22" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.62" />
+                <stop offset="62%" stop-color="#a4bc17" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- SOLID MULTI-CRESCENT GREEN CIRCLE (Exact 00:01 state from reference video!)
+                 Uses the exact cubic Bezier curves of Asset 1.svg clipped to a 100% perfect circle
+                 so when the 3 white isometric channels open during rotation, the
+                 5 curved green bands match Asset 1.svg with 0.0px shift! -->
+            <g id="emblem-solid-disc" clip-path="url(#perfect-circle-clip)">
+              <circle cx="155.5" cy="133.2" r="132" fill="#56891B" />
+              <path fill="#A4BB12" d="M 25.99,205.52 C -16.55,150.28 -5.33,77.19 48.38,33.29 C 110,-14 212,-2 263.61,57.77 C 228,22 162,14 106,33 C 42,56 8,136 25.99,205.52 Z" />
+              <path fill="#27651A" d="M 56.71,235.76 C 42.73,200.78 44.42,161.33 62.13,128.30 C 78.5,95.5 112.5,67.5 163.5,55.66 C 199.7,50.69 234.1,53.55 266.8,71.18 L 285,72 L 289,264 L 56.71,264 Z" />
+              <path fill="#0E5314" d="M 94.0,256.0 C 89.5,212.0 91.0,168.0 97.3,146.6 C 112.7,124.4 133.2,106.3 158.0,94.8 C 192.0,79.5 238.0,76.5 282.12,90.27 L 289,90 L 289,264 L 94.0,264 Z" />
+              <path fill="#054610" d="M 109.15,258.15 C 101.36,176.33 167.31,113.58 247.29,109.08 C 256.84,108.54 266.4,108.62 276.16,110.58 L 289,110.58 L 289,264 L 109.15,264 Z" />
+            </g>
+
+            <!-- Original Asset 1.svg 10 Vector Paths (100% Unclipped & Exact!) -->
+            <g id="emblem-layers">
+              <path id="p-deep-base"   class="emblem-part e-cls-5" d="M275.08,110.31c-1.04,1.42-2.33,2.16-4.24,3.4l-132.01,70.37.11,37.26,150.24-81.91c-2.11,33.54-17.64,62.5-41.11,84.32-23.39,21.71-52.73,34.74-84.49,38.38-17.72,2.45-34.76,1.2-51.69-2.26-2.51-.68-4.13-1.92-4.87-3.73-6.26-75.37,49.76-135.03,122.07-147.3,7.8-1.32,37.32-4.36,43.43-1.09,1.12.6,2,1.4,2.58,2.56Z"/>
+              <path id="p-dark-inner"  class="emblem-part e-cls-1" d="M276.16,110.58c-.24.12-.78-.2-1.08-.27-8.68-1.96-18.24-2.04-27.79-1.5-79.98,4.5-145.93,67.25-138.14,149.07,1.19.58,2.27,1.24,2.73,1.99-4.78-.98-9.8-1.71-14.58-4.2l.05-109.03,1.3-4.63c14.89-21.86,36.62-39.13,60.57-49.93l4.92,1.05,32.43,16.7,6.14-2.8c5.5-.26,10.03-2.17,13.59-5.74,2.59.03,14.14-7.8,14.38-8.61.03-.1-.12-1.41-.39-1.94-3.78-2.39-7.26-5.72-1.61-7.96,6.46-2.55,42.72,3.78,49.18,8.33,4.78,3.37,9.15,13.39,1.36,15.41l-3.07,4.07Z"/>
+              <path id="p-dark-fold"   class="emblem-part e-cls-1" d="M282.12,90.27c1.86,4.72,3.19,9.64,4.44,15.1l-10.4,5.21c.45-1.65.34-3.65,1.54-5.54l4.07-1.88c-.96-10.94-7.36-12.37-17.26-14.64l-9.88-2.27c-3.36-.77-6.44-.74-9.91-1.07-6.13-.59-11.8-1.42-17.52-.06,1.63,3.77,2.71,5.56,5.47,5.71.48.4.57,1.88,0,2.08-5.63,2.05-5.47,8.27-15.46,9.7-2.06,4.53-10.32,6.58-14.52,4.43l27.82-15.49-10.83-6.33-6.18-4.7c23.08-2.16,46.65,1.59,68.61,9.76Z"/>
+              <path id="p-mid-stem"    class="emblem-part e-cls-2" d="M56.71,235.76c-13.98-34.98-12.29-74.43,5.42-107.46l-.02,111.14c-2.73-.54-3.84-2.83-5.41-3.69Z"/>
+              <path id="p-mid-center"  class="emblem-part e-cls-2" d="M164.13,93.14c-2.25-.16-3.9.63-6.11,1.66-24.83,11.58-45.27,29.6-60.68,51.84l-.04-45.42-7.91-3.78-2.8-3.21c10.12-9.2,20.42-17.61,32.47-24.31l45.07,23.22Z"/>
+              <path id="p-mid-top"     class="emblem-part e-cls-2" d="M273.15,71.73c4.3,4.95,6.44,12.11,8.97,18.54l-4.92.37c-18.51-6.91-38.56-9.38-58.22-8.48,1.26.63,1.26,1.65.71,3.06l-56.2-28.63c-.09-.69-.68-1.19-.58-2.34,37.88-7.4,76.56-1.45,110.23,17.49Z"/>
+              <path id="p-olive-left"  class="emblem-part e-cls-4" d="M119.06,69.92l-2.54,3.78c-9.73,5.84-18.57,12.99-27,20.55l-.14,3.19-27.14-13.59-.11,44.45-2.05,8.7c-13.25,29.62-14.07,63.48-3.07,93.94l-.31,4.81c-8.5-4.66-15.15-11.96-22.26-18.97-3.74-3.68-6.83-7.11-8.47-11.27-12.68-21.74-13.51-50.73-8.25-74.91,6.94-31.94,27.5-63.03,54.46-81.69.57-.39,1.31-.55,2.09-.69s1.65-.15,2.49-.12l42.28,21.81Z"/>
+              <path id="p-olive-top"   class="emblem-part e-cls-4" d="M263.61,57.77c4.22,3.41,7.11,8.59,9.54,13.97l-5.25-.58c-32.72-17.63-67.08-20.49-103.29-15.52-.41.06-.77.45-1.11.95l-48.96-25.39c-1.1-1.67-.94-2.54.8-3.28,23.78-10.08,62.37-8.9,87.27-2.92,21.92,5.27,45.93,15.74,61.01,32.77Z"/>
+              <path id="p-lime-left"   class="emblem-part e-cls-3" d="M76.78,48.11C25.03,83.78,2.76,146.34,25.99,205.52-16.55,150.28-5.33,77.19,48.38,33.29l28.41,14.82Z"/>
+              <path id="p-lime-top"    class="emblem-part e-cls-3" d="M263.61,57.77c-17.39-14.04-36.86-24.5-59.05-30.22-29.09-7.5-59.07-6.85-87.71,1.9-1.15.35-1.79,1.05-2.31,1.75l-33.81-17.79C142.59-13.39,214.7.52,258.68,50.36c2.16,2.45,3.79,4.74,4.94,7.41Z"/>
+            </g>
+
+            <!-- Specular Light Sweep -->
+            <g clip-path="url(#emblem-silhouette-clip)" pointer-events="none">
+              <rect id="light-sweep-rect" x="-220" y="-90" width="130" height="460"
+                    transform="rotate(-24 144 132)" fill="url(#sweep-grad)" opacity="0" />
+            </g>
+
+            <!-- Circular Energy Highlight Trail -->
+            <path id="energy-trail"
+              d="M 38,218 C -16,158 -6,66 64,21 C 134,-23 228,-4 268,62 C 301,116 286,192 232,235 C 176,278 92,272 44,225"
+              fill="none" stroke="#A4BC17" stroke-width="2.8" stroke-linecap="round"
+              filter="url(#energy-glow)" opacity="0" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Complete Wordmark Lockup (Asset 2.svg — Scenes 04 & 05) -->
+      <div class="wordmark-container" id="wordmark-container">
+        <div class="wordmark-reveal-box">
+          <svg class="wordmark-svg" id="wordmark-svg" viewBox="0 0 1038.96 126.08" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="wordmark-alpha-matte">
+                <rect id="matte-rect" x="-20" y="-20" width="0" height="170" />
+              </clipPath>
+            </defs>
+
+            <!-- Embedded Emblem inside Asset 2.svg -->
+            <g id="lockup-emblem" opacity="0">
+              <path class="w-cls-12" d="M375.3,52.27l-62.3,33.49.22,16.43,69.43-37.77c-1.07,20.74-13.32,38.09-30.71,48.57-16.68,9.67-36.17,12.09-54.53,7.61,1.31-1.88.84-3.99.82-6.54-.26-38.67,35-65.98,74.54-63.57,1.33.08,2.03.9,2.52,1.77Z"/>
+              <path class="w-cls-7" d="M379.27,42.37c.36,1.68,2.64,4.13,1.51,6.45-1,2.04-3.9,2.61-5.47,3.45-.49-.88-1.19-1.69-2.52-1.77-39.54-2.41-74.8,24.9-74.54,63.57.02,2.55.48,4.65-.82,6.54-.93-.07-4.54-.59-4.53-2.41l.02-50.85c8.47-10.23,18.19-19.17,30.54-24.53l15.89,8.05,15.24-8.24-8.33-4.43c11.04-2.12,22.57-.16,33.03,4.19Z"/>
+              <path class="w-cls-5" d="M284.51,22.82l18.97,9.68c-5.65,3.17-13.79,8.35-15.29,12.55-3.51-1.79-6.62-4.07-11.01-5.25v20.37c-1.72.83-2.36,2.78-3.19,4.86-5.75,14.44-5.12,30.31,0,44.58-5.37-3.83-11.83-8.24-14.25-14.44-9.33-23.95-2.38-50.49,17.16-67.28,2.53-2.17,4.51-4.36,7.61-5.07Z"/>
+              <path class="w-cls-1" d="M284.51,22.82c-3.1.71-5.08,2.9-7.61,5.07-19.54,16.79-26.49,43.33-17.16,67.28-19.03-24.71-14.48-59.81,10.57-79.49l14.2,7.14Z"/>
+              <path class="w-cls-5" d="M368.57,24.03c2.23,2.66,4.31,5.24,5.96,8.21-16.12-7.71-34.07-10.64-51.4-6.08l-22-11.35c.68-1.08,2.02-1.5,3.7-1.93,22.31-5.73,44.96-1.32,63.74,11.14Z"/>
+              <path class="w-cls-1" d="M368.57,24.03c-18.78-12.46-41.43-16.87-63.74-11.14-1.68.43-3.02.85-3.7,1.93l-15.56-8.52c29.16-12.93,63.58-5.43,83,17.73Z"/>
+              <path class="w-cls-4" d="M303.48,32.51l19.96,10.29c-12.34,5.36-22.07,14.3-30.54,24.53v-19.88s-4.72-2.39-4.72-2.39c1.51-4.19,9.65-9.38,15.29-12.55Z"/>
+              <path class="w-cls-3" d="M374.53,32.24c1.84,3.31,3.89,6.14,4.74,10.13-10.46-4.35-21.99-6.31-33.03-4.19l-23.11-12.02c17.33-4.56,35.28-1.63,51.4,6.08Z"/>
+              <path class="w-cls-3" d="M273.99,109.61c-5.13-14.27-5.75-30.14,0-44.58.83-2.08,1.47-4.03,3.17-4.86l.03,50.88c-1.71.65-2.38-.86-3.2-1.44Z"/>
+            </g>
+
+            <!-- Outlined Wordmark Letters (Asset 2.svg, cleaned) -->
+            <g class="wordmark-matte-group" id="wordmark-letters" clip-path="url(#wordmark-alpha-matte)" opacity="0.85">
+              <path class="w-cls-2" d="M43.65,113.24c11.75-.02,22.27-1.59,31.86-8.45l.05,12.98c-13.91,8.08-30.66,10.15-46.43,6.45-12.08-2.83-20.97-11.23-25.14-22.89S-.03,78.24,0,66.15C.06,45.42-.39,18.03,19.6,8.6,37.55.14,64.96,3.76,72.8,23.51c6.23,14.39,5.03,31.41,5.12,47.61H14.26c-.27,7.83.03,15.3,2.18,22.59,3.61,12.25,13.98,19.54,27.21,19.52ZM63.36,59.02c.15-7.31.06-13.1-.7-19.32-.76-7.08-3.15-13.79-8.6-18.44-8.55-5.29-18.92-5.65-27.91-1.17-12.14,8.5-12.07,23.96-11.9,38.97l49.11-.03Z"/>
+              <path class="w-cls-6" d="M149.43,96.77c7.76,20.14,31.65,20.42,50.35,9.2.75,4.18.43,8.39.24,13.21-11.7,7.05-25.79,8.31-39.2,5.3-11.62-2.61-20.15-10.42-24.55-21.45s-4.77-23.47-4.66-35.87c.1-10.55-.39-20.38,1.96-30.63,2.73-11.95,9.04-23.13,20.78-28.16,14.58-6.25,31.48-4.96,45.65,1.9l.08,14.32c-9.64-6.63-21.02-8.72-32.08-6.83-24.2,4.11-21.67,30.2-21.8,51.39-.06,9.53-.17,18.83,3.23,27.63Z"/>
+              <path class="w-cls-8" d="M486.15,21.69c-7.64-5.31-17.57-4.83-25.68-1.07-8.31,3.85-13.69,13.06-13.72,22.57l-.23,80.01-14.01-.07.03-116.41,14.16-.05c.01,4.08-.99,7.48.8,12.25,8.61-11.73,22.1-15.98,36.12-14.07,19.6,2.66,26.19,18.87,26.2,38.35l.05,79.99-14.16.08-.4-82.04c-.04-7.42-2.91-15.19-9.17-19.53Z"/>
+              <path class="w-cls-11" d="M626.68,122.04c-12.57,5.58-26.99,5.32-38.94-.41-12.33-5.91-18.36-20.8-19.18-34.65-.89-14.96-1.04-29.62.1-44.56.75-9.88,3.72-19.27,9.97-26.86,10.21-12.4,33.06-13.85,48.37-7.35,14.39,7.03,20.36,24.13,20.37,39.93l.02,32.96c0,15.88-5.85,34.33-20.71,40.92ZM624.95,106.57c5.82-6.16,7.91-14.74,7.92-22.51l.02-37.91c0-7.8-2.16-16.35-7.62-22.18-8.75-9.34-24.82-9.69-34.22-1.07-5.66,5.19-8.01,13.15-8.5,20.63-.94,14.55-1.03,28.68.04,43.21.57,7.75,3.09,15.81,9.06,21.07,9.02,7.95,24.7,7.85,33.3-1.25Z"/>
+              <polygon class="w-cls-2" points="766.64 6.89 781.6 6.83 744.65 124.96 730.21 124.99 692.2 6.94 707.72 6.76 737.57 104.93 766.64 6.89"/>
+              <path class="w-cls-10" d="M909.81,6.74l.03,116.42-14.39.08c-.14-4.5.72-7.88-.62-12.77-7.16,10.95-18.78,15.92-31.62,15.26-21.65-1.1-30.55-15.2-30.61-36.63l-.25-82.41h14.3s.21,82.41.21,82.41c.02,6.73,2.1,13.95,7.17,18.21,7.7,6.48,18.4,6.58,27.41,2.08,7.97-3.99,13.65-13.07,13.71-23.47l.45-79.22,14.21.04Z"/>
+              <path class="w-cls-6" d="M1012.55,124.14c-15.36,3.52-30.95,1-45.02-5.15l-.09-14.08c14.78,8.14,41.29,12.55,51.38,1.81,7.3-7.78,7.6-20.91,1.01-29.06-6.64-8.22-20.95-5.94-36.18-11-9.86-3.28-15.89-11.49-16.96-21.78-.93-8.91-.38-17.96,4.7-25.62,12.24-18.47,43.2-18.56,62.92-8.2l.1,14.01c-12.09-7.01-25.35-9.89-38.29-7.23-9.84,2.02-15.96,9.34-16,19.36-.11,26.46,28.48,15.71,46.41,26.58,8.68,5.26,11.72,14.54,12.35,24.33,1.1,17.22-8.7,32-26.33,36.04Z"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Final Lockup Taglines -->
+        <div class="tagline-block">
+          <p class="tagline-primary" id="tagline-primary">Engineering Packaging. Enabling Industries.</p>
+          <p class="tagline-pillars" id="tagline-pillars">Innovation &middot; Precision &middot; Sustainability</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Controls -->
+  <section class="controls-dock" aria-label="Animation Controls">
+    <div class="scene-row">
+      <div class="scene-label" id="scene-label">00:00–00:01 · Industrial Showcase</div>
+      <div class="timecode" id="timecode">00:00.00 / 00:05.00 · F000 / 125</div>
+    </div>
+
+    <div class="scrubber-wrap">
+      <input type="range" class="scrubber" id="scrubber" min="0" max="1" step="0.001" value="0" aria-label="Timeline Scrubber" />
+    </div>
+
+    <div class="buttons-row">
+      <div class="btn-group">
+        <button class="ctrl-btn primary" id="btn-play-pause" type="button">
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M7 4.5v15l12-7.5-12-7.5z"/></svg>
+          <span id="play-label">Pause</span>
+        </button>
+
+        <button class="ctrl-btn" id="btn-replay" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Replay</span>
+        </button>
+      </div>
+
+      <div class="btn-group">
+        <button class="ctrl-btn" id="btn-sound" type="button" title="Toggle Web Audio Sound Design">
+          <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="sound-label">Sound Off</span>
+        </button>
+
+        <button class="ctrl-btn" id="btn-bg" type="button" title="Switch Background (#F8F9F5 / #FFFFFF)">
+          <span>BG: #F8F9F5</span>
+        </button>
+
+        <button class="ctrl-btn" id="btn-hide-ui" type="button" title="Hide controls (Press H)">
+          <span>Clean View (H)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="hint-float">Press H to show controls · R to replay</div>
+
+  <script>
+    (function () {
+      const DURATION = 5.0; // 00:05.00
+      const FPS = 25;       // 25 FPS -> 125 frames
+
+      // ── DOM References ──
+      const emblemContainer     = document.getElementById('emblem-container');
+      const emblemRig           = document.getElementById('emblem-3d-rig');
+      const emblemDepth         = document.getElementById('emblem-depth');
+      const depthPathsGroup     = document.getElementById('depth-paths');
+      const emblemLayers        = document.getElementById('emblem-layers');
+      const emblemSolidDisc     = document.getElementById('emblem-solid-disc');
+      const solidDiscClipCircle = document.getElementById('solid-disc-clip-circle');
+      const unitsClipCircle     = document.getElementById('units-clip-circle');
+      const contactShadow       = document.getElementById('contact-shadow');
+      const energyTrail         = document.getElementById('energy-trail');
+      const lightSweepRect      = document.getElementById('light-sweep-rect');
+
+      // Exact screen center of the Emblem Circle (155.5, 133.2 in Asset 1.svg maps to 648, 343 on stage)
+      const CENTER_X = 648;
+      const CENTER_Y = 343;
+      const CIRCLE_R = 128; // Clean, non-overlapping circular ring of 5 solid 3D boxes!
+
+      const cadUnits = [
+        {
+          root: document.getElementById('unit-export'),
+          stackX: 722, stackY: 316, stackScale: 0.84,
+          circleAngle: -18, // Upper-Right on Circle
+          topHex: '#76AB26', leftHex: '#56891B', rightHex: '#3E6B13',
+          lidTop: document.getElementById('exp-lid-top'),
+          wallL: document.getElementById('exp-wall-left'),
+          wallR: document.getElementById('exp-wall-right'),
+          shadow: document.getElementById('exp-shadow')
+        },
+        {
+          root: document.getElementById('unit-battery'),
+          stackX: 626, stackY: 362, stackScale: 1.06,
+          circleAngle: 198, // Upper-Left on Circle
+          topHex: '#3D8428', leftHex: '#27651A', rightHex: '#184910',
+          lidTop: document.getElementById('bat-lid-top'),
+          wallL: document.getElementById('bat-wall-left'),
+          wallR: document.getElementById('bat-wall-right'),
+          shadow: document.getElementById('bat-shadow')
+        },
+        {
+          root: document.getElementById('unit-carbon'),
+          stackX: 626, stackY: 286, stackScale: 0.76,
+          circleAngle: -90, // Top Crown on Circle
+          topHex: '#B9D122', leftHex: '#A4BB12', rightHex: '#7D940E',
+          lidTop: document.getElementById('carb-lid-top'),
+          wallL: document.getElementById('carb-wall-left'),
+          wallR: document.getElementById('carb-wall-right'),
+          shadow: document.getElementById('carb-shadow')
+        },
+        {
+          root: document.getElementById('unit-returnable'),
+          stackX: 510, stackY: 404, stackScale: 0.82,
+          circleAngle: 126, // Lower-Left on Circle
+          topHex: '#1E6E20', leftHex: '#0E5314', rightHex: '#083B0D',
+          lidTop: document.getElementById('ret-lid-top'),
+          wallL: document.getElementById('ret-wall-left'),
+          wallR: document.getElementById('ret-wall-right'),
+          shadow: document.getElementById('ret-shadow')
+        },
+        {
+          root: document.getElementById('unit-automotive'),
+          stackX: 744, stackY: 404, stackScale: 0.84,
+          circleAngle: 54, // Lower-Right on Circle
+          topHex: '#14621D', leftHex: '#084D13', rightHex: '#054610',
+          lidTop: document.getElementById('auto-lid-top'),
+          wallL: document.getElementById('auto-wall-left'),
+          wallR: document.getElementById('auto-wall-right'),
+          shadow: document.getElementById('auto-shadow')
+        }
+      ];
+
+      function polarPt(deg, r) {
+        const rad = (deg * Math.PI) / 180;
+        return {
+          x: +(CENTER_X + r * Math.cos(rad)).toFixed(1),
+          y: +(CENTER_Y + r * Math.sin(rad)).toFixed(1)
+        };
+      }
+
+      // Store original fills & tape elements for clean reset
+      cadUnits.forEach((u) => {
+        u.tapes = Array.from(u.root.querySelectorAll('.box-tape'));
+        [u.lidTop, u.wallL, u.wallR].forEach((el) => {
+          el.setAttribute('data-orig-fill', el.getAttribute('fill') || '');
+        });
+      });
+
+      const wordmarkContainer = document.getElementById('wordmark-container');
+      const lockupEmblem      = document.getElementById('lockup-emblem');
+      const wordmarkLetters   = document.getElementById('wordmark-letters');
+      const matteRect         = document.getElementById('matte-rect');
+      const taglinePrimary    = document.getElementById('tagline-primary');
+      const taglinePillars    = document.getElementById('tagline-pillars');
+
+      // Controls
+      const scrubber      = document.getElementById('scrubber');
+      const sceneLabel    = document.getElementById('scene-label');
+      const timecodeEl    = document.getElementById('timecode');
+      const btnPlayPause  = document.getElementById('btn-play-pause');
+      const iconPause     = document.getElementById('icon-pause');
+      const iconPlay      = document.getElementById('icon-play');
+      const playLabel     = document.getElementById('play-label');
+      const btnReplay     = document.getElementById('btn-replay');
+      const btnSound      = document.getElementById('btn-sound');
+      const iconSoundOff  = document.getElementById('icon-sound-off');
+      const iconSoundOn   = document.getElementById('icon-sound-on');
+      const soundLabel    = document.getElementById('sound-label');
+      const btnBg         = document.getElementById('btn-bg');
+      const btnHideUi     = document.getElementById('btn-hide-ui');
+
+      // Clone the 10 emblem paths into rear depth layer
+      const mainPaths = Array.from(emblemLayers.querySelectorAll('path'));
+      mainPaths.forEach((p) => {
+        const clone = p.cloneNode(false);
+        clone.removeAttribute('id');
+        clone.setAttribute('data-depth-for', p.id);
+        depthPathsGroup.appendChild(clone);
+      });
+      const depthPaths = Array.from(depthPathsGroup.querySelectorAll('path'));
+
+      // ═══════════════════════════════════════════════════════════════════════
+      // WEB AUDIO API SOUND DESIGN
+      // ═══════════════════════════════════════════════════════════════════════
+      const SoundEngine = {
+        ctx: null,
+        enabled: false,
+        triggeredCues: new Set(),
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+        },
+
+        toggle() {
+          this.enabled = !this.enabled;
+          if (this.enabled) this.ensureContext();
+          return this.enabled;
+        },
+
+        resetCues(currentTime = 0) {
+          this.triggeredCues.clear();
+          this.cues.forEach((cue) => {
+            if (cue.time < currentTime - 0.04) this.triggeredCues.add(cue.id);
+          });
+        },
+
+        noiseBuffer(duration) {
+          const sampleRate = this.ctx.sampleRate;
+          const length = Math.floor(sampleRate * duration);
+          const buffer = this.ctx.createBuffer(1, length, sampleRate);
+          const data = buffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < length; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + white * 0.029;
+            b1 = 0.985 * b1 + white * 0.032;
+            b2 = 0.950 * b2 + white * 0.048;
+            data[i] = (b0 + b1 + b2 + white * 0.05) * 0.6;
+          }
+          return buffer;
+        },
+
+        playWhoosh(duration = 0.85, peakFreq = 900, gainAmt = 0.12) {
+          if (!this.enabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuffer(duration);
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.Q.setValueAtTime(1.4, now);
+          filter.frequency.setValueAtTime(180, now);
+          filter.frequency.exponentialRampToValueAtTime(peakFreq, now + duration * 0.45);
+          filter.frequency.exponentialRampToValueAtTime(220, now + duration);
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(gainAmt, now + duration * 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          src.connect(filter).connect(gain).connect(this.ctx.destination);
+          src.start(now);
+          src.stop(now + duration);
+        },
+
+        playClick(pitch = 1200) {
+          if (!this.enabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(pitch, now);
+          osc.frequency.exponentialRampToValueAtTime(260, now + 0.035);
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+          osc.connect(gain).connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        },
+
+        playRisingSweep() {
+          if (!this.enabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.72);
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.055, now + 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.78);
+          osc.connect(gain).connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.8);
+        },
+
+        playChime() {
+          if (!this.enabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const freqs = [293.66, 440.0, 659.25, 739.99];
+          freqs.forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            osc.type = idx === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(f, now + idx * 0.035);
+            const gain = this.ctx.createGain();
+            const start = now + idx * 0.035;
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(0.052 / (idx * 0.35 + 1), start + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.15);
+            osc.connect(gain).connect(this.ctx.destination);
+            osc.start(start);
+            osc.stop(start + 1.2);
+          });
+        },
+
+        cues: [
+          { id: 'intro',   time: 0.04, fn: () => SoundEngine.playWhoosh(0.75, 750, 0.11) },
+          { id: 'unfold',  time: 1.05, fn: () => SoundEngine.playWhoosh(0.7, 620, 0.09) },
+          { id: 'click1',  time: 1.30, fn: () => SoundEngine.playClick(980) },
+          { id: 'click2',  time: 1.60, fn: () => SoundEngine.playClick(1180) },
+          { id: 'sweep',   time: 2.00, fn: () => SoundEngine.playRisingSweep() },
+          { id: 'lock',    time: 2.95, fn: () => SoundEngine.playClick(1480) },
+          { id: 'reveal',  time: 3.55, fn: () => SoundEngine.playWhoosh(0.7, 1080, 0.08) },
+          { id: 'chime',   time: 4.15, fn: () => SoundEngine.playChime() }
+        ],
+
+        tick(t, isPlaying) {
+          if (!this.enabled || !isPlaying) return;
+          for (const cue of this.cues) {
+            if (!this.triggeredCues.has(cue.id) && t >= cue.time && t < cue.time + 0.15) {
+              this.triggeredCues.add(cue.id);
+              cue.fn();
+            }
+          }
+        }
+      };
+
+      // ── Measure Exact Alignment from Standalone Emblem -> Wordmark Lockup Emblem ──
+      function computeLockupTransform() {
+        gsap.set(emblemContainer, { xPercent: -50, yPercent: -54, x: 0, y: 0, scale: 1 });
+        gsap.set(wordmarkContainer, { xPercent: -50, yPercent: -58, scale: 1.015 });
+
+        const embRect  = emblemContainer.getBoundingClientRect();
+        const lockRect = lockupEmblem.getBoundingClientRect();
+
+        const embCenterX  = embRect.left + embRect.width / 2;
+        const embCenterY  = embRect.top  + embRect.height / 2;
+        const lockCenterX = lockRect.left + lockRect.width / 2;
+        const lockCenterY = lockRect.top  + lockRect.height / 2;
+
+        return {
+          dx: lockCenterX - embCenterX,
+          dy: lockCenterY - embCenterY,
+          scale: lockRect.width / embRect.width
+        };
+      }
+
+      const energyLen = energyTrail.getTotalLength();
+
+      // Pure Rotational Unfold Choreography for the 10 paths of Asset 1.svg
+      // Every layer rotates around the exact geometric circle center (155.5, 133.2)
+      const emblemLayerChoreo = [
+        { id: 'p-deep-base',  delay: 1.88, rot: -16 },
+        { id: 'p-dark-inner', delay: 1.91, rot: -12 },
+        { id: 'p-mid-stem',   delay: 1.94, rot:  14 },
+        { id: 'p-olive-left', delay: 1.97, rot:  18 },
+        { id: 'p-mid-center', delay: 2.00, rot: -10 },
+        { id: 'p-olive-top',  delay: 2.03, rot: -15 },
+        { id: 'p-mid-top',    delay: 2.06, rot: -12 },
+        { id: 'p-dark-fold',  delay: 2.09, rot: -9  },
+        { id: 'p-lime-left',  delay: 2.12, rot:  16 },
+        { id: 'p-lime-top',   delay: 2.15, rot: -14 }
+      ];
+
+      function getSceneName(t) {
+        if (t < 0.90) return '00:00–00:01 · Clean Solid Box Stack';
+        if (t < 1.82) return '00:01–00:02 · Solid Boxes Form Solid Circle';
+        if (t < 3.45) return '00:02–00:03.5 · Solid Circle Rotates Into Logo';
+        return '00:03.5–00:05 · Logo Reveal & Hold';
+      }
+
+      function renderUnitTransform(u) {
+        u.root.setAttribute(
+          'transform',
+          `translate(${u.state.x.toFixed(1)}, ${u.state.y.toFixed(1)}) rotate(${u.state.rot.toFixed(1)}) scale(${u.state.s.toFixed(3)})`
+        );
+      }
+
+      function updateTelemetry() {
+        const t = tl.time();
+        const progress = t / DURATION;
+        const frame = Math.min(125, Math.round(t * FPS));
+        const paddedFrame = String(frame).padStart(3, '0');
+        timecodeEl.textContent = `00:0${t.toFixed(2)} / 00:05.00 · F${paddedFrame} / 125`;
+        sceneLabel.textContent = getSceneName(t);
+        scrubber.value = progress;
+        SoundEngine.tick(t, !tl.paused());
+      }
+
+      // ── Build Master 5-Second GSAP Timeline ──
+      let tl = null;
+
+      function buildTimeline(preserveTime = 0, wasPaused = false) {
+        if (tl) tl.kill();
+
+        const lockupTarget = computeLockupTransform();
+
+        // Reset Solid Boxes into Central Stepped Stack
+        gsap.set(unitsClipCircle, { attr: { r: 420 } });
+        cadUnits.forEach((u, idx) => {
+          u.state = {
+            x: u.stackX,
+            y: u.stackY - 32,
+            s: u.stackScale,
+            rot: 0,
+            orbitProg: 0
+          };
+          renderUnitTransform(u);
+          gsap.set(u.root, { opacity: 0 });
+          const isFloor = idx === 1 || idx === 3 || idx === 4;
+          gsap.set(u.shadow, {
+            scale: isFloor ? 0.94 : 0.80,
+            opacity: isFloor ? 0.10 : 0.08,
+            transformOrigin: 'center center'
+          });
+          [u.lidTop, u.wallL, u.wallR].forEach((el) => {
+            const origFill = el.getAttribute('data-orig-fill');
+            gsap.set(el, { fill: origFill, stroke: 'rgba(60, 45, 30, 0.14)' });
+          });
+          gsap.set(u.tapes, { opacity: 0.78 });
+        });
+
+        // Reset Emblem & Solid Circle (Starts as the 100% Solid Multi-Crescent Green Circle rotated at -150°!)
+        gsap.set(emblemContainer, { xPercent: -50, yPercent: -54, x: 0, y: 0, scale: 0.18, opacity: 0 });
+        gsap.set(emblemRig, { rotationY: 0, rotationX: 0, rotationZ: -150 });
+        gsap.set(emblemSolidDisc, { opacity: 1 });
+        gsap.set(emblemLayers, { opacity: 0 });
+        gsap.set(emblemDepth, { opacity: 0 });
+        gsap.set(contactShadow, { opacity: 0, scale: 0.55 });
+
+        emblemLayerChoreo.forEach((cfg) => {
+          const el = document.getElementById(cfg.id);
+          const depthEl = depthPaths.find((d) => d.getAttribute('data-depth-for') === cfg.id);
+          gsap.set(el, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 });
+          if (depthEl) gsap.set(depthEl, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 });
+        });
+
+        gsap.set(energyTrail, {
+          strokeDasharray: `165 ${energyLen + 200}`,
+          strokeDashoffset: 165,
+          opacity: 0
+        });
+        gsap.set(lightSweepRect, { attr: { x: -220 }, opacity: 0 });
+        gsap.set(lockupEmblem, { opacity: 0 });
+        gsap.set(matteRect, { attr: { width: 0 } });
+        gsap.set(wordmarkLetters, { opacity: 0.85 });
+        gsap.set(taglinePrimary, { opacity: 0, y: 8 });
+        gsap.set(taglinePillars, { opacity: 0, y: 6 });
+
+        tl = gsap.timeline({
+          onUpdate: updateTelemetry,
+          onComplete: () => {
+            updatePlayButtonState(true);
+            updateTelemetry();
+          }
+        });
+
+        // ═══════════════════════════════════════════════════════════════
+        // SCENE 01 — Clean Solid Box Stack (00:00 – 00:00.88)
+        // ═══════════════════════════════════════════════════════════════
+        cadUnits.forEach((u, idx) => {
+          const t0 = idx * 0.065;
+
+          tl.to(u.root, {
+            opacity: 1,
+            duration: 0.42,
+            ease: 'power3.out'
+          }, t0);
+
+          tl.to(u.state, {
+            y: u.stackY,
+            duration: 0.62,
+            ease: 'expo.out',
+            onUpdate: () => renderUnitTransform(u)
+          }, t0);
+        });
+
+        // ═══════════════════════════════════════════════════════════════
+        // SCENE 02 — Solid Boxes Arrange in a Clean Circle & Morph Into Solid Circle (00:00.88 – 00:01.72)
+        // Step A (0.88s – 1.34s): 5 solid boxes form a clean, non-overlapping circular ring (R=128)
+        //                         and shade into 3-tone solid Econovus green cubes.
+        // Step B (1.34s – 1.68s): 5 green cubes spin clockwise & converge into the 100% opaque
+        //                         Solid Multi-Crescent Green Circle!
+        // ═══════════════════════════════════════════════════════════════
+        cadUnits.forEach((u, idx) => {
+          const tUnstack = 0.88 + idx * 0.02;
+          const circlePos = polarPt(u.circleAngle, CIRCLE_R);
+
+          // Step A: Glide from stack to clean 5-box circular ring (R=128, scale=0.58 -> zero overlap!)
+          tl.to(u.state, {
+            x: circlePos.x,
+            y: circlePos.y,
+            s: 0.58,
+            duration: 0.46,
+            ease: 'power3.inOut',
+            onUpdate: () => renderUnitTransform(u)
+          }, tUnstack);
+
+          tl.to([u.shadow, ...u.tapes], {
+            opacity: 0,
+            duration: 0.28,
+            ease: 'power2.out'
+          }, tUnstack + 0.04);
+
+          // Smooth 3-face shading transition into crisp 3D Solid Green Cubes
+          tl.to(u.lidTop, { fill: u.topHex,   stroke: u.topHex,   duration: 0.38, ease: 'power2.inOut' }, tUnstack + 0.08);
+          tl.to(u.wallL,  { fill: u.leftHex,  stroke: u.leftHex,  duration: 0.38, ease: 'power2.inOut' }, tUnstack + 0.08);
+          tl.to(u.wallR,  { fill: u.rightHex, stroke: u.rightHex, duration: 0.38, ease: 'power2.inOut' }, tUnstack + 0.08);
+
+          // Step B: Spin clockwise & converge inside the Solid Multi-Crescent Green Circle (1.34s – 1.66s)
+          const tOrbit = 1.34;
+          tl.to(u.state, {
+            orbitProg: 1,
+            s: 0.24,
+            rot: 135,
+            duration: 0.34,
+            ease: 'power2.in',
+            onUpdate: () => {
+              const p = u.state.orbitProg;
+              const curAngle = u.circleAngle + p * 120;
+              const curR = CIRCLE_R * (1 - p * 0.88); // 128 -> 15 (completely inside the expanding circle!)
+              const pt = polarPt(curAngle, curR);
+              u.state.x = pt.x;
+              u.state.y = pt.y;
+              renderUnitTransform(u);
+            }
+          }, tOrbit);
+
+          tl.set(u.root, { opacity: 0 }, 1.66);
+        });
+
+        // Clip converging boxes strictly inside the circle perimeter (R=80) so zero corners ever poke out
+        tl.to(unitsClipCircle, {
+          attr: { r: 80 },
+          duration: 0.32,
+          ease: 'power2.inOut'
+        }, 1.34);
+
+        // Opaque Solid Multi-Crescent Green Circle expands cleanly from the center (1.38s – 1.72s)
+        tl.set(emblemContainer, { opacity: 1 }, 1.38);
+        tl.to(emblemContainer, {
+          scale: 1,
+          duration: 0.36,
+          ease: 'power3.out'
+        }, 1.38);
+
+        // ═══════════════════════════════════════════════════════════════
+        // SCENE 03 — Solid Circle Turns Into Logo With a Rotate Animation (00:01.68 – 00:03.25)
+        // Exact match to reference video: the Solid Multi-Crescent Green Circle rotates
+        // clockwise (-150° -> 0°) while the 3 white isometric channels carve open inside it!
+        // ═══════════════════════════════════════════════════════════════
+        tl.to(emblemRig, {
+          rotationZ: 0,
+          duration: 1.25,
+          ease: 'expo.out'
+        }, 1.68);
+
+        // Reveal the 10 unclipped Emblem paths and open the 3 white isometric channels as the circle rotates!
+        tl.to(emblemLayers, {
+          opacity: 1,
+          duration: 0.22,
+          ease: 'power1.out'
+        }, 1.86);
+
+        tl.to(emblemSolidDisc, {
+          opacity: 0,
+          duration: 0.52,
+          ease: 'power2.inOut'
+        }, 1.98);
+
+        tl.to(emblemDepth, {
+          opacity: 0.82,
+          duration: 0.48,
+          ease: 'power2.out'
+        }, 2.55);
+
+        tl.to(contactShadow, {
+          opacity: 1,
+          scale: 1,
+          duration: 0.55,
+          ease: 'power2.out'
+        }, 2.55);
+
+        // Circular energy sweep & specular highlight on locked emblem (2.92s – 3.48s)
+        tl.to(energyTrail, { opacity: 0.95, duration: 0.1, ease: 'power1.in' }, 2.92);
+        tl.to(energyTrail, {
+          strokeDashoffset: -(energyLen + 165),
+          duration: 0.56,
+          ease: 'power2.inOut'
+        }, 2.92);
+        tl.to(energyTrail, { opacity: 0, duration: 0.14, ease: 'power1.out' }, 3.36);
+
+        tl.set(lightSweepRect, { opacity: 1 }, 2.95);
+        tl.to(lightSweepRect, { attr: { x: 360 }, duration: 0.52, ease: 'power2.inOut' }, 2.95);
+        tl.set(lightSweepRect, { opacity: 0 }, 3.48);
+
+        // ═══════════════════════════════════════════════════════════════
+        // SCENE 04 & 05 — Logo Reveal & Hold (00:03.5 – 00:05.0)
+        // Emblem docks into ECONOVUS wordmark + Tagline & Pillars reveal
+        // ═══════════════════════════════════════════════════════════════
+        tl.to(emblemDepth, { opacity: 0, duration: 0.25, ease: 'power1.out' }, 3.46);
+        tl.to(contactShadow, { opacity: 0, scale: 0.85, duration: 0.35, ease: 'power2.out' }, 3.48);
+
+        // Glide & scale standalone emblem directly into Asset 2.svg lockup slot
+        tl.to(emblemContainer, {
+          x: lockupTarget.dx,
+          y: lockupTarget.dy,
+          scale: lockupTarget.scale,
+          duration: 0.48,
+          ease: 'power3.inOut'
+        }, 3.48);
+
+        // Sub-pixel cross-dissolve into Asset 2.svg emblem
+        tl.to(lockupEmblem, { opacity: 1, duration: 0.08, ease: 'none' }, 3.92);
+        tl.to(emblemContainer, { opacity: 0, duration: 0.08, ease: 'none' }, 3.94);
+
+        // Clean horizontal Alpha Matte reveals ECONOVUS wordmark left-to-right
+        tl.to(matteRect, { attr: { width: 480 }, duration: 0.42, ease: 'power2.in' }, 3.55);
+        tl.to(matteRect, { attr: { width: 1080 }, duration: 0.48, ease: 'power3.out' }, 3.97);
+        tl.to(wordmarkLetters, { opacity: 1, duration: 0.72, ease: 'power2.out' }, 3.60);
+
+        // Subtle whole-lockup settle
+        tl.to(wordmarkContainer, {
+          scale: 1,
+          duration: 0.65,
+          ease: 'power2.out'
+        }, 3.95);
+
+        // Final Taglines Reveal & Clean Hold
+        tl.to(taglinePrimary, {
+          opacity: 1,
+          y: 0,
+          duration: 0.42,
+          ease: 'power2.out'
+        }, 4.22);
+
+        tl.to(taglinePillars, {
+          opacity: 1,
+          y: 0,
+          duration: 0.38,
+          ease: 'power2.out'
+        }, 4.38);
+
+        tl.set({}, {}, DURATION);
+
+        if (preserveTime > 0) tl.seek(preserveTime);
+        if (wasPaused) tl.pause();
+
+        updatePlayButtonState(tl.paused());
+        updateTelemetry();
+      }
+
+      // ── UI State Helpers ──
+      function updatePlayButtonState(isPaused) {
+        iconPause.style.display = isPaused ? 'none' : 'block';
+        iconPlay.style.display  = isPaused ? 'block' : 'none';
+        playLabel.textContent   = isPaused ? 'Play' : 'Pause';
+      }
+
+      function togglePlayPause() {
+        if (tl.time() >= DURATION - 0.01 && tl.paused()) {
+          replay();
+          return;
+        }
+        if (tl.paused()) {
+          SoundEngine.resetCues(tl.time());
+          tl.play();
+          updatePlayButtonState(false);
+        } else {
+          tl.pause();
+          updatePlayButtonState(true);
+        }
+      }
+
+      function replay() {
+        SoundEngine.resetCues(0);
+        tl.restart();
+        updatePlayButtonState(false);
+      }
+
+      // ── Event Listeners ──
+      btnPlayPause.addEventListener('click', togglePlayPause);
+      btnReplay.addEventListener('click', replay);
+
+      scrubber.addEventListener('input', (e) => {
+        const p = parseFloat(e.target.value);
+        tl.pause();
+        tl.progress(p);
+        SoundEngine.resetCues(tl.time());
+        updatePlayButtonState(true);
+        updateTelemetry();
+      });
+
+      btnSound.addEventListener('click', () => {
+        const on = SoundEngine.toggle();
+        iconSoundOn.style.display  = on ? 'block' : 'none';
+        iconSoundOff.style.display = on ? 'none' : 'block';
+        soundLabel.textContent     = on ? 'Sound On' : 'Sound Off';
+        btnSound.classList.toggle('active', on);
+        if (on) replay();
+      });
+
+      btnBg.addEventListener('click', () => {
+        const isPure = document.body.classList.toggle('bg-pure');
+        btnBg.querySelector('span').textContent = isPure ? 'BG: #FFFFFF' : 'BG: #F8F9F5';
+      });
+
+      btnHideUi.addEventListener('click', () => {
+        document.body.classList.toggle('ui-hidden');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          togglePlayPause();
+        } else if (e.key === 'r' || e.key === 'R') {
+          replay();
+        } else if (e.key === 'h' || e.key === 'H') {
+          document.body.classList.toggle('ui-hidden');
+        }
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          const t = tl ? tl.time() : 0;
+          const paused = tl ? tl.paused() : false;
+          buildTimeline(t, paused);
+        }, 120);
+      });
+
+      window.addEventListener('load', () => {
+        buildTimeline(0, false);
+      });
+    })();
+  </script>
+</body>
+</html>

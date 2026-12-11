@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solution — Econovus</title>
+  <meta name="description" content="Explore this Econovus packaging solution in photoreal 3D.">
+  <meta name="theme-color" content="#050807">
+  <link rel="icon" type="image/svg+xml" href="./assets/logos/econovus-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/client.css">
+</head>
+<body data-page="solution" class="dk">
+  <div class="s-wipe" id="wipe"><i></i></div>
+  <div id="app-header"></div>
+
+  <main>
+  <section class="s-hero">
+    <div class="p-wrap">
+      <div class="s-crumb"><a href="./solutions.html">Solutions</a> / <span id="d-crumb"></span></div>
+      <div class="s-eyebrow" id="d-num"></div>
+      <h1 class="s-title" id="d-title"></h1>
+      <p class="s-sub" id="d-lead"></p>
+      <div class="s-cta"><a class="f-btn-rect f-btn-lime-white" href="./contact.html"><span>Request a quote</span><span class="f-btn-arrow" aria-hidden="true"></span></a><a class="f-btn-rect f-btn-aqua-blue" href="#story"><span>Take it apart</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div>
+    </div>
+    <div class="s-card"><canvas id="hero-seq"></canvas><span class="badge">Scroll to explode <span class="ico ico-down" aria-hidden="true"></span></span></div>
+  </section>
+
+  <section class="s-story" id="story">
+    <div class="s-pin">
+      <h2 id="d-name"></h2>
+      <div class="s-card"><canvas id="st-seq"></canvas></div>
+      <p class="s-caption" id="st-cap"></p>
+      <div class="s-rail l"><div class="s-stat"></div><div class="s-stat"></div></div>
+      <div class="s-rail r"><div class="s-stat"></div><div class="s-stat"></div></div>
+      <div class="s-prog" id="st-prog"></div>
+      <div class="s-scrollhint">Scroll to take it apart</div>
+    </div>
+  </section>
+
+  <section class="p-section lt" id="photos">
+    <div class="p-wrap">
+      <div class="p-head"><h2 class="p-h2">See it up close.</h2></div>
+      <div class="cl-photos" id="d-photos"></div>
+    </div>
+  </section>
+
+  <section class="p-section">
+    <div class="p-wrap">
+      <div class="p-head"><div><div class="p-kicker">At a glance</div><h2 class="p-h2">Engineered to the detail.</h2></div></div>
+      <div class="p-specs" id="d-specs"></div>
+      <div class="p-grid c2" style="margin-top:clamp(40px,5vw,80px)">
+        <div class="p-rv"><div class="p-kicker">Key features</div><ul class="p-list" id="d-features"></ul></div>
+        <div class="p-rv"><div class="p-kicker">Industries</div><div class="p-tags" id="d-inds"></div>
+          <div class="p-kicker" style="margin-top:44px">Process</div>
+          <p class="p-lead" style="margin-top:0">Every programme runs through the Econovus New Packaging Development Process — a 10-step path to “first time right” packaging. <a href="./technology.html#process" style="color:var(--eco-bright-lime);font-weight:500">See the process <span class="ico ico-up-right" aria-hidden="true"></span></a></p></div>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:70px" id="d-next"></div>
+    </div>
+  </section>
+
+  <section class="p-cta-band"><div class="p-wrap"><h3 class="p-rv">Let's engineer yours.</h3><a class="f-btn-rect f-btn-lime-white" href="./contact.html"><span>Talk to our engineers</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div></section>
+  </main>
+  <div id="app-footer"></div>
+  <script type="module" src="./js/pages.js"></script>
+</body>
+</html>

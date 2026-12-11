@@ -13,7 +13,15 @@ export default defineConfig({
         main: 'index.html',
         about: 'about.html',
         exploded: 'exploded-view.html',
-        warehouse: 'warehouse.html'
+        warehouse: 'warehouse.html',
+        solutions: 'solutions.html',
+        solution: 'solution.html',
+        sustainability: 'sustainability.html',
+        technology: 'technology.html',
+        insights: 'insights.html',
+        contact: 'contact.html',
+        legal: 'legal.html',
+        homeV2: 'home-v2.html'
       }
     }
   }

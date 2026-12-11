@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Careers — Econovus</title>
+  <meta name="description" content="Talk to Econovus engineers or join our team. Pune, India — shipping worldwide.">
+  <meta name="theme-color" content="#054610">
+  <link rel="icon" type="image/svg+xml" href="./assets/logos/econovus-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/client.css">
+</head>
+<body data-page="contact" class="dk">
+  <div class="s-wipe" id="wipe"><i></i></div>
+  <div id="app-header"></div>
+
+  <main>
+  <section class="s-hero" style="padding-bottom:clamp(60px,7vw,110px)">
+    <div class="p-wrap">
+      <div class="s-eyebrow">06 / Contact & careers</div>
+      <h1 class="s-title">Your next shipment. A <em>better</em> starting point.</h1>
+      <p class="s-sub">Tell us about your product — or about yourself. Enquiries and careers live together because both start with a conversation.</p>
+      <div class="s-cta"><a class="f-btn-rect f-btn-lime-white" href="#talk"><span>Send an enquiry</span><span class="f-btn-arrow" aria-hidden="true"></span></a><a class="f-btn-rect f-btn-aqua-blue" href="#careers"><span>Join the team</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="p-section" id="talk">
+    <div class="p-wrap p-contact">
+      <div>
+        <div class="p-kicker">Get in touch</div><h2 class="p-h2">India. Built for the world.</h2>
+        <div id="c-info" style="margin-top:36px"></div>
+      </div>
+      <div>
+        <div class="p-tabs"><button data-tab="enquiry" class="on" type="button">Enquiry</button><button data-tab="careers" type="button" id="careers-tab">Careers</button></div>
+        <form class="p-form" id="form-enquiry">
+          <div class="row"><div><label for="e-name">Full name</label><input id="e-name" required autocomplete="name"></div><div><label for="e-co">Company</label><input id="e-co" autocomplete="organization"></div></div>
+          <div class="row"><div><label for="e-mail">Email</label><input id="e-mail" type="email" required autocomplete="email"></div><div><label for="e-tel">Contact number</label><input id="e-tel" type="tel" autocomplete="tel"></div></div>
+          <div><label for="e-sol">Interested in</label><select id="e-sol"><option>UN certified battery packaging</option><option>Heavy duty export packaging</option><option>Returnable packaging</option><option>Design &amp; engineering</option><option>Expendable packaging</option><option>CKD / SKD / CBU</option><option>Onsite packaging</option><option>Not sure yet</option></select></div>
+          <div><label for="e-msg">Tell us about your product and requirements</label><textarea id="e-msg" rows="4"></textarea></div>
+          <button type="submit" class="f-btn-rect f-btn-dark-teal" style="justify-self:start"><span>Send enquiry</span><span class="f-btn-arrow" aria-hidden="true"></span></button>
+          <small style="color:var(--text-muted)">By submitting, you agree to our <a href="./legal.html#privacy" style="text-decoration:underline">privacy policy</a>.</small>
+        </form>
+        <form class="p-form" id="form-careers" hidden>
+          <div class="row"><div><label for="c-name">Full name</label><input id="c-name" required></div><div><label for="c-mail">Email</label><input id="c-mail" type="email" required></div></div>
+          <div class="row"><div><label for="c-tel">Contact number</label><input id="c-tel" type="tel"></div><div><label for="c-area">Area of interest</label><select id="c-area"><option>Design &amp; engineering</option><option>Manufacturing</option><option>Sales &amp; sustainability</option><option>Supply chain &amp; operations</option><option>Open application</option></select></div></div>
+          <div><label for="cv-file">Resume / CV</label><label for="cv-file" style="border:1px dashed var(--rule-form);padding:22px;text-align:center;cursor:pointer;color:var(--text-muted);font-weight:500" id="cv-name">Attach CV (PDF, DOC)</label><input id="cv-file" type="file" accept=".pdf,.doc,.docx" hidden></div>
+          <div><label for="c-msg">Why Econovus?</label><textarea id="c-msg" rows="4"></textarea></div>
+          <button type="submit" class="f-btn-rect f-btn-dark-teal" style="justify-self:start"><span>Submit application</span><span class="f-btn-arrow" aria-hidden="true"></span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="p-section lt alt" id="careers">
+    <div class="p-wrap">
+      <div class="p-head"><div><div class="p-kicker">Careers</div><h2 class="p-h2">Build packaging that makes a difference.</h2></div>
+        <p class="p-lead" style="margin:0">We're a young, fast-moving engineering company founded in Pune in 2019. Values we hire for: professional commitment, respect, integrity, solidarity and teamwork.</p></div>
+      <div class="p-grid c4" id="career-areas"></div>
+      <div style="margin-top:40px"><a class="f-btn-rect f-btn-dark-teal" href="#talk"><span>Apply now</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  </main>
+  <div id="app-footer"></div>
+  <script type="module" src="./js/pages.js"></script>
+</body>
+</html>

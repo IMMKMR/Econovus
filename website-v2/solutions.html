@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solutions — Econovus Engineered Packaging</title>
+  <meta name="description" content="Seven engineered, carbon-conscious packaging solutions — explore each in photoreal 3D.">
+  <meta name="theme-color" content="#050807">
+  <link rel="icon" type="image/svg+xml" href="./assets/logos/econovus-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/pages.css">
+</head>
+<body data-page="solutions" class="dk">
+  <div class="s-wipe" id="wipe"><i></i></div>
+  <div id="app-header"></div>
+
+  <main>
+  <section class="s-hero">
+    <div class="p-wrap">
+      <div class="s-eyebrow">02 / Our solutions</div>
+      <h1 class="s-title">Packaging, engineered for <em>what it carries.</em></h1>
+      <p class="s-sub">Seven systems built around your product and designed around the planet — from UN-certified battery packaging to whole-vehicle CKD kits.</p>
+      <div class="s-cta"><a class="f-btn-rect f-btn-lime-white" href="#explore"><span>Explore in 3D</span><span class="f-btn-arrow" aria-hidden="true"></span></a><a class="f-btn-rect f-btn-aqua-blue" href="#" data-ecometer><span>Calculate your savings</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div>
+    </div>
+    <div class="s-card"><canvas id="hero-seq"></canvas></div>
+  </section>
+
+  <section class="p-section" id="explore">
+    <div class="p-wrap">
+      <div class="p-head"><div><div class="p-kicker">3D explorer</div><h2 class="p-h2">Take it apart.</h2></div>
+        <p class="p-lead" style="margin:0">Each solution comes apart and goes back together on its own, so you can see how the product is protected. Pick one to jump to it.</p></div>
+      <div class="s-explorer">
+        <div class="s-tabs" id="sr-side"></div>
+        <div>
+          <div class="s-stage"><canvas id="sr-canvas"></canvas><span class="badge" id="sr-name"></span></div>
+          <div class="s-ctrl"><span class="s-autobar" aria-hidden="true"><i id="sr-bar"></i></span><a class="lnk" id="sr-open" href="#">Full story <span class="ico ico-up-right" aria-hidden="true"></span></a></div>
+          <p class="p-lead" id="sr-tag" style="margin-top:18px"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section lt alt">
+    <div class="p-wrap">
+      <div class="p-head"><div><div class="p-kicker">All solutions</div><h2 class="p-h2">One partner. Every stage of the journey.</h2></div></div>
+      <div class="p-tags" id="sol-filters" style="margin-bottom:32px"></div>
+      <div class="s-grid" id="sol-cards"></div>
+    </div>
+  </section>
+
+  <section class="p-section lt">
+    <div class="p-wrap">
+      <div class="p-head"><div><div class="p-kicker">Industries we serve</div><h2 class="p-h2">Built for every kind of heavy lifting.</h2></div>
+        <p class="p-lead" style="margin:0">From automotive OEMs to renewable-energy makers, we engineer packaging that fits the product, the route and the regulation.</p></div>
+      <div class="p-grid c3" id="industries"></div>
+    </div>
+  </section>
+
+  <section class="p-cta-band"><div class="p-wrap"><h3 class="p-rv">Less material. More ingenuity.</h3><a class="f-btn-rect f-btn-lime-white" href="./contact.html"><span>Find your solution</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div></section>
+  </main>
+  <div id="app-footer"></div>
+  <script type="module" src="./js/pages.js"></script>
+</body>
+</html>
