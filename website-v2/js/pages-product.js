@@ -120,6 +120,39 @@ export function solutionDetail() {
 
   if (s.id === 'battery') carScene(); else heroSeq($('#hero-seq'), s.builder);
   mountDetails(s.id);
+  if (s.id === 'battery') {
+    $('#photos')?.insertAdjacentHTML('beforebegin', `
+      <section class="p-section dark patent-band" id="un-cert">
+        <div class="p-wrap">
+          <div class="patent-grid">
+            <div class="p-rv">
+              <div class="p-kicker">UN certification · IMDGC / UN3480</div>
+              <h2 class="p-h2">Certified for dangerous goods.</h2>
+              <p class="p-lead">Econovus Packaging Pvt Ltd is certified by the <strong style="color:#fff;font-weight:500">Indian Institute of Packaging (IIP)</strong> under Directorate General of Shipping approval for hazardous EV lithium-ion battery transport.</p>
+              <p class="p-lead" style="margin-top:16px">Every UN3480 pack is tested to IMDG-Code Volume-I standards so cells stay insulated, vented and contained across sea, air and road freight.</p>
+              <div class="p-grid c2" style="margin-top:28px;gap:0">
+                <div class="p-spec"><small>UN Marking</small><b>4G/Y 399/S/23</b></div>
+                <div class="p-spec"><small>Registration</small><b>IND/230383415</b></div>
+                <div class="p-spec"><small>Certificate No.</small><b>83415 · 02 May 2023</b></div>
+                <div class="p-spec"><small>Authority</small><b>IIP · Govt. of India</b></div>
+              </div>
+              <ul class="p-list" style="margin-top:26px">
+                <li>Tested under IMDG-Code Volume-I &amp; Directorate General of Shipping rules</li>
+                <li>Approved for 4G fibreboard box specification up to 399 kg gross mass</li>
+                <li>Legible, permanent UN3480 compliance marking on every shipped unit</li>
+              </ul>
+            </div>
+            <figure class="patent-frame p-rv">
+              <div class="patent-mat">
+                <img src="./client/un-certificate-3480.webp" alt="Indian Institute of Packaging UN Certificate No. 83415 — UN Marking 4G/Y 399/S/23 IND/230383415 for Econovus Packaging Pvt Ltd" loading="lazy">
+              </div>
+              <figcaption><span>IIP UN Certificate · No. 83415</span><small>UN 4G/Y 399/S/23 · IND/230383415</small></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    `);
+  }
   photoGrid($('#d-photos'), s.photos);
   if (!s.industries.length) $('#d-inds').previousElementSibling.remove();
 
