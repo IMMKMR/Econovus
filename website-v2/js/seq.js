@@ -2,7 +2,7 @@
 const cache = {};
 
 export class Seq {
-  constructor(canvas, key, { count = 48, base = './sequences/', ext = 'webp', fit = 'fill', maxZoom = 0, zoom = 1, blend = true } = {}) {
+  constructor(canvas, key, { count = 48, base = './sequences/', ext = 'webp', fit = 'fill', maxZoom = 0, zoom = 1, blend = false } = {}) {
     this.blend = blend; this.fit = fit; this.maxZoom = maxZoom; this.zoom = zoom; this.c = canvas; this.ctx = canvas.getContext('2d'); this.key = key; this.count = count;
     this.frames = (cache[key] ||= new Array(count).fill(null));
     this.base = base; this.ext = ext; this.pos = 0; this.ready = false;

@@ -54,10 +54,10 @@ function noGL(container) {
 }
 const arrow = '<span class="f-btn-arrow" aria-hidden="true"></span>';
 
-/* plays a scene from 0 to 1 while it travels from the bottom of the screen to just above the middle */
-function onScroll(sel, fn) {
+/* plays a scene from 0 to 1 while it travels through the viewport */
+function onScroll(sel, fn, { start = 'top 78%', end = 'center 38%' } = {}) {
   const st = { p: 0 };
-  gsap.to(st, { p: 1, ease: 'none', onUpdate: () => fn(st.p), scrollTrigger: { trigger: sel, start: 'top 80%', end: 'center 42%', scrub: .6 } });
+  gsap.to(st, { p: 1, ease: 'none', onUpdate: () => fn(st.p), scrollTrigger: { trigger: sel, start, end, scrub: .6, invalidateOnRefresh: true } });
 }
 
 /* ═══════ SUSTAINABILITY ═══════ */
@@ -73,9 +73,14 @@ function technologyPage() {
   const bs = new Seq($('#bd-seq'), 'board');
   onScroll('#bd-seq', p => bs.set(p));
   // container section is light: use the transparent render (sits on the page) once it exists, else the studio one
-  const ctEl = $('#ct-seq'), out = $('#ct-out');
+  const ctEl = $('#ct-seq'), out = $('#ct-out'), bar = $('#ct-bar');
   let cs = null, fill = 0;
-  const upd = () => { cs?.set(fill); out.textContent = Math.round(Math.max(0, Math.min(1, (fill - .1) / .8)) * 100) + '%'; };   // cartons land between ~10% and ~90% of the render
+  const upd = () => {
+    cs?.set(fill);
+    const pct = Math.round(Math.max(0, Math.min(1, (fill - .1) / .8)) * 100);
+    out.textContent = pct + '%';
+    if (bar) bar.style.width = pct + '%';
+  };   // cartons land between ~10% and ~90% of the render
   fetch('./sequences/container-light/f_000.webp', { method: 'HEAD' })
     .then(r => r.ok && (r.headers.get('content-type') || '').includes('image')).catch(() => false)
     .then(light => {
@@ -83,7 +88,16 @@ function technologyPage() {
       ctEl.closest('.s-card')?.classList.toggle('bare', light);
       upd();
     });
-  onScroll('#ct-seq', p => { fill = p; upd(); });
+  ScrollTrigger.create({
+    trigger: '#container',
+    start: 'top top',
+    end: '+=1500',
+    pin: true,
+    scrub: .5,
+    invalidateOnRefresh: true,
+    onUpdate: self => { fill = self.progress; upd(); },
+  });
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
 
 /* ═══════ INSIGHTS ═══════ */
