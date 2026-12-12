@@ -172,6 +172,17 @@ export function initLogoScrollJourney() {
             ).join('')}
           </g>
 
+          <!-- Clean geometric silhouette for the split (two-tone) state: true ellipse + straight parallel cuts -->
+          <g id="emblem-clean">
+            <mask id="emblem-clean-mask" maskUnits="userSpaceOnUse" x="-80" y="-80" width="460" height="440">
+              <rect x="-80" y="-80" width="460" height="440" fill="#fff"/>
+              <polygon points="-60.00,-60.20 230.60,91.20 196.25,110.30 -60.00,-23.21" fill="#000"/>
+              <polygon points="138.75,183.98 340.00,74.70 340.00,111.56 138.75,220.84" fill="#000"/>
+              <polygon points="62.00,83.75 97.00,101.98 97.00,320.00 62.00,320.00" fill="#000"/>
+            </mask>
+            <ellipse cx="144.585" cy="131.705" rx="144.585" ry="131.705" fill="url(#split-seam-gradient)" mask="url(#emblem-clean-mask)"/>
+          </g>
+
           <!-- Exact Asset 1.svg Layer_1-2 hierarchy (100% Intact) -->
           <g id="Layer_1-2" data-name="Layer 1" filter="url(#asset1-3d-shadow)">
             <g>
@@ -216,6 +227,7 @@ export function initLogoScrollJourney() {
     opacity: 1,
     depthOpacity: 0.38,
     isSplitMode: false,
+    isLocked: false,
   };
 
   // Very subtle, damped mouse parallax (max 5 degrees in Hero/Contact, 0 in Split)
@@ -285,21 +297,20 @@ export function initLogoScrollJourney() {
 
     // 1. Hero -> Purpose/Engineering Seam
     // Completes smoothly while scrolling from Hero into Purpose so when `01 / INTRODUCTION`
-    // is in the upper viewport, e1 === 1 and the logo is ALREADY locked at the seam!
+    // is in view, e1 === 1 and the logo LOCKS 1:1 onto the seam and scrolls with the page!
     const rawP1 = (vh * 0.94 - purposeRect.top) / (vh * 0.72);
     const e1 = smootherstep(rawP1);
 
-    // 2. Subtle fade-out as user enters "02 / OUR SOLUTIONS"
-    const rawSolExit = (vh * 0.88 - solRect.top) / (vh * 0.48);
-    const eExit = smootherstep(rawSolExit);
-
-    // 3. Direct, gentle arrival at "LET'S BUILD SOMETHING BETTER" (#contact)
+    // 2. Direct, gentle arrival at "LET'S BUILD SOMETHING BETTER" (#contact)
     const rawContactEnter = (vh * 0.95 - contactRect.top) / (vh * 0.58);
     const ec = smootherstep(rawContactEnter);
 
+    // Check if the Purpose/Engineering seam has scrolled completely off the top of the viewport
+    const seamOffTop = splitBox.cy + splitBox.size * 0.6 < -40;
+
     if (ec > 0.005) {
       // ── IN "LET'S BUILD SOMETHING BETTER" (#contact) ──
-      // Softly rises 36px and scales from 0.92 -> 1.0 into `#logo-anchor-contact`
+      // Softly rises 36px and scales from 0.92 -> 1.0 into `#logo-anchor-contact`, then locks 1:1
       state.x = contactBox.cx;
       state.y = contactBox.cy + (1 - ec) * 36;
       state.size = contactBox.size * (0.92 + 0.08 * ec);
@@ -309,42 +320,55 @@ export function initLogoScrollJourney() {
       state.opacity = ec;
       state.depthOpacity = 0.35 * ec;
       state.isSplitMode = false;
-    } else if (eExit >= 0.995) {
-      // ── HIDDEN FROM "02 / OUR SOLUTIONS" UNTIL "LET'S BUILD SOMETHING BETTER" ──
+      state.isLocked = ec >= 0.995;
+    } else if (e1 >= 0.995 && seamOffTop) {
+      // ── OFF-SCREEN ABOVE VIEWPORT UNTIL "LET'S BUILD SOMETHING BETTER" ──
+      state.x = splitBox.cx;
+      state.y = splitBox.cy;
+      state.size = splitBox.size;
+      state.rotZ = 0;
+      state.rotX = 0;
+      state.rotY = 0;
       state.opacity = 0;
       state.depthOpacity = 0;
+      state.isSplitMode = true;
+      state.isLocked = true;
     } else {
-      // ── HERO -> PURPOSE/ENGINEERING SPLIT -> SUBTLE EXIT INTO 02 / OUR SOLUTIONS ──
-      const baseCx = heroBox.cx + (splitBox.cx - heroBox.cx) * e1;
-      const baseCy = heroBox.cy + (splitBox.cy - heroBox.cy) * e1;
-      const baseSize = heroBox.size * 0.9 + (splitBox.size * 1.0 - heroBox.size * 0.9) * e1;
+      // ── HERO -> PURPOSE/ENGINEERING SEAM (LOCKS 1:1 IN PLACE ONCE LANDED) ──
+      const isLockedAtSeam = e1 >= 0.995;
+      const baseCx = isLockedAtSeam ? splitBox.cx : heroBox.cx + (splitBox.cx - heroBox.cx) * e1;
+      const baseCy = isLockedAtSeam ? splitBox.cy : heroBox.cy + (splitBox.cy - heroBox.cy) * e1;
+      const baseSize = isLockedAtSeam ? splitBox.size : heroBox.size * 0.9 + (splitBox.size - heroBox.size * 0.9) * e1;
 
       state.x = baseCx;
-      state.y = baseCy - eExit * 28;
-      state.size = baseSize * (1 - eExit * 0.08);
+      state.y = baseCy;
+      state.size = baseSize;
 
-      state.rotZ = 9.07 * (1 - e1);
-      state.rotX = 5 * (1 - e1);
-      state.rotY = -7 * (1 - e1);
-      state.opacity = 1 - eExit;
-      state.depthOpacity = 0.38 * (1 - e1);
+      state.rotZ = isLockedAtSeam ? 0 : 9.07 * (1 - e1);
+      state.rotX = isLockedAtSeam ? 0 : 5 * (1 - e1);
+      state.rotY = isLockedAtSeam ? 0 : -7 * (1 - e1);
+      state.opacity = 1;
+      state.depthOpacity = isLockedAtSeam ? 0 : 0.38 * (1 - e1);
+      state.isSplitMode = e1 > 0.38;
+      state.isLocked = isLockedAtSeam;
 
-      // Update horizontal seam gradient between #purpose (ivory) and #engineering (green)
+      // Keep horizontal seam gradient locked cleanly to the exact #purpose / #engineering boundary
       if (engSection) {
-        const engTop = engSection.getBoundingClientRect().top;
-        const logoH = Math.max(1, baseSize * (263.41 / 289.17));
-        const logoTop = baseCy - logoH / 2;
-        const splitRatio = Math.max(0, Math.min(1, (engTop - logoTop) / logoH));
         const stopTop = document.getElementById('seam-stop-top');
         const stopBot = document.getElementById('seam-stop-bot');
         if (stopTop && stopBot) {
+          let splitRatio = 0.5;
+          if (!isLockedAtSeam) {
+            const engTop = engSection.getBoundingClientRect().top;
+            const logoH = Math.max(1, baseSize * (263.41 / 289.17));
+            const logoTop = baseCy - logoH / 2;
+            splitRatio = Math.max(0, Math.min(1, (engTop - logoTop) / logoH));
+          }
           const pct = `${(splitRatio * 100).toFixed(2)}%`;
           stopTop.setAttribute('offset', pct);
           stopBot.setAttribute('offset', pct);
         }
       }
-
-      state.isSplitMode = e1 > 0.38;
     }
   }
 
@@ -371,15 +395,25 @@ export function initLogoScrollJourney() {
     mouse.x += (mouse.tx - mouse.x) * 0.05;
     mouse.y += (mouse.ty - mouse.y) * 0.05;
 
-    // When locked at the Purpose/Engineering seam, snap Y tightly to the seam so it never lags behind the section border on fast scrolls
-    const posLerp = state.isSplitMode ? 0.38 : 0.14;
-    current.x += (state.x - current.x) * posLerp;
-    current.y += (state.y - current.y) * posLerp;
-    current.size += (state.size - current.size) * posLerp;
-    current.rotZ += (state.rotZ - current.rotZ) * 0.14;
-    current.rotX += (state.rotX - current.rotX) * 0.14;
-    current.rotY += (state.rotY - current.rotY) * 0.14;
-    current.opacity += (state.opacity - current.opacity) * 0.16;
+    // When locked at the seam (or Contact), snap 1:1 with zero lerp lag so it behaves as if bolted to the page!
+    if (state.isLocked) {
+      current.x = state.x;
+      current.y = state.y;
+      current.size = state.size;
+      current.rotZ = state.rotZ;
+      current.rotX = state.rotX;
+      current.rotY = state.rotY;
+      current.opacity = state.opacity;
+    } else {
+      const posLerp = state.isSplitMode ? 0.38 : 0.14;
+      current.x += (state.x - current.x) * posLerp;
+      current.y += (state.y - current.y) * posLerp;
+      current.size += (state.size - current.size) * posLerp;
+      current.rotZ += (state.rotZ - current.rotZ) * 0.14;
+      current.rotX += (state.rotX - current.rotX) * 0.14;
+      current.rotY += (state.rotY - current.rotY) * 0.14;
+      current.opacity += (state.opacity - current.opacity) * 0.16;
+    }
 
     const w = current.size;
     const h = current.size * (263.41 / 289.17);
@@ -400,6 +434,7 @@ export function initLogoScrollJourney() {
 
     if (state.isSplitMode !== lastSplitMode) {
       lastSplitMode = state.isSplitMode;
+      stage.querySelector('svg')?.classList.toggle('is-split', state.isSplitMode);
       if (state.isSplitMode) {
         mainGroup.removeAttribute('filter');
         sliceEls.forEach(({ el }) => {

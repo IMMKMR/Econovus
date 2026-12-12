@@ -13,6 +13,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initIntroPage } from './intro-page.js';
 import { initLogoScrollJourney } from './logo-scroll.js';
 import { initDeconstructedBoxes } from './deconstructed-boxes.js';
+import { initHomeShowcase } from './home-showcase.js';
+import './ecometer-link.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -223,6 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
 
   if (isHomePage) {
+    initHomeShowcase();
     initLogoScrollJourney();
     initIntroPage();
 

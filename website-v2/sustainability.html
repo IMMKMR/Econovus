@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sustainability — Econovus</title>
+  <meta name="description" content="India's first carbon-neutral packaging company. See how we cut carbon, cost and waste.">
+  <meta name="theme-color" content="#054610">
+  <link rel="icon" type="image/svg+xml" href="./assets/logos/econovus-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/client.css">
+  <link rel="stylesheet" href="./css/mobile.css">
+</head>
+<body data-page="sustainability" class="dk">
+  <div class="s-wipe" id="wipe"><i></i></div>
+  <div id="app-header"></div>
+
+  <main>
+  <section class="s-hero" style="padding-bottom:clamp(60px,7vw,110px)">
+    <div class="p-wrap">
+      <div class="s-eyebrow">03 / Sustainability</div>
+      <h1 class="s-title">Strong on protection. <em>Light</em> on the planet.</h1>
+      <p class="s-sub">We believe in making our planet a better place to live. Sustainability is not a layer we add — it is the foundation we build on.</p>
+      <div class="s-cta"><a class="f-btn-rect f-btn-lime-white" href="#" data-ecometer><span>Try the Ecometer</span><span class="f-btn-arrow" aria-hidden="true"></span></a><a class="f-btn-rect f-btn-aqua-blue" href="#swaps"><span>See the swaps</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="p-section">
+    <div class="p-wrap">
+      <div class="p-grid c3">
+        <div class="p-stat p-rv"><b data-count="93" data-suf="%">0%</b><span>Maximum carbon reduction against conventional packaging*</span></div>
+        <div class="p-stat p-rv"><b data-count="30" data-pre="~" data-suf="%">0%</b><span>Lower total cost of ownership*</span></div>
+        <div class="p-stat p-rv"><b>2024</b><span>Certified carbon neutral since</span></div>
+      </div>
+      <p style="margin-top:28px;font-size:14px;color:rgba(255,255,255,.7)">*Compared with conventional wood, foam and plastic packaging. Results depend on the application.</p>
+    </div>
+  </section>
+
+  <section class="p-section sage">
+    <div class="p-wrap">
+      <div class="p-head"><div><div class="p-kicker">Swap & save</div><h2 class="p-h2">Wood out. Paper in.</h2></div>
+        <p class="p-lead" style="margin:0">Our paper pallet is 40% lighter than wood, carries 3 tonnes, resists water and is exempt from ISPM-15 fumigation.</p></div>
+      <div class="s-card" style="margin:0 auto"><canvas id="pc-seq"></canvas><span class="badge">Wooden vs ESP paper pallet</span></div>
+    </div>
+  </section>
+
+  <section class="p-section lt" id="swaps">
+    <div class="p-wrap">
+      <div class="p-head"><h2 class="p-h2">Five things we replace.</h2>
+        <p class="p-lead" style="margin:0">Alternatives to wood, foam and plastic, made in-house to match conventional performance.</p></div>
+      <div class="cl-swaps" data-c="swaps"></div>
+    </div>
+  </section>
+
+  <section class="p-section lt alt cn" id="neutral">
+    <div class="cn-stage">
+      <div class="p-wrap cn-grid">
+        <div>
+          <h2 class="p-h2">How we became carbon neutral.</h2>
+          <p class="p-lead">India’s first certified carbon-neutral packaging company.</p>
+          <ol class="cn-steps">
+            <li><b>Baseline</b><span>We measured everything first: greenhouse-gas accounting and ESG assessment.</span></li>
+            <li><b>Reduce</b><span>Audits and reduction projects made the footprint smaller.</span></li>
+            <li><b>Offset</b><span>Verified offset projects covered what remained.</span></li>
+            <li><b>Carbon neutral, 2024</b><span>Certified, and tracked since with the Ecometer.</span></li>
+          </ol>
+        </div>
+        <div class="cn-visual" aria-hidden="true">
+          <div class="cn-disc">
+            <img src="./client/cn-baseline.webp" alt=""><img src="./client/cn-reduce.webp" alt=""><img src="./client/cn-offset.webp" alt=""><canvas data-canopy></canvas>
+          </div>
+          <svg viewBox="0 0 400 400" fill="none">
+            <mask id="cn-m"><circle class="cn-sweep" cx="200" cy="200" r="190" pathLength="1" transform="rotate(-90 200 200)"/></mask>
+            <circle class="cn-ticks" cx="200" cy="200" r="190" pathLength="360" mask="url(#cn-m)"/>
+            <circle class="cn-was" cx="200" cy="200" r="172" pathLength="180"/>
+            <circle class="cn-ring" cx="200" cy="200" r="155" pathLength="1" transform="rotate(-90 200 200)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section dark cn-next" id="measure">
+    <div class="cn-next-stage"><div class="p-wrap">
+      <div class="p-grid c2" style="align-items:center">
+        <div><div class="p-kicker">Life Cycle Assessment</div><h2 class="p-h2">Measure it. Then shrink it.</h2>
+          <p class="p-lead">We assess products from cradle to gate and cradle to grave, and track Scope 1, 2 and 3 emissions with the Ecometer.</p>
+          <ul class="p-list" style="margin-top:28px;color:#fff"><li style="color:#fff">Certified Green Company (GC-Mark)</li><li style="color:#fff">Responsible sourcing, FSC chain-of-custody certified</li><li style="color:#fff">Returnable packaging tracked by barcode and QR</li></ul>
+          <div class="p-hero-cta"><a class="f-btn-rect f-btn-lime-white" href="#" data-ecometer><span>Open the Ecometer</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div></div>
+        <div class="cn-square"><canvas data-canopy role="img" aria-label="Looking up through a forest canopy"></canvas></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="p-section">
+    <div class="p-wrap">
+      <div class="p-head"><div><div class="p-kicker">Rental model</div><h2 class="p-h2">Own the benefit. Rent the packaging.</h2></div>
+        <p class="p-lead" style="margin:0">We handle design, supply, handling, warehousing and logistics, and you pay per unit. Barcode and QR tracking keeps every returnable in sight.</p></div>
+      <div class="p-grid c3">
+        <div class="p-card p-rv"><span class="p-num">01</span><h4>Up to 30% cost saving</h4><p>Durable, multi-use packaging lowers the cost of every trip.</p></div>
+        <div class="p-card p-rv"><span class="p-num">02</span><h4>Up to 100% lower footprint</h4><p>Reuse cuts single-use waste and extends the life of every unit.</p></div>
+        <div class="p-card p-rv"><span class="p-num">03</span><h4>Always traceable</h4><p>Field agents scan on mobile; you see stock and movement on a web dashboard.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-cta-band"><div class="p-wrap"><h3 class="p-rv">Find out your own number.</h3><a class="f-btn-rect f-btn-lime-white" href="#" data-ecometer><span>Open the Ecometer</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div></section>
+  </main>
+  <div id="app-footer"></div>
+  <script type="module" src="./js/pages.js"></script>
+</body>
+</html>

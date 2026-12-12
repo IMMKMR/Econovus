@@ -1,0 +1,50 @@
+/* ═════════ About page refinements (v2) ═════════ */
+
+/* ── Hero: taller, photo reads clearly, dark only behind the copy ── */
+.f-about-hero { min-height: calc(100svh - clamp(76px, 7.2vw, 104px)); padding-bottom: clamp(64px, 8vh, 110px); overflow: hidden; }
+.f-about-hero-bg img { transform: scale(1.08); transition: transform 2.4s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+.f-about-hero.is-in .f-about-hero-bg img { transform: scale(1); }
+.f-about-hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(9, 47, 38, .9) 0%, rgba(9, 47, 38, .62) 38%, rgba(9, 47, 38, .18) 70%, rgba(9, 47, 38, .05) 100%),
+    linear-gradient(0deg, rgba(5, 24, 19, .7) 0%, rgba(5, 24, 19, 0) 45%);
+}
+.f-about-hero-title { font-family: var(--font-jakarta); letter-spacing: -.05em; font-size: clamp(56px, 8.4vw, 128px); line-height: .95; }
+.f-about-hero-sub p { font-family: var(--font-jakarta); letter-spacing: -.03em; }
+.f-about-hero-desc { border-left: 2px solid var(--eco-pale-lime); padding-left: 20px; }
+
+/* ── Philosophy: the photoreal folding box replaces the static illustration ── */
+.f-philosophy-image.about-fold { aspect-ratio: 4 / 3; overflow: visible; position: relative; }
+.about-fold canvas { width: 100%; height: 100%; display: block; }
+.about-fold .about-fold-meter { position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: rgba(255, 255, 255, .18); }
+.about-fold .about-fold-meter i { display: block; height: 100%; background: var(--eco-pale-lime); transform: scaleX(0); transform-origin: left; }
+
+/* ── Leadership: quiet lift on hover ── */
+.f-leader-card { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.f-leader-photo img { transition: transform 1.1s cubic-bezier(.2, .7, .2, 1), filter .5s; filter: saturate(.92); }
+.f-leader-card:hover { transform: translateY(-6px); }
+.f-leader-card:hover .f-leader-photo img { transform: scale(1.04); filter: saturate(1.05); }
+
+/* ── Manufacturing: one connected line, steps light up in sequence ── */
+.f-mfg-steps-grid { position: relative; padding-top: 34px; }
+.f-mfg-steps-grid::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: rgba(19, 63, 45, .18); }
+.f-mfg-steps-grid .mfg-line { position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: linear-gradient(90deg, var(--eco-lime), #0d753d, #185b83); transform: scaleX(0); transform-origin: left; }
+.f-mfg-step { position: relative; opacity: .45; transition: opacity .6s; }
+.f-mfg-step::before { content: ''; position: absolute; left: 0; top: -34px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg-ivory); border: 1px solid rgba(19, 63, 45, .35); transition: background .5s, border-color .5s, box-shadow .5s; }
+.f-mfg-step.on { opacity: 1; }
+.f-mfg-step.on::before { background: var(--eco-lime); border-color: var(--eco-lime); box-shadow: 0 0 0 5px rgba(164, 187, 18, .18); }
+.f-mfg-step-num { color: var(--eco-olive); letter-spacing: .1em; }
+.f-mfg-step-title { font-family: var(--font-jakarta); letter-spacing: -.02em; }
+
+@media (max-width: 900px) {
+  .f-about-hero { min-height: 78svh; }
+  .f-mfg-steps-grid { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .f-mfg-steps-grid::before, .f-mfg-steps-grid .mfg-line { display: none; }
+  .f-mfg-step::before { top: -22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-about-hero-bg img { transform: none; transition: none; }
+}
+
+.f-about-hero-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .f-about-hero-bg video { display: none; } }

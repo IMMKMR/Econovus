@@ -1,0 +1,399 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   ECONOVUS — Interactive Intro Gateway + 3D Intro Stage Styles
+   "Draw a Circle" + 3D Boxes -> Circle -> Morphing Emblem Intro
+   ═══════════════════════════════════════════════════════════════════════ */
+
+#intro-gateway {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  overflow: hidden;
+  background: #071912;
+  cursor: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#intro-gateway.completed {
+  pointer-events: none;
+}
+
+#intro-gateway.hidden {
+  display: none !important;
+}
+
+/* ── Background image ── */
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/images/intro-film.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.5) saturate(0.8);
+  transform: scale(1.05);
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), filter 1.2s ease;
+}
+
+#intro-gateway.completed .intro-bg {
+  transform: scale(1.06);
+  filter: brightness(0.45) saturate(0.8);
+}
+
+/* ── Phase A: Official Econovus Logo Animation Video on Load (Full-Screen Edge-to-Edge) ── */
+.intro-video-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.intro-logo-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Phase C: Full-Screen Asset 1.svg Logo Portal Fill (Razor-Sharp Vector, Zero Blur!) ── */
+.intro-portal-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260px;
+  height: 237px;
+  transform: translate(-50%, -50%) scale(0.15);
+  opacity: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.intro-portal-logo svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.intro-portal-flood {
+  position: absolute;
+  inset: 0;
+  z-index: 36;
+  background: #0d5a16;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Grain & Vignette ── */
+.intro-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  mix-blend-mode: overlay;
+}
+
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 25%,
+    rgba(5, 22, 14, 0.55) 70%,
+    rgba(4, 15, 10, 0.9) 100%
+  );
+  pointer-events: none;
+}
+
+/* ── Trail canvas ── */
+#intro-trail-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ── Custom cursor ── */
+.intro-cursor {
+  position: fixed;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 20;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  mix-blend-mode: screen;
+}
+
+.intro-cursor-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(200, 224, 48, 1) 0%,
+    rgba(164, 187, 18, 0.85) 35%,
+    rgba(86, 137, 27, 0.4) 65%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 16px rgba(195, 209, 116, 0.8),
+    0 0 42px rgba(164, 187, 18, 0.4);
+  animation: intro-cursor-pulse 2s ease-in-out infinite;
+}
+
+@keyframes intro-cursor-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.28); opacity: 0.85; }
+}
+
+/* ── Guide ring (SVG) ── */
+.intro-guide-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.guide-ring-bg {
+  fill: none;
+  stroke: rgba(248, 249, 245, 0.22);
+  stroke-width: 1.5;
+}
+
+.guide-ring-progress {
+  fill: none;
+  stroke: url(#intro-ring-gradient);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  filter: url(#intro-glow);
+  transition: stroke-dashoffset 0.08s ease-out;
+}
+
+/* ── Start dot beacon ── */
+.intro-start-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #c8e030;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  pointer-events: none;
+  box-shadow:
+    0 0 12px rgba(200, 224, 48, 0.8),
+    0 0 32px rgba(164, 187, 18, 0.45);
+  animation: intro-beacon-pulse 1.5s ease-in-out infinite;
+}
+
+.intro-start-dot::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200, 224, 48, 0.45);
+  animation: intro-beacon-ring 1.5s ease-out infinite;
+}
+
+@keyframes intro-beacon-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.22); opacity: 0.78; }
+}
+
+@keyframes intro-beacon-ring {
+  0% { transform: scale(1); opacity: 0.65; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* ── Prompt text ── */
+.intro-prompt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 7;
+  text-align: center;
+  pointer-events: none;
+}
+
+.intro-prompt-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: #f8f9f5;
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.intro-prompt-subtitle {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(15px, 1.6vw, 20px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: #c3d174;
+  font-style: italic;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.intro-progress-pill {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(195, 209, 116, 0.14);
+  border: 1px solid rgba(195, 209, 116, 0.3);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #c3d174;
+  opacity: 0;
+}
+
+/* ── Cinematic Completion Text ── */
+.intro-cinematic-text {
+  pointer-events: none;
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 90vw;
+  max-width: 1100px;
+  z-index: 15;
+  opacity: 0;
+}
+
+.intro-cinematic-text h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(28px, 4.2vw, 56px);
+  font-weight: 500;
+  color: #f8f9f5;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3em;
+}
+
+.cinematic-line {
+  overflow: hidden;
+  display: inline-block;
+}
+
+.cinematic-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(30px) scale(1.15);
+  filter: blur(12px);
+}
+
+#cinematic-glow-word {
+  color: #c3d174;
+  font-weight: 700;
+}
+
+/* ── Skip button ── */
+.intro-skip {
+  position: absolute;
+  bottom: 36px;
+  right: 36px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(248, 249, 245, 0.7);
+  background: rgba(9, 47, 38, 0.55);
+  border: 1px solid rgba(195, 209, 116, 0.28);
+  border-radius: 100px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+}
+
+.intro-skip:hover {
+  color: #ffffff;
+  background: rgba(13, 117, 61, 0.75);
+  border-color: rgba(195, 209, 116, 0.6);
+}
+
+/* ── Completion flash ── */
+.intro-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(195, 209, 116, 0.45) 40%,
+    transparent 80%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* ── Econovus logo watermark ── */
+.intro-logo {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 8;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-logo img {
+  height: 30px;
+  width: auto;
+  opacity: 0.85;
+}
+
+/* the factory film fills the screen; the emblem blueprint sits inside the ring */
+.intro-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intro-window { position: absolute; top: 50%; left: 50%; width: var(--ring, 274px); height: var(--ring, 274px); transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden; z-index: 4; pointer-events: none; background: rgba(4, 32, 25, .72); transition: opacity .15s; }
+.intro-window svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bp-o ellipse, .bp-o polygon { vector-effect: non-scaling-stroke; }
+.bp-o { stroke: #eef5cf; stroke-width: 1.8; stroke-linejoin: round; }
+.bp-lines { z-index: 1; }
+/* colour sweeps round clockwise from the start dot, in step with the ring */
+.bp-paint { -webkit-mask: conic-gradient(#000 calc(var(--drawn, 0) * 360deg), transparent 0); mask: conic-gradient(#000 calc(var(--drawn, 0) * 360deg), transparent 0); }
+#intro-gateway.completed .intro-window { opacity: 0; }
+.intro-prompt { text-shadow: 0 1px 14px rgba(0, 0, 0, .75); }
+@media (prefers-reduced-motion: reduce) { .intro-bg video { display: none; } }
+
+/* words sit under the ring so the film inside it stays clear */
+.intro-prompt { top: calc(50% + var(--ring, 274px) / 2 + 41px); transform: translateX(-50%); width: max-content; }
+@media (max-height: 620px) { .intro-prompt { top: 50%; transform: translate(-50%, -50%); } }

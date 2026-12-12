@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology — Econovus</title>
+  <meta name="description" content="Design-to-cost engineering, AAA board, ESP paper pallets and container optimisation.">
+  <meta name="theme-color" content="#054610">
+  <link rel="icon" type="image/svg+xml" href="./assets/logos/econovus-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/pages.css">
+</head>
+<body data-page="technology" class="dk">
+  <div class="s-wipe" id="wipe"><i></i></div>
+  <div id="app-header"></div>
+
+  <main>
+  <section class="s-hero" style="padding-bottom:clamp(60px,7vw,110px)">
+    <div class="p-wrap">
+      <div class="s-eyebrow">04 / Technology</div>
+      <h1 class="s-title">Packaging, <em>engineered</em> like a product.</h1>
+      <p class="s-sub">Packaging is one of India's largest sectors — and still one of the least engineered. Our Design & Engineering vertical changes that with CAD, simulation, material science and a 10-step development process.</p>
+      <div class="s-cta"><a class="f-btn-rect f-btn-lime-white" href="#process"><span>See the process</span><span class="f-btn-arrow">↗</span></a><a class="f-btn-rect f-btn-aqua-blue" href="#board"><span>Peek inside the board</span><span class="f-btn-arrow">↗</span></a></div>
+    </div>
+  </section>
+  <section class="p-section">
+    <div class="p-wrap"><div class="p-grid c3">
+      <div class="p-stat p-rv"><b data-count="1000" data-suf="+">0+</b><span>Curated products engineered</span></div>
+      <div class="p-stat p-rv"><b data-count="10" data-suf="+">0+</b><span>Product categories</span></div>
+      <div class="p-stat p-rv"><b data-count="10" data-suf="">0</b><span>Steps in our development process</span></div></div></div>
+  </section>
+
+  <section class="p-section sage" id="board">
+    <div class="p-wrap"><div class="p-grid c2" style="align-items:center">
+      <div><div class="s-card" style="margin:0;width:100%"><canvas id="bd-seq"></canvas><span class="badge">AAA board · 7 layers</span></div><div class="s-ctrl"><span>Flat</span><input class="p-slider" id="bd-explode" type="range" min="0" max="100" value="0"><span>Layers</span></div></div>
+      <div><div class="p-kicker">Material technology</div><h2 class="p-h2">The AAA board: seven layers of strength.</h2>
+        <p class="p-lead">A 7-layer, 15 mm corrugated board with 2000+ GSM — carrying roughly 2 tonnes static and 1.3 tonnes dynamic load — replaces wooden packaging without the fumigation, splinters or weight.</p>
+        <div class="p-grid c2" style="margin-top:30px;gap:0"><div class="p-spec"><small>Bursting strength</small><b>32 kg/cm²</b></div><div class="p-spec"><small>ECT</small><b>21 kN/m</b></div><div class="p-spec"><small>Moisture</small><b>7–10%</b></div><div class="p-spec"><small>Thickness</small><b>15 mm</b></div></div></div>
+    </div></div>
+  </section>
+
+  <section class="p-section dark" id="process">
+    <div class="p-wrap">
+      <div class="p-head"><div><div class="p-kicker">ENPDP</div><h2 class="p-h2">Econovus New Packaging Development Process.</h2></div>
+        <p class="p-lead" style="margin:0">Ten steps from brief to SOVP — built around five design pillars: technical performance, cost, regulatory compliance, resource optimisation and sustainability.</p></div>
+      <div class="p-steps" id="enpdp"></div>
+    </div>
+  </section>
+
+  <section class="p-section dark" id="testing">
+    <div class="p-wrap"><div class="p-grid c2" style="align-items:center">
+      <div class="s-card" style="margin:0;width:100%"><img src="./figma/about-validation.png" alt="Econovus packaging validation" style="width:100%;height:100%;object-fit:cover"><span class="badge">Validation lab · Pune</span></div>
+      <div><div class="p-kicker">Packaging testing</div><h2 class="p-h2">Proven before it ships.</h2>
+        <p class="p-lead">Simulation and physical trials validate every design against real transport profiles — drop, stack, vibration and moisture — before volume production begins.</p>
+        <ul class="p-list" style="margin-top:26px"><li style="color:#fff">Virtual load, drop and stack analysis</li><li style="color:#fff">Physical prototypes built in our Pune plant</li><li style="color:#fff">Customer-approved validation reports</li></ul></div>
+    </div></div>
+  </section>
+
+  <section class="p-section">
+    <div class="p-wrap"><div class="p-grid c2" style="align-items:center">
+      <div><div class="p-kicker">Container optimisation</div><h2 class="p-h2">Every cubic metre, accounted for.</h2>
+        <p class="p-lead">We design to the container, not just the product — maximising load and utilisation by transport mode so you ship more goods and less air.</p>
+        <ul class="p-list" style="margin-top:26px"><li>ISPM-15, ISO, ASTM and customer-standard compliance</li><li>Design-to-cost and co-innovation with your engineers</li><li>Dedicated design team supporting clients 24×7</li><li>Registered design for the ESP paper pallet</li></ul></div>
+      <div><div class="s-card" style="margin:0;width:100%"><canvas id="ct-seq"></canvas><span class="badge">Container optimisation</span></div><div class="s-ctrl"><span>Empty</span><input class="p-slider" id="ct-fill" type="range" min="0" max="100" value="0"><span>Full · <b id="ct-out" style="font-weight:500">0%</b></span></div></div>
+    </div></div>
+  </section>
+
+  <section class="p-cta-band"><div class="p-wrap"><h3 class="p-rv">Bring us your hardest-to-pack product.</h3><a class="f-btn-rect f-btn-lime-white" href="./contact.html"><span>Talk to our engineers</span><span class="f-btn-arrow">↗</span></a></div></section>
+  </main>
+  <div id="app-footer"></div>
+  <script type="module" src="./js/pages.js"></script>
+</body>
+</html>
