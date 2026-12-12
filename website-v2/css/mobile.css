@@ -1,0 +1,74 @@
+/* ═════════ Phone and small-tablet layout, for every page. Linked last so it wins. ═════════ */
+
+@media (max-width: 900px) {
+  /* ── home: the travelling logo gets its own space on the seam instead of lying over the text ── */
+  .f-split-logo-top, .f-split-logo-bottom { left: 50%; width: min(62vw, 380px); margin-left: calc(min(62vw, 380px) / -2); }
+  .f-purpose { min-height: 0; padding-bottom: calc(min(62vw, 380px) / 2 + 36px); }
+  .f-purpose-container { min-height: 0; gap: 26px; }
+  .f-purpose-right-col { margin-top: 0; max-width: none; }
+  .f-engineering { min-height: 0; padding-top: calc(min(62vw, 380px) / 2 + 40px); padding-bottom: 48px; }
+  .f-eng-container { min-height: 0; gap: 40px; }
+
+  /* ── 3D product scroll (home showcase and product pages): the product fills the width ── */
+  .s-pin { height: 100svh; justify-content: flex-start; padding: calc(74px + 5svh) 0 0; box-sizing: border-box; }
+  .s-pin h2 { font-size: clamp(27px, 7.6vw, 44px); line-height: 1.12; padding: 0 var(--container-pad); min-height: 2.3em; display: grid; align-content: end; }
+  .s-pin .s-card { width: 100%; height: min(84vw, 46svh); aspect-ratio: auto; margin-top: 3svh; border-radius: 0; box-shadow: none; background: none; -webkit-mask: linear-gradient(#0000, #000 9%, #000 91%, #0000); mask: linear-gradient(#0000, #000 9%, #000 91%, #0000); }
+  .s-pin .s-card canvas { position: absolute; left: 50%; top: 0; height: 100%; width: auto; aspect-ratio: 16 / 9; max-width: none; transform: translateX(-50%); }
+  .s-caption { margin-top: 2svh; font-size: 16px; padding: 0 var(--container-pad); }
+  .s-scrollhint { display: none; }
+  .s-prog { bottom: calc(2.2svh + env(safe-area-inset-bottom)); left: var(--container-pad); right: var(--container-pad); transform: none; }
+  .s-prog i { flex: 1; width: auto; }
+  #sc-link { left: var(--container-pad) !important; right: var(--container-pad) !important; bottom: calc(5svh + env(safe-area-inset-bottom)) !important; justify-content: space-between; }
+
+  /* ── container chapter ── */
+  .v2-plate canvas { width: 100vw; margin-left: calc(var(--container-pad) * -1); }
+
+  .f-hero-desc p { display: inline; }
+}
+
+@media (max-width: 640px) {
+  /* ── reading sizes and touch targets ── */
+  .f-overline, .p-kicker, .dx-kicker, .p-num, .f-footer-heading, .f-eng-num, .f-milestone-tag, .f-mfg-step-num, .s-pcard .tx small, .page-about .dx-kicker { font-size: 12px; }
+  .f-footer-col a { display: block; padding: 9px 0; }
+  .dx-link, .cl-link { padding: 8px 0; }
+  .f-btn-rect { min-height: 48px; }
+
+  /* ── photo cards two across instead of one very long column ── */
+  .p-grid.c3:has(.p-ind) { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .p-ind { aspect-ratio: 4 / 5; }
+  .p-ind::after { background: linear-gradient(0deg, rgba(4, 26, 20, .95) 12%, rgba(4, 26, 20, .6) 44%, rgba(4, 26, 20, 0) 78%); }
+  .p-ind div { padding: 14px; }
+  .p-ind h4 { font-size: 17px; line-height: 1.2; }
+  .p-ind p { font-size: 13px; line-height: 1.35; }
+  .p-grid.c3 .home-showroom { grid-column: 1 / -1; }
+  .cl-plants, .cl-innov { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+  .cl-innov h4 { font-size: 17px; }
+  .cl-innov p, .cl-plants p { font-size: 14px; }
+
+  /* ── people: portrait beside the text ── */
+  .cl-leaders { grid-template-columns: 1fr; gap: 26px; }
+  .cl-leader { display: grid; grid-template-columns: 92px 1fr; column-gap: 18px; align-content: center; }
+  .cl-leader > img { grid-row: 1 / 4; width: 92px; margin: 0; align-self: start; }
+  .cl-leader p { margin-top: 4px; }
+
+  /* ── headings written as separate lines may wrap naturally ── */
+  #clients .f-display-title { display: block; }
+  #clients .f-display-title span { display: inline; }
+  #clients .f-display-title span + span::before { content: ' '; }
+
+  .cl-certs { gap: 26px 12px; }
+  .cl-certs li { display: grid; justify-items: start; }
+  .cl-seal { width: 92px; margin-bottom: 12px; }
+
+  /* ── footer: link lists side by side ── */
+  .f-footer-cols { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .f-footer-cols > :nth-child(3) { grid-column: 1 / -1; }
+  .f-footer-legal { flex-wrap: wrap; gap: 10px 20px; }
+  .f-footer-legal > a { padding: 8px 0; white-space: nowrap; }
+  .f-footer-legal .f-social { margin-left: 0; flex-basis: 100%; display: flex; }
+
+  /* ── section spacing ── */
+  .p-section, .dx-sec, .cl-sec { padding-top: 60px; padding-bottom: 60px; }
+  .p-head { margin-bottom: 28px; gap: 16px; }
+  .p-lead { margin-top: 12px; }
+}

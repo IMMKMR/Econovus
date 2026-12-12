@@ -1,8 +1,11 @@
 /* Scroll-scrubbed photoreal frame sequences (Blender Cycles renders). */
+/* Raise this number (also in the preload lines of solutions.html and solution.html) whenever frames in public/sequences are replaced: browsers keep old pictures with the same name. */
+export const FRAMES_V = 5;
 const cache = {};
 
 export class Seq {
-  constructor(canvas, key, { count = 48, base = './sequences/', ext = 'webp', fit = 'fill', maxZoom = 0, zoom = 1, blend = false } = {}) {
+  constructor(canvas, key, { count = 48, base = './sequences/', ext = 'webp', fit = 'fill', maxZoom = 0, zoom = 1, blend = false, over = 1 } = {}) {
+    this.over = over;                                   // draw at more than screen size when CSS enlarges the canvas later
     this.blend = blend; this.fit = fit; this.maxZoom = maxZoom; this.zoom = zoom; this.c = canvas; this.ctx = canvas.getContext('2d'); this.key = key; this.count = count;
     this.frames = (cache[key] ||= new Array(count).fill(null));
     this.base = base; this.ext = ext; this.pos = 0; this.ready = false;
@@ -13,7 +16,7 @@ export class Seq {
     this._ro.observe(canvas);
   }
   loaded() { return this.frames.filter(Boolean).length; }
-  url(i) { return `${this.base}${this.key}/f_${String(i).padStart(3, '0')}.${this.ext}`; }
+  url(i) { return `${this.base}${this.key}/f_${String(i).padStart(3, '0')}.${this.ext}?v=${FRAMES_V}`; }
   load() {
     // first, last and every 6th frame for instant scrubbing, then fill the rest
     const order = [0, this.count - 1];
@@ -28,7 +31,7 @@ export class Seq {
   }
   whenReady(f) { this.ready ? f() : this._onReady.push(f); }
   size() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min((window.devicePixelRatio || 1) * this.over, 2);
     const w = this.c.clientWidth, h = this.c.clientHeight;
     if (!w || !h) return;
     this.c.width = Math.round(w * dpr); this.c.height = Math.round(h * dpr);
@@ -55,7 +58,7 @@ export class Seq {
     g.clearRect(0, 0, W, H);
     g.globalAlpha = 1; put(A);
     const B = this.frames[b];
-    const k = Math.min(1, Math.max(0, (t - .4) / .2));   // brief dissolve around the midpoint only — avoids double edges
+    const k = this.blend === 'soft' ? t : Math.min(1, Math.max(0, (t - .4) / .2));   // brief dissolve around the midpoint only — avoids double edges
     if (B && B !== A && k > 0) { g.globalAlpha = k; put(B); g.globalAlpha = 1; }
   }
   destroy() { this.muted = true; this._ro.disconnect(); }

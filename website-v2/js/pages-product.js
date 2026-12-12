@@ -2,25 +2,31 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SOLUTIONS, INDUSTRIES } from './data.js';
-import { Seq, idleLoop } from './seq.js';
+import { Seq, FRAMES_V } from './seq.js';
 import { photoGrid } from './client.js';
+import { mountDetails, carScene } from './details.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const POSTER = (k, i) => `./sequences/${k}/f_${String(i).padStart(3, '0')}.webp`;
+const POSTER = (k, i) => `./sequences/${k}/f_${String(i).padStart(3, '0')}.webp?v=${FRAMES_V}`;
 /* transparent (-light) render if it exists, else the studio render */
 const lightCache = {};
 const lightKey = k => (lightCache[k] ||= fetch(POSTER(k + '-light', 0), { method: 'HEAD' })
   .then(r => (r.ok && (r.headers.get('content-type') || '').includes('image') ? k + '-light' : k)).catch(() => k));
 
-/* hero product on the light top section: slow drift through the explode, transparent render if rendered */
+/* hero product on the light top section: shown at once, then it opens, holds, closes and repeats while on screen */
 function heroSeq(el, builder) {
-  lightKey(builder).then(key => {
-    const light = key.endsWith('-light');
-    el.classList.toggle('studio', !light);
-    idleLoop(new Seq(el, key, light ? { fit: 'contain', zoom: 1.05 } : {}), 0, .42, .00004);
-  });
+  const seq = new Seq(el, builder + '-light', { fit: 'contain', zoom: 1.05 }), st = { p: 0 };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const set = () => seq.set(st.p);
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.6, paused: true })
+    .to(st, { p: .9, duration: 2.6, ease: 'power2.inOut', onUpdate: set }).to(st, { p: 0, duration: 2, ease: 'power2.inOut', onUpdate: set }, '+=2.6');
+  let seen = false, ready = false;
+  const go = () => { if (seen && ready) tl.play(); else tl.pause(); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(el);
+  const t0 = performance.now();
+  (function wait() { if (seq.loaded() >= 44 || (seq.loaded() >= 12 && performance.now() - t0 > 2500)) { ready = true; go(); } else requestAnimationFrame(wait); })();
 }
 
 /* solution card: hover (or keyboard focus) takes the product apart, leaving puts it back together.
@@ -33,7 +39,6 @@ function explodeCard(card, builder) {
     const to = want ? OPEN : REST;
     tw?.kill();
     tw = gsap.to(st, { p: to, duration: still ? 0 : (want ? 1.7 : 1.1) * Math.max(.25, Math.abs(to - st.p) / (OPEN - REST)), ease: 'power2.inOut', onUpdate: () => {
-      if (seq.fit === 'contain') seq.zoom = 1 + (builder === 'design' ? .08 : builder === 'expendable' ? .2 : .3) * (st.p - REST) / (OPEN - REST);   // the camera pulls back as it opens, so lean in
       seq.set(st.p);
     } });
   };
@@ -113,10 +118,12 @@ export function solutionDetail() {
   const nxt = SOLUTIONS[(idx + 1) % SOLUTIONS.length], prv = SOLUTIONS[(idx + SOLUTIONS.length - 1) % SOLUTIONS.length];
   $('#d-next').innerHTML = `<a class="f-btn-rect f-btn-lime-white" href="./solution.html?id=${prv.id}"><span class="ico ico-left" aria-hidden="true"></span><span>${prv.name}</span></a><a class="f-btn-rect f-btn-aqua-blue" href="./solution.html?id=${nxt.id}"><span>${nxt.name}</span><span class="f-btn-arrow" aria-hidden="true"></span></a>`;
 
-  heroSeq($('#hero-seq'), s.builder);
+  if (s.id === 'battery') carScene(); else heroSeq($('#hero-seq'), s.builder);
+  mountDetails(s.id);
   photoGrid($('#d-photos'), s.photos);
   if (!s.industries.length) $('#d-inds').previousElementSibling.remove();
 
+  if (s.id === 'battery') return;                                 // its scene replaces the dark story
   const seq = new Seq($('#st-seq'), s.builder);
   const caps = [s.desc, ...s.features];
   const cap = $('#st-cap'), bars = $('#st-prog');

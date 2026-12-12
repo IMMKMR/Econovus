@@ -2,12 +2,12 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SOLUTIONS } from './data.js';
-import { Seq } from './seq.js';
+import { Seq, FRAMES_V } from './seq.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const POSTER = (k, i) => `./sequences/${k}/f_${String(i).padStart(3, '0')}.webp`;
+const POSTER = (k, i) => `./sequences/${k}/f_${String(i).padStart(3, '0')}.webp?v=${FRAMES_V}`;
 
 export function initHomeShowcase() {
   const grid = $('#home-sol-grid');

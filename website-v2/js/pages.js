@@ -5,12 +5,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { mountShell } from './shell.js';
-import { SOLUTIONS, INDUSTRIES, ENPDP, PRESS, ACCOLADES, CERTS, CONTACT, CAREER_AREAS, SOCIAL_ICONS } from './data.js';
-import {
-  supportsWebGL, createStage, mountPackage, snapshotAll, heroField, buildBoard,
-  buildForest, buildGlobe, buildContainerFill, buildPalletCompare, labelSprite, setExplode,
-} from './pkg3d.js';
-import * as THREE from 'three';
+import { SOLUTIONS, INDUSTRIES, ENPDP, PRESS, ACCOLADES, CONTACT, CAREER_AREAS, SOCIAL_ICONS } from './data.js';
 import { solutionsPage, solutionDetail } from './pages-product.js';
 import { Seq } from './seq.js';
 import './client.js';
@@ -105,7 +100,6 @@ function insightsPage() {
   $('#accolades').innerHTML = ACCOLADES.map(a => `<div class="p-card p-rv"><div class="p-year">${a.year}</div><h4>${a.title}</h4><p>${a.body}</p></div>`).join('');
   $('#award-photos').innerHTML = ACCOLADES.filter(a => a.img).map(a => `<figure><img src="./client/${a.img}.webp" alt="${a.title}" loading="lazy"><figcaption>${a.title}</figcaption></figure>`).join('');
   $('#press').innerHTML = PRESS.map(p => `<div class="p-press p-rv"><small>${p.src}</small><h4>${p.title}</h4><span class="p-tag">${p.type}</span></div>`).join('');
-  $('#certs').innerHTML = CERTS.map(c => `<div class="p-cert p-rv">${c}</div>`).join('');
 }
 
 /* ═══════ CONTACT + CAREERS ═══════ */
@@ -135,6 +129,6 @@ const active = { solutions: 'solutions', solution: 'solutions', sustainability: 
 mountShell(active);
 document.addEventListener('DOMContentLoaded', () => { }); // shell mounts synchronously (module scripts are deferred)
 hero(); reveals(); counters();
-const wipe = document.getElementById('wipe'); if (wipe) setTimeout(() => gsap.to(wipe, { opacity: 0, duration: .8, onComplete: () => wipe.remove() }), 450);
+const wipe = document.getElementById('wipe'); if (wipe) gsap.to(wipe, { opacity: 0, duration: .3, onComplete: () => wipe.remove() });   // the page is ready by now: no waiting
 ({ solutions: solutionsPage, solution: solutionDetail, sustainability: sustainabilityPage, technology: technologyPage, insights: insightsPage, contact: contactPage }[page] || (() => { }))();
 requestAnimationFrame(() => { reveals(); ScrollTrigger.refresh(); });

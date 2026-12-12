@@ -124,7 +124,7 @@ export const SOLUTIONS = [
       'From A-class body panels and body shells to complete vehicles',                      // DECK 20
       'CKD Toolkit: part and operator traceability, case labels and container packing lists', // DECK 21
     ],
-    photos: [['ckd-panels', 'A-class body panels'], ['ckd-panels-2', 'Panels, separated and boxed'], ['ckd-panels-4', 'Panel stack, wrapped'], ['ckd-body', 'Vehicle body shell'], ['ckd-lashing', 'Vehicle lashing'], ['ckd-vanning', 'CBU vanning']],
+    photos: [['op-fender', 'Outer panels, held by slotted dunnage'], ['op-panel-slots', 'Part-specific separators'], ['op-heat', 'Metal shields, boxed'], ['op-hoses', 'Hoses, individually bagged'], ['op-discs', 'Round parts, one per cell'], ['ckd-lashing', 'Vehicle lashing']],
     specs: [['Formats', 'CKD · SKD · CBU'], ['System', 'Customised, palletised'], ['Shipping', 'International containers'], ['Control', 'CKD Toolkit']],
     industries: ['Automotive'],
     parts: [],
@@ -142,27 +142,23 @@ export const SOLUTIONS = [
       'BOM validation, dismantling, warehousing and logistics',                             // DECK 6
       'Ways to reduce cost and improve speed and performance',
     ],
-    photos: [['ckd-lashing', 'Vehicle lashing'], ['ckd-vanning', 'CBU vanning'], ['ckd-construction', 'Equipment loaded for export']],
+    photos: [['op-discs', 'Round parts, one per cell'], ['ckd-lashing', 'Vehicle lashing'], ['ckd-construction', 'Equipment loaded for export']],
     specs: [['Service', 'Onsite packing'], ['Scope', 'Pack, wrap, box, tape'], ['Loading', 'Container loading, lashing']],
     industries: [],
     parts: [],
   },
 ];
 
-import imgAuto from '../assets/images/industry-automotive.png';
-import imgRenew from '../assets/images/industry-renewable.png';
-import imgHeroPkg from '../assets/images/hero-packaging.png';
-import imgFactory from '../assets/images/factory-aerial.png';
-import imgDefence from '../assets/images/industry-defence.png';
-import imgTelecom from '../assets/images/packaging-solutions.png';
 
+/* Photos from the client's decks: CORP 20, CKD 13, IP 8 and 11. The decks have no defence or telecom photo, so those two show
+   a general export crate and a wrapped pack until the client sends their own. */
 export const INDUSTRIES = [ // DECK 6 "Scalable across industries"; notes from DECK 19, 20, 22, 24
-  { name: 'Automotive', note: 'CKD / SKD / CBU, engines, axles, body panels', img: imgAuto },
-  { name: 'Renewable energy', note: 'Export packaging for solar', img: imgRenew },
-  { name: 'Heavy engineering', note: 'Construction equipment and heavy machinery', img: imgHeroPkg },
-  { name: 'Steel & steel blanks', note: 'Adjustable returnable pallets for heavy blanks', img: imgFactory },
-  { name: 'Defence', note: 'Engineered, specification-led packaging', img: imgDefence },
-  { name: 'Telecom', note: 'Engineered export packaging', img: imgTelecom },
+  { name: 'Automotive', note: 'CKD / SKD / CBU, engines, axles, body panels', img: './client/ckd-panels.webp' },
+  { name: 'Renewable energy', note: 'Export packaging for solar', img: './client/ind-renewable.webp' },
+  { name: 'Heavy engineering', note: 'Construction equipment and heavy machinery', img: './client/ind-heavy.webp' },
+  { name: 'Steel & steel blanks', note: 'Adjustable returnable pallets for heavy blanks', img: './client/ind-steel.webp' },
+  { name: 'Defence', note: 'Engineered, specification-led packaging', img: './client/ind-defence.webp' },
+  { name: 'Telecom', note: 'Engineered export packaging', img: './client/ind-telecom.webp' },
 ];
 
 /* ENPDP — DECK 14 */
@@ -199,7 +195,17 @@ export const ACCOLADES = [ // DECK 27
   { year: '2019', title: 'Launchpad Startup winner', body: 'In the company’s first year.' },
 ];
 
-export const CERTS = ['ISO 9001:2015', 'ISO 14001:2015', 'ISO 45001:2018', 'FSC-CoC', 'GC-Mark', 'ZED Gold']; // DECK 1
+/* Corporate deck, slides 1 and 17. Marks come from the deck. ISO does not allow its logo to be used, so those three
+   have our own seals. */
+export const CERTS = [
+  { name: 'ISO 9001:2015', what: 'Quality management', iso: '9001', icon: 'M9 16.5l4.5 4.5L23 11.5' },
+  { name: 'ISO 14001:2015', what: 'Environmental management', iso: '14001', icon: 'M7 25C7 13 14 7 26 7c0 12-6 18-15 17M7 25c3-6 7-10 12-12' },
+  { name: 'ISO 45001:2018', what: 'Health and safety', iso: '45001', icon: 'M5 23h22M8 23v-3a8 8 0 0116 0v3M13.5 12.5V8.5h5v4' },
+  { name: 'FSC-CoC', what: 'Responsible forestry, chain of custody', img: 'cert-fsc' },
+  { name: 'GC-Mark', what: 'Global Conformance', img: 'cert-gc' },
+  { name: 'ZED Gold', what: 'Zero defect, zero effect', img: 'cert-zed', full: true },
+  { name: 'Carbon neutral', what: 'Certified company', img: 'cert-neutral', full: true },
+];
 
 export const CONTACT = {
   locations: [['Pune, Maharashtra', 'Chakan MIDC (head office)'], ['Chennai, Tamil Nadu', 'Tiruvallur'], ['Bengaluru, Karnataka', 'KIADB Phase 2, Devanahalli'], ['Nashik, Maharashtra', '']], // DECK 28

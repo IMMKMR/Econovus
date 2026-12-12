@@ -12,8 +12,6 @@
 .f-about-hero-title { font-family: var(--font-jakarta); letter-spacing: -.05em; font-size: clamp(56px, 8.4vw, 128px); line-height: .95; }
 .f-about-hero-sub p { font-family: var(--font-jakarta); letter-spacing: -.03em; }
 .f-about-hero-desc { border-left: 2px solid var(--eco-pale-lime); padding-left: 20px; }
-.f-about-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; z-index: 3;
-  background: linear-gradient(90deg, var(--eco-sage-bar) 0 38%, transparent 38% 42%, #0d753d 42% 58%, #185b83 58%); }
 
 /* ── Philosophy: the photoreal folding box replaces the static illustration ── */
 .f-philosophy-image.about-fold { aspect-ratio: 4 / 3; overflow: visible; position: relative; }

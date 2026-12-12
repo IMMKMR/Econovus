@@ -24,6 +24,47 @@ Design** (No. 350011-001, Designs Act 2000), not a patent. The site says "Regist
 steel-blank pallet documents are patent application receipts, so the site says "Patent filed". No certificate was
 supplied for palletless packaging or the GI pallet: the site says "IP granted" until it is.
 
+### Detail sections added to About and the product pages
+
+Text is in `website-v2/js/details-data.js`, with the slide number beside each block.
+
+| Where | Section | Source |
+|---|---|---|
+| About | The challenge | Corporate deck, slide 4 |
+| About | The design centre | Corporate, 13 |
+| About | Already live on the floor (only items marked "Live") | Corporate, 26 |
+| About | On the customer's floor | CKD deck, 2, 6, 11, 12, 16 |
+| About | The story so far | Corporate, 11, 17, 27; design certificate 350011-001 |
+| Solutions, Heavy duty | Automotive part families | Corporate, 19 |
+| Battery | Risks and answers, returnable version | Corporate, 24 |
+| Heavy duty | Heavy parts, held still | CKD, 11, 13, 14, 16 |
+| Returnable | Rackeasy specification, tracking | Corporate, 23, 25 |
+| Design & engineering | Six questions, customer inputs | Corporate, 12, 14, 21 |
+| Expendable | Five alternatives, GI pallet, paper dunnage | Corporate, 15, 22; IP deck, 5-7, 12, 13 |
+| CKD / SKD / CBU | Part-by-part story, 11-step process | CKD, 9-17; Corporate, 21 |
+| Onsite | Line-to-container story, figures, CKD Toolkit | CKD, 2-4, 6, 16 |
+
+The CKD and IP decks are marked "Private & Confidential". Their photos and process facts are used without naming the
+customer. The client must approve these photos before launch, because some show customer parts and plants.
+
+### Later additions
+
+- **Certification marks:** FSC, GC-Mark, ZED Gold and Carbon Neutral are from the corporate deck, slides 1 and 17. The three
+  ISO seals are our own drawings, because ISO does not allow its logo to be used.
+- **Home banner film:** Econovus' own YouTube video OMMg3VZRp44 (JSW and Times of India, Earth Care Awards), 24 to 41 seconds.
+- **Six questions:** the questions are from slide 12; the answers shown on hover are from slides 7, 12, 13, 17 and 21.
+- **3D part families:** the six families are from slide 19. The models are illustrative, not a customer's parts.
+
+### Product packs from the old site
+
+Added from the product pages of econovus.co.in: nine heavy duty packs, six design categories, the five design pillars, the
+expendable range, four kinds of returnable packaging, and "What is UN3480?". The 3D packs follow the old animations.
+
+- The old text calls UN3480 a certification. It is the UN number for lithium-ion batteries shipped on their own, so the
+  wording was corrected.
+- **The UN certificate on the old site was valid only until 26 October 2024.** It is not shown. The client must confirm the
+  current certificate, because the site says "UN certified" in many places.
+
 ### Left off the site on purpose
 
 Four decks are marked "Private & Confidential". Not published: revenue, client savings, funding and investors, Tata Power

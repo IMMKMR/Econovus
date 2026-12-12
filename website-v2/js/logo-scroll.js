@@ -263,7 +263,7 @@ export function initLogoScrollJourney() {
     return {
       cx: tr.left + tr.width * 0.48,
       cy: er.top, // Exact horizontal boundary between 01/INTRODUCTION and 03/ENGINEERING
-      size: Math.max(520, tr.width * 0.96),
+      size: window.innerWidth <= 900 ? tr.width : Math.max(520, tr.width * 0.96),   // phones: css/mobile.css leaves room for exactly this size
     };
   }
 

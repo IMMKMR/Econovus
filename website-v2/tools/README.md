@@ -7,3 +7,9 @@
 - `nums.py`: lists the section numbers on each page.
 
 3D product frames are rendered by the scripts in `/blender_packaging`.
+
+The six automotive part families (torque converter, doors, engine, body, axle, motorcycle) come from
+`/blender_packaging/families.py`. The parts are our own illustrative models, not a customer's product. To render them again:
+
+    blender -b -P families.py -- --key all --count 36 --res 960 --samples 128 --light --out renders_light
+    python convert_families.py

@@ -39,6 +39,10 @@ website-v2-backup*/
 # Blender render output (the web copies live in website-v2/public/sequences)
 blender_packaging/renders/
 blender_packaging/renders_light/
+blender_packaging/renders_hd/
 blender_packaging/test/
 blender_packaging/test_light/
 blender_packaging/*.txt
+
+# all Blender frame folders
+blender_packaging/renders_*/
