@@ -149,13 +149,20 @@ export const SOLUTIONS = [
   },
 ];
 
+import imgAuto from '../assets/images/industry-automotive.png';
+import imgRenew from '../assets/images/industry-renewable.png';
+import imgHeroPkg from '../assets/images/hero-packaging.png';
+import imgFactory from '../assets/images/factory-aerial.png';
+import imgDefence from '../assets/images/industry-defence.png';
+import imgTelecom from '../assets/images/packaging-solutions.png';
+
 export const INDUSTRIES = [ // DECK 6 "Scalable across industries"; notes from DECK 19, 20, 22, 24
-  { name: 'Automotive', note: 'CKD / SKD / CBU, engines, axles, body panels', img: './assets/images/industry-automotive.png' },
-  { name: 'Renewable energy', note: 'Export packaging for solar', img: './assets/images/industry-renewable.png' },
-  { name: 'Heavy engineering', note: 'Construction equipment and heavy machinery', img: './assets/images/hero-packaging.png' },
-  { name: 'Steel & steel blanks', note: 'Adjustable returnable pallets for heavy blanks', img: './assets/images/factory-aerial.png' },
-  { name: 'Defence', note: 'Engineered, specification-led packaging', img: './assets/images/industry-defence.png' },
-  { name: 'Telecom', note: 'Engineered export packaging', img: './assets/images/packaging-solutions.png' },
+  { name: 'Automotive', note: 'CKD / SKD / CBU, engines, axles, body panels', img: imgAuto },
+  { name: 'Renewable energy', note: 'Export packaging for solar', img: imgRenew },
+  { name: 'Heavy engineering', note: 'Construction equipment and heavy machinery', img: imgHeroPkg },
+  { name: 'Steel & steel blanks', note: 'Adjustable returnable pallets for heavy blanks', img: imgFactory },
+  { name: 'Defence', note: 'Engineered, specification-led packaging', img: imgDefence },
+  { name: 'Telecom', note: 'Engineered export packaging', img: imgTelecom },
 ];
 
 /* ENPDP — DECK 14 */
