@@ -37,6 +37,9 @@ const DETAILS = {
     + sec(`${head('Why it matters', 'Three risks, answered by design.')}
     <div class="dx-pairs">${D.BATTERY_RISKS.map(([t, a, b]) => `<div><h3>${t}</h3><p>${a}</p><span class="ico ico-right" aria-label="our answer"></span><p class="ans">${b}</p></div>`).join('')}</div>`, 'alt')
     + sec(split(head('Returnable version', 'Used again, shipment after shipment.') + table([['Safe', 'UN-compliant materials'], ['Reuse', 'Designed for multiple shipment cycles'], ['Reduce', 'Lower logistics cost and less single-use waste']]), 'bat-returnable', 'Returnable battery packaging')),
+  'solar-packaging': () => packs('3D interactive pack', '8-in-1 solar panel pack, take it apart.', 'Point at the pack to lift the top cap, open the Rotolock sleeve holder and fan out all eight PV modules.', D.SOLAR_PACKS, '', 'alt')
+    + stage('solar')
+    + sec(split(head('Export-ready pallets', 'Zero fumigation, zero moisture damage.', 'Pair solar module cartons and inverter crates with ISPM-15 exempt ESP paper pallets or corrosion-free GI steel pallets.') + table(D.GI_SPEC), 'gi-top', 'Roll-formed GI steel pallet') + list(D.GI_PLUS), 'alt'),
   'heavy-duty-export': () => packs('What we pack', 'Nine heavy parts, nine ways to hold them.', 'Point at a pack to open it. Each one is built around the part: its weight, its weak points and how it is loaded and unloaded.', D.HEAVY_PACKS, '', 'alt') + stage('heavy'),
   returnable: () => sec(`${head('The range', 'Four kinds of packaging that come back.')}<div class="dx-kinds">${D.RETURNABLES.map(([im, t, x]) => `<article><div><img src="${src(im)}" alt="" loading="lazy"></div><h3>${t}</h3><p>${x}</p></article>`).join('')}</div>`)
     + sec(split(head('Rackeasy', 'Folds to about a third of its height.', 'A returnable steel skid, customisable to the part. Folded, twice as many fit in a container for the trip home.') + table(D.RACKEASY), 'rk-open', 'Rackeasy returnable steel skid, assembled'), 'alt')
@@ -45,7 +48,7 @@ const DETAILS = {
     + sec(head('Our approach', 'Five pillars under every design.') + table(D.PILLARS), 'alt')
     + sec(head('Before a design is approved', 'Six questions it has to answer.') + list(D.QUESTIONS.map(([q, a]) => `<b>${q}</b><span>${a}</span>`), 'dx-ask', 'ol'))
     + sec(split(head('Where we start', 'What we need from you.') + list(D.INPUTS), 'cad-frame', 'Vehicle packaging study in CAD'), 'alt'),
-  expendable: () => packs('What we make', 'One-way packs for almost anything.', 'For e-commerce, white goods, toys, food and beverages, with die-cut shapes and multi-colour printing. Point at a pack to open it.', D.EXPENDABLE_PACKS, 'four', 'alt')
+  expendable: () => packs('Consumer goods & white goods', 'TVs, refrigerators, appliances and one-way packs.', 'EPS-free AAA paper dunnage, high-BCT appliance sleeves, die-cut cartons and multi-colour flexo boxes for TVs, refrigerators, washing machines, e-commerce and food. Point at a pack to open it.', D.EXPENDABLE_PACKS, 'four', 'alt')
     + stage('expendable')
     + sec(split(head('Roll-formed steel', 'The GI pallet in detail.') + table(D.GI_SPEC), 'gi-top', 'Roll-formed GI steel pallet') + list(D.GI_PLUS), 'alt')
     + sec(head('Paper dunnage', 'Cut to the part, not nailed to it.') + grid([['dun-2', 'A slot for every part'], ['dun-3', 'Panels set between slotted rails'], ['dun-4', 'Wrapped and crated']])),

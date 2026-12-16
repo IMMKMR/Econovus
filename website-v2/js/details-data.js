@@ -25,6 +25,15 @@ export const STAGES = {
       ['Into the container', 'Loaded and lashed to a validated vanning plan.', 'op-skd-van'],
     ],
   },
+  solar: {
+    kicker: '8-in-1 solar panel pack', title: 'Built to protect glass, cells and inverters.',
+    steps: [
+      ['8-in-1 vertical solar pack', 'Junglewood pallet, separation plate, internal supports and Rotolock sleeve holder keep eight PV modules upright with zero glass contact.', 'solar8-cad-exploded', 'fit'],
+      ['Internal supports & Rotolock', 'Four vertical internal supports and 6 × Ø32 mm Rotolock holes lock the corrugated sleeve firmly without nails.', 'solar8-cad-internal', 'fit'],
+      ['Closed & strapped for export', 'Full top cap and pallet strapping seal the 8-in-1 unit for sea and road freight.', 'solar8-cad-closed', 'fit'],
+      ['Returnable slotted steel racks', 'Custom returnable racks with cushioned dunnage bars fold and stack for closed-loop solar plant deliveries.', 'cad-solar-rack-loaded', 'fit'],
+    ],
+  },
   heavy: { // CKD 11, 13, 14, 16
     kicker: 'In use', title: 'Heavy parts, held still.',
     steps: [
@@ -142,7 +151,11 @@ export const DESIGN_PACKS = [ // /design-engineering-solution/
   ['engine', 'Heavy duty industry'], ['fender', 'Automotive exports and spares'], ['skid', 'Metal skids and trolleys'],
   ['sleeve', 'Consumer goods and flexo'], ['creative', 'Packaging creatives and mono cartons'], ['food', 'Ready-to-pack food'],
 ];
-export const EXPENDABLE_PACKS = [ // /expendable-packaging-solution/
+export const SOLAR_PACKS = [
+  ['solar8', '8-in-1 solar panel export pack'],
+];
+export const EXPENDABLE_PACKS = [ // /expendable-packaging-solution/ — White goods & consumer goods first
+  ['tv', 'LED / OLED TVs'], ['fridge', 'Refrigerators'], ['washer', 'Washing machines'], ['ac', 'Split air conditioners'],
   ['fefco', 'FEFCO cartons'], ['imc', 'IMC cartons'], ['ecom', 'E-commerce'], ['beverage', 'Beverages'],
   ['sleeve', 'Consumer goods and flexo'], ['creative', 'Printed and display cartons'], ['food', 'Ready-to-pack food'], ['torque', 'Palletless boxes'],
 ];

@@ -25,61 +25,158 @@ export const NAV = [
    Econovus' real part breakdowns. */
 export const SOLUTIONS = [
   {
-    // /un-certified-lithium-ion-battery-packaging/
-    id: 'battery', tags: ['dangerous', 'expendable'], num: '01', builder: 'battery', accent: '#a4bb12',
-    name: 'UN certified battery packaging',
-    tagline: 'UN3480 certified for EV lithium-ion batteries.',
-    desc: 'Econovus has achieved UN certification (UN3480) for EV lithium-ion battery packaging. It is designed to meet United Nations requirements for the safe transport of hazardous materials, using sustainable materials and practices to minimise environmental impact.',
+    // /ckd-skd-cbu-vehicle-packaging/
+    id: 'ckd-skd-cbu', tags: ['ckd', 'vehicle', 'expendable'], num: '01', builder: 'ckd', accent: '#91cff7',
+    name: 'CKD / SKD / CBU car packaging',
+    tagline: 'Palletised car kits engineered for the shipping container.',
+    desc: 'Packing solutions for CKD (Complete Knock Down), SKD (Semi Knock Down) and CBU (Complete Built Unit) cars and vehicles: customised palletised racks and export crates that protect A-class body panels, body-in-white shells, doors and powertrains while maximising space and weight limits inside international shipping containers.',
     features: [
-      'UN certification UN3480 for EV lithium-ion battery packaging',
-      'Designed to UN packaging requirements for transporting hazardous materials',
-      'Keeps batteries safe and secure during transportation and storage',
-      'Multi-layer protection: insulation, venting and containment', // DECK 24
-      'Returnable version designed for multiple shipment cycles',     // DECK 24
+      'Customised steel skids, slotted panel racks and export crates for CKD, SKD and CBU car programmes',
+      'Maximise space and weight utilisation within 20 ft and 40 ft international shipping containers',
+      'From A-class outer body panels and BIW side frames to complete vehicle assemblies',
+      'CKD Toolkit: part and operator traceability, BOM validation, case labels and container packing lists',
     ],
-    photos: [['bat-un3480', 'UN3480-marked pack'], ['bat-exploded', 'Battery pack, exploded view'], ['bat-returnable', 'Returnable battery packaging']],
-    specs: [['Certification', 'UN3480'], ['Application', 'EV lithium-ion batteries'], ['Protection', 'Insulate, vent, contain'], ['Formats', 'One-way or returnable']],
-    industries: ['Electric vehicles'],
+    photos: [
+      ['cad-ckd-biw-pallet', 'BIW side body panels on custom export pallet'],
+      ['cad-ckd-biw-crate', 'Exploded BIW body-side export crate'],
+      ['cad-ckd-panels', 'Curved outer body panels in slotted steel rack'],
+      ['cad-ckd-arms-exp', 'Stamped chassis arms & integrated sub-boxes (exploded)'],
+      ['cad-ckd-kit', 'Multi-part CKD steel frame with wooden dunnage boxes'],
+      ['cad-ckd-cab-frame', 'Vertical cab & door frame steel skid'],
+      ['op-fender', 'Outer panels, held by slotted dunnage'],
+      ['ckd-lashing', 'Vehicle lashing inside export container'],
+    ],
+    specs: [['Formats', 'CKD · SKD · CBU'], ['Application', 'Cars & passenger vehicles'], ['Shipping', 'International containers'], ['Control', 'CKD Toolkit']],
+    industries: ['Automotive & CKD'],
+    parts: [],
+  },
+  {
+    // Solar & Renewable Energy Packaging (Final Assembly Drawing — 8-in-1 Solar Panel Pack + DECK 6, 19, 22)
+    id: 'solar-packaging', tags: ['solar', 'expendable', 'returnable'], num: '02', builder: 'fam-solar8', count: 36, accent: '#f0b429',
+    name: 'Solar packaging',
+    tagline: '8-in-1 PV module packs and shock-isolated export systems.',
+    desc: 'Engineered export and domestic packaging for photovoltaic solar modules, solar inverters, mounting structures and tracker assemblies — including Econovus’ 8-in-1 vertical solar panel pack with Junglewood pallet, separation plate, internal supports, Rotolock-fastened sleeve holder and top cap.',
+    features: [
+      '8-in-1 vertical solar panel pack: Junglewood pallet, separation plate, corrugated sleeve, internal supports and top cap',
+      '6 × Ø32 mm Rotolock sleeve-holder fasteners for rapid, nail-free packing and zero glass flex',
+      'Custom steel and paper-dunnage slotted racks for high-density containerisation of solar panels and inverters',
+      'ISPM-15 exempt ESP paper pallets and roll-formed GI steel pallets — zero fumigation delays at export ports',
+    ],
+    photos: [
+      ['solar8-cad-exploded', '8-in-1 solar panel pack — exploded assembly drawing'],
+      ['solar8-cad-internal', 'Internal supports & separation plate layout'],
+      ['solar8-cad-closed', '8-in-1 solar panel pack — closed for export'],
+      ['cad-solar-rack-loaded', 'Vertical slotted panel rack, fully loaded'],
+      ['cad-solar-rack-empty', 'Returnable steel panel rack with protective dunnage bars'],
+      ['ind-renewable', 'Export packaging for solar & renewable energy'],
+    ],
+    specs: [['Capacity', '8 PV modules / pack'], ['Fastening', '6 × Ø32 mm Rotolock'], ['Pallet load', 'Up to 3 tonnes'], ['Formats', 'One-way & returnable']],
+    industries: ['Solar & renewable energy'],
+    parts: [],
+  },
+  {
+    // /expendable-packaging-solution/ ; Consumer Goods (TV, Refrigerators, White Goods) + ESP pallet
+    id: 'expendable', tags: ['consumer', 'expendable'], num: '03', builder: 'expendable', accent: '#95b670',
+    name: 'Consumer goods & expendable packaging',
+    tagline: 'TVs, refrigerators, white goods and EPS-free export cartons.',
+    desc: 'Protective, sustainable packaging for consumer electronics and white goods — including LED/OLED TVs, refrigerators, washing machines, air conditioners and home appliances — alongside high-volume expendable export packs. Replaces thermocol (EPS) and wood with engineered AAA paper dunnage, multi-colour flexo cartons and waterproof ESP paper pallets.',
+    features: [
+      'TV & display packaging: shock-absorbing AAA paper dunnage and corner cradles replacing EPS / thermocol',
+      'Refrigerator, washing machine & AC cartons: high-BCT corrugated sleeves, edge protectors and palletless bases',
+      'FEFCO cartons, IMC cartons, die-punch boxes and retail display boxes with automatic 4-colour flexo printing',
+      'ESP paper pallet: 40% lighter than wood, 3-tonne static load, water-resistant and ISPM-15 exempt',
+      'Palletless boxes and roll-formed GI steel pallets for shipments where empties cannot return',
+    ],
+    photos: [
+      ['swap-aaa-dunnage', 'AAA paper dunnage replacing EPS / thermocol'],
+      ['swap-honeycomb', 'Paper honeycomb wrap for appliance & TV surfaces'],
+      ['swap-aaa-box', 'Palletless AAA corrugated box'],
+      ['paper-pallet', 'ESP paper pallet (40% lighter than wood)'],
+      ['gi-pallet', 'Roll-formed GI steel pallet'],
+      ['gi-photo', 'GI pallets, finished'],
+    ],
+    specs: [['Applications', 'TV, Refrigerator, Appliances'], ['EPS replacement', '100% paper dunnage'], ['Paper pallet', '40% lighter · 3 t'], ['Export', 'ISPM-15 exempt']],
+    industries: ['Consumer goods (TV & Refrigerators)', 'White goods & appliances', 'E-commerce', 'Food & beverages'],
     parts: [],
   },
   {
     // /heavy-duty-export-packaging/ ; AAA board figures: FAQ "What is AAA packaging?"
-    id: 'heavy-duty-export', tags: ['expendable'], num: '02', builder: 'heavy', accent: '#3aa0e6',
-    name: 'Heavy duty export packaging',
-    tagline: 'Engines, gearboxes, axles and heavy castings.',
-    desc: 'Heavy-duty packaging for handling, storing and delivering heavy, bulky and larger-sized items: engines, gearboxes, heavy axles, vehicle bodies, heavy castings and other industrial machinery. Weight, stackability and safe loading and unloading are taken care of through design and material choice.',
+    id: 'heavy-duty-export', tags: ['heavy', 'expendable'], num: '04', builder: 'heavy', accent: '#3aa0e6',
+    name: 'Heavy duty goods export packaging',
+    tagline: 'Gearboxes, engines, axles, castings and construction equipment.',
+    desc: 'Heavy-duty export packaging for handling, storing and delivering heavy, bulky and high-value industrial goods: engines, gearboxes, heavy axles, excavator buckets, castings, steel drums and capital machinery. Built on 7-layer AAA corrugated board and custom-engineered steel skids for safe stacking and containerisation.',
     features: [
-      'One-stop solution: concept, design and analysis, manufacturing and in-house testing',
-      'RWUP (Real World Usage Pattern) testing along with the customer',
-      'Applications include alloy wheels, crankshafts, engines, engine blocks, fenders, windshields, seats, bumpers and axles',
-      'Built on AAA board, the heavy-duty 7-layer corrugated board Econovus uses to replace wooden packaging',
+      'Multi-unit AAA corrugated export packs for gearboxes, engines, crankshafts, alloy wheels and axles',
+      'Custom structural steel skids for excavator buckets, booms, heavy frames and construction equipment',
+      'Built on AAA board — 15 mm, 7-layer heavy-duty corrugated board supporting 2 t static load',
+      'One-stop ENPDP engineering: FEA simulation, prototyping, in-house lab and RWUP testing with the customer',
     ],
-    photos: [['palletless', 'Palletless corrugated pack'], ['cad-crate', 'Export crate, engineered in CAD'], ['ckd-construction', 'Construction equipment, loaded']],
+    photos: [
+      ['cad-heavy-gearbox', '6-unit gearbox AAA corrugated export pack (exploded)'],
+      ['cad-heavy-gearbox-top', '6-gearbox nest & load-bearing post layout'],
+      ['cad-heavy-bucket', 'Heavy excavator bucket on custom blue steel skid'],
+      ['cad-heavy-chute', 'Industrial machinery sub-assembly in steel export frame'],
+      ['cad-heavy-drums', 'Heavy cylindrical drums & wheel rims on timber skid'],
+      ['cad-heavy-casting-exp', 'Exploded multi-tier heavy casting export crate'],
+      ['palletless', 'Palletless corrugated pack'],
+      ['ckd-construction', 'Construction equipment, loaded'],
+    ],
     specs: [['AAA board', '7-layer, 15 mm'], ['AAA board load', '2 t static'], ['Dynamic load', '~1.3 t'], ['Testing', 'In-house + RWUP']],
-    industries: ['Automotive', 'Industrial machinery'],
+    industries: ['Heavy duty industrial goods', 'Automotive', 'Construction & capital machinery'],
+    parts: [],
+  },
+  {
+    // /un-certified-lithium-ion-battery-packaging/
+    id: 'battery', tags: ['dangerous', 'expendable'], num: '05', builder: 'battery', accent: '#a4bb12',
+    name: 'UN certified battery packaging',
+    tagline: 'UN3480 certified for EV lithium-ion batteries.',
+    desc: 'Econovus has achieved UN certification (UN3480, IIP Certificate 4G/Y 399/S/23) for EV lithium-ion battery packaging. It is designed to meet United Nations IMDG-Code requirements for the safe transport of hazardous materials, using sustainable materials and practices to minimise environmental impact.',
+    features: [
+      'UN certification UN3480 (4G/Y 399/S/23) for EV lithium-ion battery packaging',
+      'Designed to UN IMDG-Code requirements for transporting Class 9 hazardous materials',
+      'Keeps battery packs and modules insulated, vented and contained during transit and storage',
+      'Multi-layer protection: insulation, venting and thermal-runaway containment',
+      'Returnable version designed for multiple shipment cycles',
+    ],
+    photos: [
+      ['cad-bat-modules', 'Twin EV battery modules strapped on export pallet'],
+      ['cad-bat-exploded', 'Exploded UN3480 multi-layer battery pack in CAD'],
+      ['bat-un3480', 'UN3480-marked pack'],
+      ['bat-exploded', 'Battery pack, exploded view'],
+      ['bat-returnable', 'Returnable battery packaging'],
+    ],
+    specs: [['Certification', 'UN3480 · 4G/Y 399'], ['Application', 'EV lithium-ion batteries'], ['Protection', 'Insulate, vent, contain'], ['Formats', 'One-way or returnable']],
+    industries: ['Electric vehicles'],
     parts: [],
   },
   {
     // /returnable-packaging-solution/ ; savings + BLE: SUST "Rental Model"
-    id: 'returnable', tags: ['returnable'], num: '03', builder: 'returnable', accent: '#1d9578',
+    id: 'returnable', tags: ['returnable'], num: '06', builder: 'returnable', accent: '#1d9578',
     name: 'Returnable packaging',
-    tagline: 'Reused without risking the parts inside.',
-    desc: 'Returnable packaging reuses packaging material without jeopardising the safety of customer components. In the rental model, Econovus manages the whole life cycle (supply-chain mapping, design, supply, handling, warehousing and transport) and the customer pays rent per unit.',
+    tagline: 'Folding steel cages, skids and FLCs built for closed loops.',
+    desc: 'Returnable packaging reuses engineered steel cages, folding skids and containers without jeopardising the safety of customer components. In the rental model, Econovus manages the whole life cycle (supply-chain mapping, design, supply, handling, warehousing and transport) and the customer pays rent per unit.',
     features: [
       'Rental model: end-to-end life cycle management, rent paid per unit',
-      'Tracked end to end by barcode and QR, with a mobile interface and web dashboards', // DECK 25
-      'Rackeasy folding steel skid: 1,000 × 1,000 × 1,000 mm, folds to 350 mm, 125 kg',       // DECK 23
+      'Tracked end to end by barcode and QR, with a mobile interface and web dashboards',
+      'Rackeasy folding steel skid & mesh cages: 1,000 × 1,000 × 1,000 mm, folds to 350 mm, 125 kg',
       'Foldable large containers (FLC), bins, PP boxes and foldable inserts',
       'Heavy-duty metal boxes, custom steel racks and trolleys',
     ],
-    photos: [['rackeasy', 'Rackeasy folding steel skid'], ['ret-flc', 'Foldable large container'], ['ret-bins', 'Bins'], ['ret-metal', 'Heavy-duty metal box'], ['ret-metal-2', 'Custom steel rack'], ['rack-panels', 'Panel rack']],
+    photos: [
+      ['cad-ret-cage-open', 'Folding steel mesh cage, assembled'],
+      ['cad-ret-cage-fold', 'Folding steel mesh cage, collapsed for return freight'],
+      ['cad-ret-green-rack', 'Custom steel rack with protective dunnage bars'],
+      ['cad-ret-blue-rack', 'Heavy structural returnable steel rack'],
+      ['rackeasy', 'Rackeasy folding steel skid'],
+      ['ret-flc', 'Foldable large container'],
+    ],
     specs: [['Model', 'Rental, per unit'], ['Tracking', 'Barcode and QR'], ['Cost saving', 'Up to 30%'], ['Carbon footprint', 'Up to 100% lower']],
-    industries: ['Automotive OEMs and suppliers'],
+    industries: ['Automotive OEMs and suppliers', 'Solar & industrial'],
     parts: [],
   },
   {
     // /design-engineering-solution/ ; ENPDP + standards: FAQ and TECH
-    id: 'design-engineering', tags: ['engineering'], num: '04', builder: 'design', accent: '#c8e030',
+    id: 'design-engineering', tags: ['engineering'], num: '07', builder: 'design', accent: '#c8e030',
     name: 'Design & engineering',
     tagline: 'First time right, through ENPDP.',
     desc: 'Design thinking, co-design, co-innovation, cost optimisation and sustainability are embedded in the Econovus design methodology. The 10-step Econovus New Packaging Development Process (ENPDP) ensures first-time-right packaging and shorter development lead times.',
@@ -87,51 +184,16 @@ export const SOLUTIONS = [
       'Five pillars: regulatory compliance, technical performance, cost effectiveness, optimising resources, sustainability',
       'ENPDP: from customer voice and DFMEA to CAE simulation, prototyping, in-house and RWUP testing, pilot supplies and SOVP',
       'Design to Cost methodology and sustainable material selection',
-      'In-house lab: box compression, drop, vibration, edge-crush, burst and moisture testing', // DECK 13
+      'In-house lab: box compression, drop, vibration, edge-crush, burst and moisture testing',
     ],
     photos: [['cad-fea', 'Stress analysis (FEA)'], ['cad-fill', 'Container-fill study'], ['cad-crate', 'Crate design in CAD']],
     specs: [['Process', 'ENPDP, 10 steps'], ['Pillars', '5'], ['Standards', 'ISPM-15, ISO, ASTM'], ['Design team', '24 × 7 support']],
-    industries: ['Heavy duty industrial', 'Automotive exports & spares', 'Consumer goods'],
-    parts: [],
-  },
-  {
-    // /expendable-packaging-solution/ ; ESP pallet + pallet-less: FAQ
-    id: 'expendable', tags: ['expendable'], num: '05', builder: 'expendable', accent: '#95b670',
-    name: 'Expendable packaging',
-    tagline: 'For shipments where empties can’t come back.',
-    desc: 'Distance can make returning empty reusable packaging a nuisance, and for exports it may not be allowed. Econovus supplies expendable packaging for those cases, including the ESP paper pallet and pallet-less boxes.',
-    features: [
-      'FEFCO cartons, IMC cartons, die-punch boxes and display boxes, with multi-colour printing',
-      'Paper pallet: 40% lighter than wood, 3-tonne load capacity, FSC-sourced',            // DECK 15
-      'Water-resistant and exempt from ISPM-15, so no fumigation is required',
-      'Palletless boxes: corrugated blocks replace the pallet; suited to air freight and spares',
-      'Roll-formed GI steel pallets: 4-way entry, no corrosion, no fungus',                  // DECK 22
-    ],
-    photos: [['paper-pallet', 'Paper pallet'], ['swap-aaa-box', 'Palletless AAA box'], ['gi-pallet', 'Roll-formed GI steel pallet'], ['gi-photo', 'GI pallets, finished']],
-    specs: [['Paper pallet weight', '40% less than wood'], ['Load capacity', '3 tonnes'], ['Moisture', 'Water-resistant'], ['Export', 'ISPM-15 exempt']],
-    industries: ['E-commerce', 'White goods', 'Toys', 'Food & beverages'],
-    parts: [],
-  },
-  {
-    // /ckd-skd-cbu-vehicle-packaging/
-    id: 'ckd-skd-cbu', tags: ['vehicle', 'expendable'], num: '06', builder: 'ckd', accent: '#91cff7',
-    name: 'CKD / SKD / CBU vehicle packaging',
-    tagline: 'Palletised systems built for the shipping container.',
-    desc: 'Packing solutions for CKD (Complete Knock Down), SKD (Semi Knock Down) and CBU (Complete Built Unit) vehicles: customised palletised systems that make the most of space and weight limits within international shipping containers for export shipments.',
-    features: [
-      'Customised palletised systems for CKD, SKD and CBU',
-      'Maximise space and weight constraints within international shipping containers',
-      'From A-class body panels and body shells to complete vehicles',                      // DECK 20
-      'CKD Toolkit: part and operator traceability, case labels and container packing lists', // DECK 21
-    ],
-    photos: [['op-fender', 'Outer panels, held by slotted dunnage'], ['op-panel-slots', 'Part-specific separators'], ['op-heat', 'Metal shields, boxed'], ['op-hoses', 'Hoses, individually bagged'], ['op-discs', 'Round parts, one per cell'], ['ckd-lashing', 'Vehicle lashing']],
-    specs: [['Formats', 'CKD · SKD · CBU'], ['System', 'Customised, palletised'], ['Shipping', 'International containers'], ['Control', 'CKD Toolkit']],
-    industries: ['Automotive'],
+    industries: ['Automotive & CKD', 'Solar & renewable energy', 'Consumer goods (TV & Refrigerators)', 'Heavy duty industrial'],
     parts: [],
   },
   {
     // /onsite-packaging/
-    id: 'onsite', tags: ['engineering'], num: '07', builder: 'onsite', accent: '#8ccbb8',
+    id: 'onsite', tags: ['engineering'], num: '08', builder: 'onsite', accent: '#8ccbb8',
     name: 'Onsite packaging',
     tagline: 'Our specialists, on your floor.',
     desc: 'Econovus’ onsite packing service is provided by a team of highly experienced specialists who know the customer’s requirements. They look for ways to reduce cost and improve the speed and performance of the packaging system.',
@@ -139,7 +201,7 @@ export const SOLUTIONS = [
       'Team of highly experienced packaging specialists',
       'Packing, wrapping, boxing and taping',
       'Container vanning, loading and lashing',
-      'BOM validation, dismantling, warehousing and logistics',                             // DECK 6
+      'BOM validation, dismantling, warehousing and logistics',
       'Ways to reduce cost and improve speed and performance',
     ],
     photos: [['op-discs', 'Round parts, one per cell'], ['ckd-lashing', 'Vehicle lashing'], ['ckd-construction', 'Equipment loaded for export']],
@@ -150,15 +212,14 @@ export const SOLUTIONS = [
 ];
 
 
-/* Photos from the client's decks: CORP 20, CKD 13, IP 8 and 11. The decks have no defence or telecom photo, so those two show
-   a general export crate and a wrapped pack until the client sends their own. */
-export const INDUSTRIES = [ // DECK 6 "Scalable across industries"; notes from DECK 19, 20, 22, 24
-  { name: 'Automotive', note: 'CKD / SKD / CBU, engines, axles, body panels', img: './client/ckd-panels.webp' },
-  { name: 'Renewable energy', note: 'Export packaging for solar', img: './client/ind-renewable.webp' },
-  { name: 'Heavy engineering', note: 'Construction equipment and heavy machinery', img: './client/ind-heavy.webp' },
-  { name: 'Steel & steel blanks', note: 'Adjustable returnable pallets for heavy blanks', img: './client/ind-steel.webp' },
-  { name: 'Defence', note: 'Engineered, specification-led packaging', img: './client/ind-defence.webp' },
-  { name: 'Telecom', note: 'Engineered export packaging', img: './client/ind-telecom.webp' },
+/* Priority industries aligned with Solutions focus: CKD Car, Solar, Consumer Goods (TV & Refrigerators), Heavy Duty */
+export const INDUSTRIES = [
+  { name: 'CKD & Automotive (Car)', note: 'CKD / SKD / CBU car kits, BIW panels, engines and axles', img: './client/cad-ckd-biw-pallet.webp' },
+  { name: 'Solar & renewable energy', note: 'Export & domestic packaging for solar PV modules and inverters', img: './client/ind-renewable.webp' },
+  { name: 'Consumer goods (TV & Refrigerators)', note: 'EPS-free AAA paper dunnage and cartons for TVs, refrigerators and appliances', img: './client/swap-aaa-dunnage.webp' },
+  { name: 'Heavy duty industrial goods', note: 'Gearboxes, engines, construction equipment and heavy machinery', img: './client/cad-heavy-gearbox.webp' },
+  { name: 'EV & Li-ion batteries', note: 'UN3480-certified cells, modules and battery packs', img: './client/cad-bat-modules.webp' },
+  { name: 'Steel, defence & telecom', note: 'Adjustable returnable steel-blank pallets and specification-led crates', img: './client/ind-steel.webp' },
 ];
 
 /* ENPDP — DECK 14 */

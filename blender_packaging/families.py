@@ -14,6 +14,8 @@ try:
     import packs_exp
     MODELS.update(packs_exp.EXP)
 except ImportError: packs_exp = None
+import packs_solar
+MODELS.update(packs_solar.SOLAR)
 
 def world():
     """soft studio with a light-to-dark gradient, so metal has something to reflect"""
@@ -41,7 +43,7 @@ def frame(cam, pts, az, el, fill=.93, aspect=.75):
 
 def run_family(key):
     reset(); families_kit.FONT = None; families_kit.LOGO.clear(); ALPHA["front"].clear(); ALPHA["rear"].clear(); build_materials(); family_materials()
-    packs_auto.extra(); packs_exp and packs_exp.extra()
+    packs_auto.extra(); packs_exp and packs_exp.extra(); packs_solar.extra()
     pieces = MODELS[key](); cam, _ = studio(); cam.constraints.clear(); world(); fill_light(); setup_render(RES, SAMPLES)
     bpy.context.scene.render.use_persistent_data = True; bpy.context.scene.cycles.adaptive_threshold = .035; bpy.context.scene.cycles.max_bounces = 6
     try: bpy.context.scene.cycles.denoiser = "OPTIX"

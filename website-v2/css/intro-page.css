@@ -245,9 +245,10 @@
 
 .intro-prompt-subtitle {
   font-family: 'DM Serif Display', serif;
-  font-size: clamp(15px, 1.6vw, 20px);
+  font-size: clamp(24px, 3.2vw, 44px);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
   color: #c3d174;
   font-style: italic;
   opacity: 0;
@@ -395,5 +396,5 @@
 @media (prefers-reduced-motion: reduce) { .intro-bg video { display: none; } }
 
 /* words sit under the ring so the film inside it stays clear */
-.intro-prompt { top: calc(50% + var(--ring, 274px) / 2 + 41px); transform: translateX(-50%); width: max-content; }
+.intro-prompt { top: calc(50% + var(--ring, 274px) / 2 + 28px); transform: translateX(-50%); width: max-content; max-width: 92vw; }
 @media (max-height: 620px) { .intro-prompt { top: 50%; transform: translate(-50%, -50%); } }

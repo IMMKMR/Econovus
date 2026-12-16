@@ -16,8 +16,8 @@ const lightKey = k => (lightCache[k] ||= fetch(POSTER(k + '-light', 0), { method
   .then(r => (r.ok && (r.headers.get('content-type') || '').includes('image') ? k + '-light' : k)).catch(() => k));
 
 /* hero product on the light top section: shown at once, then it opens, holds, closes and repeats while on screen */
-function heroSeq(el, builder) {
-  const seq = new Seq(el, builder + '-light', { fit: 'contain', zoom: 1.05 }), st = { p: 0 };
+function heroSeq(el, builder, count = 48) {
+  const seq = new Seq(el, builder + '-light', { count, fit: 'contain', zoom: 1.05 }), st = { p: 0 };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const set = () => seq.set(st.p);
   const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.6, paused: true })
@@ -26,13 +26,13 @@ function heroSeq(el, builder) {
   const go = () => { if (seen && ready) tl.play(); else tl.pause(); };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(el);
   const t0 = performance.now();
-  (function wait() { if (seq.loaded() >= 44 || (seq.loaded() >= 12 && performance.now() - t0 > 2500)) { ready = true; go(); } else requestAnimationFrame(wait); })();
+  (function wait() { if (seq.loaded() >= Math.min(44, count - 4) || (seq.loaded() >= 12 && performance.now() - t0 > 2500)) { ready = true; go(); } else requestAnimationFrame(wait); })();
 }
 
 /* solution card: hover (or keyboard focus) takes the product apart, leaving puts it back together.
    Touch screens have no hover, so there the card in the middle of the screen opens. */
-function explodeCard(card, builder) {
-  const REST = 5 / 47, OPEN = 42 / 47, st = { p: REST };          // same frames as the poster / the fully open view
+function explodeCard(card, builder, count = 48) {
+  const REST = 5 / (count - 1), OPEN = (count - 6) / (count - 1), st = { p: REST };          // same frames as the poster / the fully open view
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let seq = null, want = false, tw = null;
   const go = () => {
@@ -44,11 +44,11 @@ function explodeCard(card, builder) {
   };
   const load = async () => {
     const key = await lightKey(builder);
-    seq = new Seq(card.querySelector('canvas'), key, { fit: key.endsWith('-light') ? 'contain' : 'fill', blend: false });
+    seq = new Seq(card.querySelector('canvas'), key, { count, fit: key.endsWith('-light') ? 'contain' : 'fill', blend: false });
     seq.set(st.p);
     const t0 = performance.now();                                 // wait for most frames so the first play is smooth
     (function wait() {
-      if (seq.loaded() >= 40 || (seq.loaded() >= 9 && performance.now() - t0 > 1500)) { seq.set(st.p); card.classList.add('live'); card._ready = true; go(); }
+      if (seq.loaded() >= Math.min(40, count - 4) || (seq.loaded() >= 9 && performance.now() - t0 > 1500)) { seq.set(st.p); card.classList.add('live'); card._ready = true; go(); }
       else requestAnimationFrame(wait);
     })();
   };
@@ -60,7 +60,7 @@ function explodeCard(card, builder) {
 }
 
 export function solutionsPage() {
-  heroSeq($('#hero-seq'), SOLUTIONS[0].builder);
+  heroSeq($('#hero-seq'), SOLUTIONS[0].builder, SOLUTIONS[0].count || 48);
 
   /* explorer: runs on its own — each product assembles, explodes, re-assembles, then the next one plays */
   const tabs = $('#sr-side'), label = $('#sr-name'), open = $('#sr-open'), bar = $('#sr-bar');
@@ -72,7 +72,8 @@ export function solutionsPage() {
     cur = i; const s = SOLUTIONS[i];
     $$('button', tabs).forEach((b, k) => b.classList.toggle('on', k === i));
     seq?.destroy(); seq = null;
-    seq = new Seq($('#sr-canvas'), s.builder); seq.set(state.p);   // explorer uses the studio (dark) renders
+    const isLightOnly = s.builder.startsWith('fam-');
+    seq = new Seq($('#sr-canvas'), isLightOnly ? s.builder + '-light' : s.builder, { count: s.count || 48, fit: isLightOnly ? 'contain' : 'fill' }); seq.set(state.p);
     label.textContent = s.name; open.href = `./solution.html?id=${s.id}`;
     $('#sr-tag').textContent = s.tagline;
     tl.clear(); state.p = 0; state.t = 0;
@@ -90,8 +91,17 @@ export function solutionsPage() {
   grid.innerHTML = SOLUTIONS.map(s => `<a class="s-pcard" href="./solution.html?id=${s.id}">
     <div class="im"><img src="${POSTER(s.builder + '-light', 5)}" onerror="this.onerror=null;this.src='${POSTER(s.builder, 5)}'" alt="${s.name}" loading="lazy"><canvas aria-hidden="true"></canvas></div>
     <div class="tx"><small>${s.num} / SOLUTION</small><h4>${s.name}</h4><p>${s.tagline}</p></div></a>`).join('');
-  $$('.s-pcard', grid).forEach((c, i) => explodeCard(c, SOLUTIONS[i].builder));
-  const filters = [['all', 'All solutions'], ['returnable', 'Returnable'], ['expendable', 'Expendable'], ['dangerous', 'Dangerous goods'], ['vehicle', 'Vehicles'], ['engineering', 'Engineering & service']];
+  $$('.s-pcard', grid).forEach((c, i) => explodeCard(c, SOLUTIONS[i].builder, SOLUTIONS[i].count || 48));
+  const filters = [
+    ['all', 'All solutions'],
+    ['ckd', 'CKD – Car'],
+    ['solar', 'Solar'],
+    ['consumer', 'Consumer goods (TV & Appliances)'],
+    ['heavy', 'Heavy duty'],
+    ['dangerous', 'EV Battery (UN3480)'],
+    ['returnable', 'Returnable'],
+    ['engineering', 'Engineering & onsite'],
+  ];
   const fe = $('#sol-filters');
   fe.innerHTML = filters.map(([k, l], i) => `<button class="p-tag ${i ? '' : 'on'}" data-k="${k}" type="button">${l}</button>`).join('');
   fe.addEventListener('click', e => {
@@ -118,7 +128,7 @@ export function solutionDetail() {
   const nxt = SOLUTIONS[(idx + 1) % SOLUTIONS.length], prv = SOLUTIONS[(idx + SOLUTIONS.length - 1) % SOLUTIONS.length];
   $('#d-next').innerHTML = `<a class="f-btn-rect f-btn-lime-white" href="./solution.html?id=${prv.id}"><span class="ico ico-left" aria-hidden="true"></span><span>${prv.name}</span></a><a class="f-btn-rect f-btn-aqua-blue" href="./solution.html?id=${nxt.id}"><span>${nxt.name}</span><span class="f-btn-arrow" aria-hidden="true"></span></a>`;
 
-  if (s.id === 'battery') carScene(); else heroSeq($('#hero-seq'), s.builder);
+  if (s.id === 'battery') carScene(); else heroSeq($('#hero-seq'), s.builder, s.count || 48);
   mountDetails(s.id);
   if (s.id === 'battery') {
     $('#photos')?.insertAdjacentHTML('beforebegin', `
@@ -157,7 +167,8 @@ export function solutionDetail() {
   if (!s.industries.length) $('#d-inds').previousElementSibling.remove();
 
   if (s.id === 'battery') return;                                 // its scene replaces the dark story
-  const seq = new Seq($('#st-seq'), s.builder);
+  const isLightOnly = s.builder.startsWith('fam-');
+  const seq = new Seq($('#st-seq'), isLightOnly ? s.builder + '-light' : s.builder, { count: s.count || 48, fit: isLightOnly ? 'contain' : 'fill' });
   const caps = [s.desc, ...s.features];
   const cap = $('#st-cap'), bars = $('#st-prog');
   bars.innerHTML = caps.map(() => '<i><b></b></i>').join('');

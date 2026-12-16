@@ -12,9 +12,13 @@ const POSTER = (k, i) => `./sequences/${k}/f_${String(i).padStart(3, '0')}.webp?
 export function initHomeShowcase() {
   const grid = $('#home-sol-grid');
   if (grid) {
-    grid.innerHTML = SOLUTIONS.map(s => `<a class="s-pcard" href="./solution.html?id=${s.id}">
-      <div class="im"><img src="${POSTER(s.builder, 5)}" alt="${s.name}" loading="lazy"><img src="${POSTER(s.builder, 42)}" alt="" loading="lazy"></div>
-      <div class="tx"><small>${s.num} / SOLUTION</small><h4>${s.name}</h4><p>${s.tagline}</p></div></a>`).join('');
+    grid.innerHTML = SOLUTIONS.map(s => {
+      const k = s.builder.startsWith('fam-') ? s.builder + '-light' : s.builder;
+      const hi = (s.count || 48) - 6;
+      return `<a class="s-pcard" href="./solution.html?id=${s.id}">
+      <div class="im"><img src="${POSTER(k, 5)}" alt="${s.name}" loading="lazy"><img src="${POSTER(k, hi)}" alt="" loading="lazy"></div>
+      <div class="tx"><small>${s.num} / SOLUTION</small><h4>${s.name}</h4><p>${s.tagline}</p></div></a>`;
+    }).join('');
   }
   const sec = $('#showcase'); if (!sec) return;
   const canvas = $('#sc-seq'), nameEl = $('#sc-name'), cap = $('#sc-cap'), prog = $('#sc-prog'), link = $('#sc-link');
@@ -24,7 +28,8 @@ export function initHomeShowcase() {
   let seq = null, cur = -1;
   function select(i) {
     cur = i; const s = SOLUTIONS[i];
-    seq?.destroy(); seq = new Seq(canvas, s.builder);
+    const isLightOnly = s.builder.startsWith('fam-');
+    seq?.destroy(); seq = new Seq(canvas, isLightOnly ? s.builder + '-light' : s.builder, { count: s.count || 48, fit: isLightOnly ? 'contain' : 'fill' });
     nameEl.innerHTML = `Meet <b>${s.name}</b>`;
     cap.textContent = s.tagline;
     // four stats: two in the left rail, two in the right rail
