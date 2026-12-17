@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Seq } from './seq.js';
 import { SOLUTIONS, INDUSTRIES, ACCOLADES, PRESS } from './data.js';
+import { smoothScrollToY } from './scroll-engine.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, r = document) => r.querySelector(s);
@@ -97,7 +98,7 @@ if ($('#sol-index')) {
   }, .5);
   items.forEach(li => li.addEventListener('click', () => {
     const sec = $('#solutions'), top = sec.getBoundingClientRect().top + scrollY, len = sec.offsetHeight - innerHeight;
-    scrollTo({ top: top + len * ((+li.dataset.i + .55) / n), behavior: 'smooth' });
+    smoothScrollToY(top + len * ((+li.dataset.i + .55) / n), 1.8, 'sine.inOut');
   }));
 }
 
@@ -123,7 +124,7 @@ if ($('#ch-ind')) {
   });
 }
 
-/* ═══ F · SCALE ═══ */
+/* ═══ F · SCALE (user-controlled smooth inertia scrubbing 0% -> 100%) ═══ */
 if ($('#ch-scale')) {
   const seq = lazySeq($('#scale-seq'), 'container', { studio: true }), out = $('#fill-pct');
   chapter('#ch-scale', p => {

@@ -1,14 +1,15 @@
 /* Home, "Every stage of the journey".
-   Wide screens: three tall photo panels fill the screen; as you scroll, each stage opens wide in turn while the other
-   two narrow to slim panels, and its photos wipe from one to the next. Clicking a slim panel goes to that stage.
+   Wide screens: three tall photo panels fill the screen; assisted single-scroll plays cleanly
+   across Stage 01 -> 02 -> 03 while wiping each stage's photos. Clicking a slim panel goes to that stage.
    Phones: the three stages stay stacked, each with a moving strip of photos. */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { registerScrollZone, smoothScrollToY } from './scroll-engine.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PANELS = [                                        // large pictures only; [file, focus point]
-  [['stage-design', '50% 50%'], ['stage-battery', '50% 50%'], ['stage-heavy', '50% 50%'], ['stage-ckd', '50% 50%'], ['stage-people', '50% 40%']],   // our 3D models, then the workshop
+const PANELS = [
+  [['stage-design', '50% 50%'], ['stage-battery', '50% 50%'], ['stage-heavy', '50% 50%'], ['stage-ckd', '50% 50%'], ['stage-people', '50% 40%']],
   [['dun-2', '50% 50%'], ['/figma/about-validation.png', '50% 50%'], ['dun-1', '50% 40%'], ['ind-renewable', '50% 50%'], ['ibc-1', '50% 50%'], ['ind-steel', '50% 60%']],
   [['op-shell', '50% 55%'], ['op-seats', '50% 50%'], ['op-engine', '50% 50%'], ['op-glass', '50% 50%'], ['op-biw', '50% 50%'], ['op-skd', '50% 50%'], ['op-skd-van', '50% 60%']],
 ];
@@ -55,7 +56,7 @@ if (grid) {
     const paint = p => {
       const x = p * N;
       ps.forEach((el, i) => {
-        const a = ease(clamp(i === 0 ? 1 : (x - i + .2) / .4)) * ease(clamp(i === N - 1 ? 1 : (i + 1 - x + .2) / .4));   // opens and closes around the stage boundaries
+        const a = ease(clamp(i === 0 ? 1 : (x - i + .2) / .4)) * ease(clamp(i === N - 1 ? 1 : (i + 1 - x + .2) / .4));
         el.style.flexGrow = SLIM + (1 - SLIM) * a; el.style.setProperty('--a', a);
         const q = clamp(x - i), n = pics[i].length;
         pics[i].forEach((f, k) => {
@@ -67,7 +68,45 @@ if (grid) {
     };
     paint(0);
     const st = ScrollTrigger.create({ trigger: run, start: 'top top', end: 'bottom bottom', scrub: .6, onUpdate: s => paint(s.progress) });
-    ps.forEach((el, i) => el.addEventListener('click', () => scrollTo({ top: st.start + (st.end - st.start) * (i + .3) / N, behavior: 'smooth' })));
+    ps.forEach((el, i) => el.addEventListener('click', () => {
+      const frac = i === 0 ? 0.30 : i === 1 ? 0.64 : 0.96;
+      smoothScrollToY(st.start + (st.end - st.start) * frac, 2.0, 'sine.inOut');
+    }));
+
+    // Register Zone 2 (Engineering Stages 01 -> 02 -> 03) with Hybrid Scroll Engine
+    registerScrollZone(() => {
+      if (!wide.matches || !run.isConnected || getComputedStyle(run).display === 'none') return null;
+      const y = window.scrollY || window.pageYOffset || 0;
+      const vh = window.innerHeight;
+      const runTop = Math.round(run.getBoundingClientRect().top + y);
+      const runSpan = Math.max(1, run.offsetHeight - vh);
+      const purposeEl = document.getElementById('purpose');
+      const pRect = purposeEl ? purposeEl.getBoundingClientRect() : null;
+      const portalEnd = pRect ? Math.round(y + pRect.bottom - vh) : Math.max(0, runTop - vh);
+      const solEl = document.getElementById('solutions');
+      const solTop = solEl ? Math.round(solEl.getBoundingClientRect().top + y) : Math.round(runTop + run.offsetHeight);
+
+      const s1 = Math.round(runTop + runSpan * 0.30);
+      const s2 = Math.round(runTop + runSpan * 0.64);
+      const s3 = Math.round(runTop + runSpan * 0.96);
+
+      return {
+        id: 'engineering',
+        autoHandoff: false,
+        startDownY: portalEnd - 14,
+        endDownY: solTop - 14,
+        startUpY: portalEnd + 14,
+        endUpY: solTop + 44,
+        steps: [
+          { y: portalEnd, reverseDuration: 2.9, ease: 'sine.inOut' },
+          { y: s1, duration: 3.1, reverseDuration: 2.8, ease: 'sine.inOut' },
+          { y: s2, duration: 3.0, reverseDuration: 2.8, ease: 'sine.inOut' },
+          { y: s3, duration: 3.0, reverseDuration: 2.8, ease: 'sine.inOut' },
+          { y: solTop, duration: 2.05, reverseDuration: 2.05, ease: 'sine.inOut' },
+        ],
+      };
+    });
+
     return run;
   }
 }

@@ -74,7 +74,7 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   background-color: var(--bg-ivory);
   color: var(--text-dark);
   overflow-x: hidden;
@@ -189,7 +189,303 @@ body.morph-logo-active .f-split-logo-bottom img {
 .f-purpose-eng-wrapper {
   position: relative;
   width: 100%;
+  overflow: clip;
+}
+
+/* ═══════ EXERON-STYLE 3D CYCLES LOGO PORTAL (HERO -> 01 / INTRODUCTION -> ENGINEERING) ═══════ */
+body.portal-3d-active .f-split-logo-top,
+body.portal-3d-active .f-split-logo-bottom {
+  display: none !important;
+}
+
+body.portal-3d-active #logo-anchor-hero .f-logo-ref-img {
+  opacity: 0 !important;
+}
+
+body.portal-3d-active .traveling-logo-stage {
+  display: block !important;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  z-index: 4;
+  pointer-events: none;
   overflow: hidden;
+}
+
+.lp-fixed-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+body.portal-3d-active .f-contact-logo-slot img {
+  will-change: transform;
+  filter: drop-shadow(0 18px 34px rgba(9, 47, 38, 0.2));
+}
+
+body.portal-3d-active .f-purpose.lp-runway {
+  position: relative;
+  z-index: 7;
+  height: 220vh;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: clip;
+  background: transparent !important;
+}
+
+.lp-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+.lp-intro-top {
+  position: absolute;
+  top: clamp(22px, 4vh, 52px);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--container-pad);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.lp-intro-top .f-overline {
+  margin-bottom: clamp(6px, 0.9vh, 12px);
+  color: var(--eco-olive);
+}
+
+.lp-intro-title {
+  font-family: var(--font-jakarta);
+  font-size: clamp(26px, 3.35vw, 50px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--eco-pine);
+  max-width: 22ch;
+}
+
+.lp-intro-title span {
+  display: block;
+}
+
+.lp-intro-title em {
+  font-style: normal;
+  background: linear-gradient(90deg, #578b1c 0%, #0d753d 48%, #1d9578 76%, #185b83 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lp-intro-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(18px, 3.2vh, 38px);
+  z-index: 4;
+  will-change: transform, opacity;
+}
+
+.lp-intro-bottom-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 24px;
+}
+
+.lp-intro-body {
+  font-family: var(--font-jakarta);
+  font-size: clamp(13.5px, 1.05vw, 16px);
+  font-weight: 400;
+  line-height: 1.52;
+  color: var(--text-muted);
+  max-width: 34ch;
+  margin: 0;
+}
+
+.lp-scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-jakarta);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--eco-olive);
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 6px 12px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.lp-scroll-cue:hover {
+  transform: translateY(2px);
+}
+
+.lp-scroll-cue svg {
+  width: 18px;
+  height: 26px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  animation: lpCueBob 2.2s ease-in-out infinite;
+}
+
+@keyframes lpCueBob {
+  0%, 100% { transform: translateY(0); opacity: 0.72; }
+  50% { transform: translateY(5px); opacity: 1; }
+}
+
+.lp-intro-cta-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lp-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 var(--container-pad);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.lp-reveal.is-active {
+  pointer-events: auto;
+}
+
+.lp-reveal .f-overline {
+  color: var(--eco-pale-lime);
+  margin-bottom: clamp(12px, 1.6vh, 20px);
+}
+
+.lp-reveal-title {
+  font-family: var(--font-jakarta);
+  font-size: clamp(34px, 5vw, 74px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+  max-width: 17ch;
+}
+
+.lp-reveal-title span {
+  display: block;
+}
+
+.lp-reveal-sub {
+  margin-top: clamp(16px, 2.2vh, 26px);
+  font-family: var(--font-inter);
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.55;
+  color: rgba(248, 249, 245, 0.84);
+  max-width: 48ch;
+}
+
+.lp-reveal-stages {
+  margin-top: clamp(20px, 2.8vh, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  font-family: var(--font-jakarta);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--eco-pale-lime);
+}
+
+.lp-reveal-stages span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-reveal-stages i {
+  font-style: normal;
+  opacity: 0.65;
+}
+
+.lp-reveal-cue {
+  position: absolute;
+  bottom: clamp(18px, 3.2vh, 36px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Seamless zero-seam handoff from f_089.webp into #engineering */
+body.portal-3d-active .f-engineering {
+  position: relative;
+  z-index: 8;
+  background: var(--grad-section-eng);
+  min-height: 0;
+  padding-top: clamp(28px, 4vw, 48px);
+}
+
+body.portal-3d-active .f-purpose-eng-wrapper ~ * {
+  position: relative;
+  z-index: 8;
+}
+
+body.portal-3d-active .f-engineering .f-eng-header {
+  display: none !important;
+}
+
+body.portal-3d-active .f-engineering.journey {
+  padding-top: 0 !important;
+}
+
+body.portal-3d-active .f-engineering.journey .f-eng-container {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  body.portal-3d-active .f-purpose.lp-runway {
+    height: 210vh;
+  }
+  .lp-intro-bottom-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+  .lp-intro-body {
+    max-width: 42ch;
+    font-size: 13.5px;
+  }
+  .lp-scroll-cue {
+    display: none;
+  }
+  .lp-intro-cta-wrap {
+    justify-content: center;
+  }
 }
 
 /* ═══════ DECONSTRUCTED 3D BOX TOOLTIP ═══════ */

@@ -10,9 +10,11 @@ import { solutionsPage, solutionDetail } from './pages-product.js';
 import { Seq } from './seq.js';
 import './client.js';
 import { carbonStory } from './carbon.js';
+import { initHybridScrollEngine } from './scroll-engine.js';
 import './ecometer-link.js';
 
 gsap.registerPlugin(ScrollTrigger);
+initHybridScrollEngine();
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const page = document.body.dataset.page;

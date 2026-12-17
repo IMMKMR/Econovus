@@ -10,6 +10,7 @@
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { initHybridScrollEngine, registerSectionFlow } from './scroll-engine.js';
 import { initIntroPage } from './intro-page.js';
 import { initLogoScrollJourney } from './logo-scroll.js';
 import { initDeconstructedBoxes } from './deconstructed-boxes.js';
@@ -218,6 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initVideos();
   initContactForm();
+  initHybridScrollEngine();
 
   const isHomePage = document.body.classList.contains('page-home');
 
@@ -228,6 +230,30 @@ document.addEventListener('DOMContentLoaded', () => {
   if (isHomePage) {
     initHomeShowcase();
     initLogoScrollJourney();
+    registerSectionFlow([
+      '.home-after-showcase',
+      '#industries',
+      '#ch-scale',
+      '#inside-econovus',
+      '#sustainability',
+      '#clients',
+      '#global-expertise',
+      '#certifications',
+      '#contact',
+      '.f-footer',
+    ]);
+    registerSectionFlow([
+      '.home-after-showcase',
+      '#industries',
+      '#ch-scale',
+      '#inside-econovus',
+      '#sustainability',
+      '#clients',
+      '#global-expertise',
+      '#certifications',
+      '#contact',
+      '.f-footer',
+    ]);
     initIntroPage();
 
     window.addEventListener('introComplete', () => {

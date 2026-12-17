@@ -319,9 +319,9 @@ body.dk input[type=range].p-slider { background: rgba(255,255,255,.25); }
 .s-leg li { display: flex; gap: 12px; align-items: baseline; transition: color .4s; }
 .s-leg li i { font-style: normal; font-size: 10px; letter-spacing: .1em; }
 .s-leg li.on { color: #fff; } .s-leg li.on i { color: var(--eco-bright-lime); }
-.s-prog { position: absolute; bottom: 3vh; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
-.s-prog i { width: 38px; height: 2px; background: rgba(255,255,255,.2); position: relative; overflow: hidden; }
-.s-prog i b { position: absolute; inset: 0; background: var(--eco-bright-lime); transform: scaleX(0); transform-origin: left; }
+.s-prog { position: absolute; bottom: 3vh; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+.s-prog i { width: 38px; height: 2px; padding: 10px 0; background: rgba(255,255,255,.2); background-clip: content-box; position: relative; overflow: hidden; cursor: pointer; box-sizing: content-box; }
+.s-prog i b { position: absolute; inset: 10px 0; background: var(--eco-bright-lime); transform: scaleX(0); transform-origin: left; }
 .s-scrollhint { position: absolute; bottom: 5.4vh; left: 50%; transform: translateX(-50%); font-family: var(--font-inter); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.5); transition: opacity .4s; }
 
 /* page-load wipe */
