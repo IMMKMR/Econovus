@@ -12,7 +12,7 @@ export const NAV = [
     label: 'Sustainability', href: './sustainability.html', key: 'sustainability',
     children: [
       { label: 'Sustainability overview', href: './sustainability.html' },
-      { label: 'Ecometer', href: '#', ecometer: true },
+      { label: 'Ecometer', href: './ecometer.html' },
     ],
   },
   { label: 'Technology', href: './technology.html', key: 'technology' },

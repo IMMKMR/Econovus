@@ -3,7 +3,13 @@ import { ECOMETER_URL } from './data.js';
 
 function wire() {
   document.querySelectorAll('[data-ecometer]').forEach(a => {
-    if (!ECOMETER_URL) { a.setAttribute('href', '#'); a.title = 'Ecometer link coming soon'; return; }
+    if (!ECOMETER_URL) {
+      // until the Ecometer site address is set, a button can name a fallback page (e.g. contact) instead of going nowhere
+      const fb = a.dataset.ecometerFallback;
+      if (fb) { a.setAttribute('href', fb); a.title = 'Ecometer is launching soon: talk to us for early access'; }
+      else { a.setAttribute('href', '#'); a.title = 'Ecometer link coming soon'; }
+      return;
+    }
     a.href = ECOMETER_URL; a.target = '_blank'; a.rel = 'noopener';
   });
 }
@@ -11,7 +17,7 @@ function wire() {
 document.addEventListener('click', e => {
   const a = e.target.closest?.('[data-ecometer]');
   if (!a) return;
-  if (!ECOMETER_URL) { e.preventDefault(); return; }
+  if (!ECOMETER_URL) { if (!a.dataset.ecometerFallback) e.preventDefault(); return; }
   if (a.getAttribute('href') !== ECOMETER_URL) { e.preventDefault(); window.open(ECOMETER_URL, '_blank', 'noopener'); }
 });
 wire();

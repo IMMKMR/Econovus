@@ -10,7 +10,7 @@ import { solutionsPage, solutionDetail } from './pages-product.js';
 import { Seq } from './seq.js';
 import './client.js';
 import { carbonStory } from './carbon.js';
-import { initHybridScrollEngine } from './scroll-engine.js';
+import { initHybridScrollEngine, registerSectionFlow } from './scroll-engine.js';
 import './ecometer-link.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -62,6 +62,15 @@ function sustainabilityPage() {
   carbonStory();
   const ps = new Seq($('#pc-seq'), 'pallets');
   onScroll('#pc-seq', p => ps.set(p));
+}
+
+/* ═══════ ECOMETER LANDING ═══════ */
+function ecometerPage() {
+  carbonStory();
+  const ps = new Seq($('#pc-seq'), 'pallets');
+  onScroll('#pc-seq', v => ps.set(v));
+  // assisted scroll: one flick lands each section cleanly; tall sections (the pinned story) glide freely first
+  registerSectionFlow(['main > section:nth-of-type(1)', '#eco-data', 'main > section:nth-of-type(3)', '#neutral', '#example', '#swaps', 'main > section:nth-of-type(7)', 'main > section:nth-of-type(8)', '.p-cta-band', '.f-footer']);
 }
 
 /* ═══════ TECHNOLOGY ═══════ */
@@ -127,10 +136,10 @@ function contactPage() {
 }
 
 /* ═══════ BOOT ═══════ */
-const active = { solutions: 'solutions', solution: 'solutions', sustainability: 'sustainability', technology: 'technology', insights: 'insights', contact: 'contact', legal: '' }[page];
+const active = { ecometer: 'sustainability', solutions: 'solutions', solution: 'solutions', sustainability: 'sustainability', technology: 'technology', insights: 'insights', contact: 'contact', legal: '' }[page];
 mountShell(active);
 document.addEventListener('DOMContentLoaded', () => { }); // shell mounts synchronously (module scripts are deferred)
 hero(); reveals(); counters();
 const wipe = document.getElementById('wipe'); if (wipe) gsap.to(wipe, { opacity: 0, duration: .3, onComplete: () => wipe.remove() });   // the page is ready by now: no waiting
-({ solutions: solutionsPage, solution: solutionDetail, sustainability: sustainabilityPage, technology: technologyPage, insights: insightsPage, contact: contactPage }[page] || (() => { }))();
+({ solutions: solutionsPage, solution: solutionDetail, sustainability: sustainabilityPage, ecometer: ecometerPage, technology: technologyPage, insights: insightsPage, contact: contactPage }[page] || (() => { }))();
 requestAnimationFrame(() => { reveals(); ScrollTrigger.refresh(); });

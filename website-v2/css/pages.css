@@ -480,3 +480,15 @@ body.dk .p-section.lt hr, body.dk .p-section.lt .p-rule { border-color: rgba(19,
 /* a card whose render is transparent: no dark plate, the product sits on the section */
 .s-card.bare { background: transparent !important; box-shadow: none !important; border-radius: 0; }
 .s-card.bare .badge { color: rgba(19, 63, 45, .6); left: 0; top: 0; }
+
+/* ecometer landing: worked example */
+.eco-ex { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 90px); align-items: center; }
+.eco-ex .p-h2 { max-width: 14ch; }
+.eco-ex .p-lead { margin-top: 18px; max-width: 46ch; }
+.eco-facts { margin-top: 34px; border-top: 1px solid var(--rule-dark-green, rgba(19,63,45,.25)); }
+.eco-facts > div { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; align-items: baseline; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--rule-dark-green, rgba(19,63,45,.25)); }
+.eco-facts dt { font-size: clamp(32px, 3.6vw, 52px); font-weight: 300; letter-spacing: -.03em; line-height: 1; background: linear-gradient(90deg, var(--eco-teal), var(--eco-blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.eco-facts dd { margin: 0; font-size: 16px; color: var(--text-muted); line-height: 1.45; }
+@media (max-width: 860px) { .eco-ex { grid-template-columns: 1fr; } .eco-facts > div { grid-template-columns: 110px 1fr; } }
+.eco-ex > * { min-width: 0; }
+.eco-ex .s-card { width: 100%; max-width: 100%; margin: 0; aspect-ratio: 4 / 3.4; }

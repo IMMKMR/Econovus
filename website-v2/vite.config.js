@@ -115,6 +115,7 @@ if (location.search.includes('figmaStatic=1')) {
         solutions: 'solutions.html',
         solution: 'solution.html',
         sustainability: 'sustainability.html',
+        ecometer: 'ecometer.html',
         technology: 'technology.html',
         insights: 'insights.html',
         contact: 'contact.html',

@@ -28,7 +28,7 @@ export function renderFooter() {
         </div>
         <div class="f-footer-cols">
           <div class="f-footer-col"><h4 class="f-footer-heading">EXPLORE</h4>
-            <a href="./about.html">About us</a><a href="./solutions.html">Solutions</a><a href="./sustainability.html">Sustainability</a><a href="#" data-ecometer>Ecometer</a></div>
+            <a href="./about.html">About us</a><a href="./solutions.html">Solutions</a><a href="./sustainability.html">Sustainability</a><a href="./ecometer.html">Ecometer</a></div>
           <div class="f-footer-col"><h4 class="f-footer-heading">CONNECT</h4>
             <a href="./technology.html">Technology</a><a href="./insights.html">Insights &amp; press</a><a href="./contact.html">Contact</a><a href="./contact.html#careers">Careers</a></div>
           <div class="f-footer-col f-footer-col-statement"><h4 class="f-footer-heading">INDIA. BUILT FOR THE WORLD.</h4>
