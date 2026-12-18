@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Careers — Econovus</title>
+  <meta name="description" content="Talk to Econovus engineers or join our team. Pune, India — shipping worldwide.">
+  <meta name="theme-color" content="#054610">
+  <link rel="icon" type="image/svg+xml" href="./assets/econovus-icon-DfyC2wwD.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+  <script type="module" crossorigin src="./assets/gsap-CvDoa17S.js"></script>
+  <script type="module" crossorigin src="./assets/ecometer-link-C9pSwJY_.js"></script>
+  <script type="module" crossorigin src="./assets/details-vipAcszY.js"></script>
+  <script type="module" crossorigin src="./assets/pages-vbzZxq_-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/ecometer-link-p0BkZLsX.css">
+  <link rel="stylesheet" crossorigin href="./assets/pages-BjorRkmH.css">
+  <link rel="stylesheet" crossorigin href="./assets/client-TpLUTY9E.css">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<script>
+if (location.search.includes('figmaStatic=1')) {
+  const s = document.createElement('style');
+  s.textContent = `
+    #intro-gateway, #traveling-logo-stage { display: none !important; }
+    html, body { overflow: auto !important; height: auto !important; }
+    .v2-chapter, .p-story, .s-story, [class*="chapter"], [class*="pin-spacer"], .pin-spacer {
+      height: auto !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important;
+    }
+    .v2-sticky, .p-story-pin, .s-pin {
+      position: relative !important; top: auto !important; height: auto !important;
+      min-height: 760px !important; padding: 72px 0 !important; overflow: visible !important;
+    }
+    .p-rv, [data-anim], .v2-figures div, .ab-rv, .reveal, .fade-up {
+      opacity: 1 !important; visibility: visible !important; transform: none !important;
+      transition: none !important; animation: none !important;
+    }
+    .v2-plate canvas, .v2-plate img.figma-3d-snap {
+      display: block !important; width: 100% !important; aspect-ratio: 16 / 9 !important; object-fit: cover !important;
+    }
+  `;
+  document.head.appendChild(s);
+
+  const prepStatic = () => {
+    // 1. Force all scroll-reveal elements & counters visible
+    document.querySelectorAll('.p-rv, [data-anim], .ab-rv, .reveal').forEach(el => {
+      el.classList.add('in', 'anim-visible', 'is-visible');
+      el.style.opacity = '1';
+      el.style.visibility = 'visible';
+      el.style.transform = 'none';
+    });
+    document.querySelectorAll('.v2-figures div').forEach(el => el.classList.add('on'));
+    document.querySelectorAll('.v2-steps, .v2-index, .v2-ind-list, #ind-imgs, .p-story-copy').forEach(list => {
+      const first = list.querySelector('li, img, .step');
+      if (first) first.classList.add('on');
+    });
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
+      if (!isNaN(to)) el.textContent = (el.dataset.pre || '') + to.toFixed(dec) + (el.dataset.suf || '');
+    });
+    // Remove GSAP ScrollTrigger pin-spacers height inflation
+    document.querySelectorAll('.pin-spacer').forEach(sp => {
+      sp.style.height = 'auto';
+      sp.style.padding = '0';
+      const child = sp.firstElementChild;
+      if (child) { child.style.position = 'relative'; child.style.transform = 'none'; child.style.inset = 'auto'; }
+    });
+    // 2. Replace every 3D / sequence <canvas> with a crisp static <img>
+    const fallbackMap = [
+      ['fold', './sequences/battery/f_024.webp'],
+      ['board', './sequences/board/f_024.webp'],
+      ['pallet', './sequences/pallets/f_024.webp'],
+      ['pc-seq', './sequences/pallets/f_024.webp'],
+      ['bd-seq', './sequences/board/f_024.webp'],
+      ['ct-seq', './sequences/container/f_024.webp'],
+      ['container', './sequences/container/f_024.webp'],
+      ['sol', './figma/solution-0.png'],
+    ];
+    document.querySelectorAll('canvas').forEach((cv, idx) => {
+      if (cv.dataset.figmaReplaced || cv.id === 'intro-trail-canvas' || cv.id === 'solutions-boxes-canvas') return;
+      const rect = cv.getBoundingClientRect();
+      if (rect.width < 40 || rect.height < 40) return;
+      let src = '';
+      try {
+        const d = cv.toDataURL('image/png');
+        if (d && d.length > 5000) src = d;
+      } catch (e) {}
+      if (!src) {
+        const id = (cv.id + ' ' + (cv.parentElement?.id || '') + ' ' + cv.className).toLowerCase();
+        const hit = fallbackMap.find(([k]) => id.includes(k));
+        src = hit ? hit[1] : ('./figma/solution-' + (idx % 7) + '.png');
+      }
+      const img = document.createElement('img');
+      img.src = src;
+      img.className = (cv.className || '') + ' figma-3d-snap';
+      img.style.cssText = cv.style.cssText + ';width:100%;height:100%;object-fit:contain;display:block;';
+      cv.dataset.figmaReplaced = '1';
+      cv.replaceWith(img);
+    });
+  };
+  window.addEventListener('load', () => {
+    setTimeout(prepStatic, 700);
+    setTimeout(prepStatic, 1600);
+  });
+}
+</script>
+</head>
+<body data-page="contact" class="dk">
+  <div class="s-wipe" id="wipe"><i></i></div>
+  <div id="app-header"></div>
+
+  <main>
+  <section class="s-hero" style="padding-bottom:clamp(60px,7vw,110px)">
+    <div class="p-wrap">
+      <div class="s-eyebrow">06 / Contact & careers</div>
+      <h1 class="s-title">Your next shipment. A <em>better</em> starting point.</h1>
+      <p class="s-sub">Tell us about your product — or about yourself. Enquiries and careers live together because both start with a conversation.</p>
+      <div class="s-cta"><a class="f-btn-rect f-btn-lime-white" href="#talk"><span>Send an enquiry</span><span class="f-btn-arrow" aria-hidden="true"></span></a><a class="f-btn-rect f-btn-aqua-blue" href="#careers"><span>Join the team</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="p-section" id="talk">
+    <div class="p-wrap p-contact">
+      <div>
+        <div class="p-kicker">Get in touch</div><h2 class="p-h2">India. Built for the world.</h2>
+        <div id="c-info" style="margin-top:36px"></div>
+      </div>
+      <div>
+        <div class="p-tabs"><button data-tab="enquiry" class="on" type="button">Enquiry</button><button data-tab="careers" type="button" id="careers-tab">Careers</button></div>
+        <form class="p-form" id="form-enquiry">
+          <div class="row"><div><label for="e-name">Full name</label><input id="e-name" required autocomplete="name"></div><div><label for="e-co">Company</label><input id="e-co" autocomplete="organization"></div></div>
+          <div class="row"><div><label for="e-mail">Email</label><input id="e-mail" type="email" required autocomplete="email"></div><div><label for="e-tel">Contact number</label><input id="e-tel" type="tel" autocomplete="tel"></div></div>
+          <div><label for="e-sol">Interested in</label><select id="e-sol"><option>UN certified battery packaging</option><option>Heavy duty export packaging</option><option>Returnable packaging</option><option>Design &amp; engineering</option><option>Expendable packaging</option><option>CKD / SKD / CBU</option><option>Onsite packaging</option><option>Not sure yet</option></select></div>
+          <div><label for="e-msg">Tell us about your product and requirements</label><textarea id="e-msg" rows="4"></textarea></div>
+          <button type="submit" class="f-btn-rect f-btn-dark-teal" style="justify-self:start"><span>Send enquiry</span><span class="f-btn-arrow" aria-hidden="true"></span></button>
+          <small style="color:var(--text-muted)">By submitting, you agree to our <a href="./legal.html#privacy" style="text-decoration:underline">privacy policy</a>.</small>
+        </form>
+        <form class="p-form" id="form-careers" hidden>
+          <div class="row"><div><label for="c-name">Full name</label><input id="c-name" required></div><div><label for="c-mail">Email</label><input id="c-mail" type="email" required></div></div>
+          <div class="row"><div><label for="c-tel">Contact number</label><input id="c-tel" type="tel"></div><div><label for="c-area">Area of interest</label><select id="c-area"><option>Design &amp; engineering</option><option>Manufacturing</option><option>Sales &amp; sustainability</option><option>Supply chain &amp; operations</option><option>Open application</option></select></div></div>
+          <div><label for="cv-file">Resume / CV</label><label for="cv-file" style="border:1px dashed var(--rule-form);padding:22px;text-align:center;cursor:pointer;color:var(--text-muted);font-weight:500" id="cv-name">Attach CV (PDF, DOC)</label><input id="cv-file" type="file" accept=".pdf,.doc,.docx" hidden></div>
+          <div><label for="c-msg">Why Econovus?</label><textarea id="c-msg" rows="4"></textarea></div>
+          <button type="submit" class="f-btn-rect f-btn-dark-teal" style="justify-self:start"><span>Submit application</span><span class="f-btn-arrow" aria-hidden="true"></span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="p-section lt alt" id="careers">
+    <div class="p-wrap">
+      <div class="p-head"><div><div class="p-kicker">Careers</div><h2 class="p-h2">Build packaging that makes a difference.</h2></div>
+        <p class="p-lead" style="margin:0">We're a young, fast-moving engineering company founded in Pune in 2019. Values we hire for: professional commitment, respect, integrity, solidarity and teamwork.</p></div>
+      <div class="p-grid c4" id="career-areas"></div>
+      <div style="margin-top:40px"><a class="f-btn-rect f-btn-dark-teal" href="#talk"><span>Apply now</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  </main>
+  <div id="app-footer"></div>
+</body>
+</html>

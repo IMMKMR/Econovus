@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology — Econovus</title>
+  <meta name="description" content="Design-to-cost engineering, AAA board, ESP paper pallets and container optimisation.">
+  <meta name="theme-color" content="#054610">
+  <link rel="icon" type="image/svg+xml" href="./assets/econovus-icon-DfyC2wwD.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+  <script type="module" crossorigin src="./assets/gsap-CvDoa17S.js"></script>
+  <script type="module" crossorigin src="./assets/ecometer-link-C9pSwJY_.js"></script>
+  <script type="module" crossorigin src="./assets/details-vipAcszY.js"></script>
+  <script type="module" crossorigin src="./assets/pages-vbzZxq_-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/ecometer-link-p0BkZLsX.css">
+  <link rel="stylesheet" crossorigin href="./assets/pages-BjorRkmH.css">
+  <link rel="stylesheet" crossorigin href="./assets/client-TpLUTY9E.css">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<script>
+if (location.search.includes('figmaStatic=1')) {
+  const s = document.createElement('style');
+  s.textContent = `
+    #intro-gateway, #traveling-logo-stage { display: none !important; }
+    html, body { overflow: auto !important; height: auto !important; }
+    .v2-chapter, .p-story, .s-story, [class*="chapter"], [class*="pin-spacer"], .pin-spacer {
+      height: auto !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important;
+    }
+    .v2-sticky, .p-story-pin, .s-pin {
+      position: relative !important; top: auto !important; height: auto !important;
+      min-height: 760px !important; padding: 72px 0 !important; overflow: visible !important;
+    }
+    .p-rv, [data-anim], .v2-figures div, .ab-rv, .reveal, .fade-up {
+      opacity: 1 !important; visibility: visible !important; transform: none !important;
+      transition: none !important; animation: none !important;
+    }
+    .v2-plate canvas, .v2-plate img.figma-3d-snap {
+      display: block !important; width: 100% !important; aspect-ratio: 16 / 9 !important; object-fit: cover !important;
+    }
+  `;
+  document.head.appendChild(s);
+
+  const prepStatic = () => {
+    // 1. Force all scroll-reveal elements & counters visible
+    document.querySelectorAll('.p-rv, [data-anim], .ab-rv, .reveal').forEach(el => {
+      el.classList.add('in', 'anim-visible', 'is-visible');
+      el.style.opacity = '1';
+      el.style.visibility = 'visible';
+      el.style.transform = 'none';
+    });
+    document.querySelectorAll('.v2-figures div').forEach(el => el.classList.add('on'));
+    document.querySelectorAll('.v2-steps, .v2-index, .v2-ind-list, #ind-imgs, .p-story-copy').forEach(list => {
+      const first = list.querySelector('li, img, .step');
+      if (first) first.classList.add('on');
+    });
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
+      if (!isNaN(to)) el.textContent = (el.dataset.pre || '') + to.toFixed(dec) + (el.dataset.suf || '');
+    });
+    // Remove GSAP ScrollTrigger pin-spacers height inflation
+    document.querySelectorAll('.pin-spacer').forEach(sp => {
+      sp.style.height = 'auto';
+      sp.style.padding = '0';
+      const child = sp.firstElementChild;
+      if (child) { child.style.position = 'relative'; child.style.transform = 'none'; child.style.inset = 'auto'; }
+    });
+    // 2. Replace every 3D / sequence <canvas> with a crisp static <img>
+    const fallbackMap = [
+      ['fold', './sequences/battery/f_024.webp'],
+      ['board', './sequences/board/f_024.webp'],
+      ['pallet', './sequences/pallets/f_024.webp'],
+      ['pc-seq', './sequences/pallets/f_024.webp'],
+      ['bd-seq', './sequences/board/f_024.webp'],
+      ['ct-seq', './sequences/container/f_024.webp'],
+      ['container', './sequences/container/f_024.webp'],
+      ['sol', './figma/solution-0.png'],
+    ];
+    document.querySelectorAll('canvas').forEach((cv, idx) => {
+      if (cv.dataset.figmaReplaced || cv.id === 'intro-trail-canvas' || cv.id === 'solutions-boxes-canvas') return;
+      const rect = cv.getBoundingClientRect();
+      if (rect.width < 40 || rect.height < 40) return;
+      let src = '';
+      try {
+        const d = cv.toDataURL('image/png');
+        if (d && d.length > 5000) src = d;
+      } catch (e) {}
+      if (!src) {
+        const id = (cv.id + ' ' + (cv.parentElement?.id || '') + ' ' + cv.className).toLowerCase();
+        const hit = fallbackMap.find(([k]) => id.includes(k));
+        src = hit ? hit[1] : ('./figma/solution-' + (idx % 7) + '.png');
+      }
+      const img = document.createElement('img');
+      img.src = src;
+      img.className = (cv.className || '') + ' figma-3d-snap';
+      img.style.cssText = cv.style.cssText + ';width:100%;height:100%;object-fit:contain;display:block;';
+      cv.dataset.figmaReplaced = '1';
+      cv.replaceWith(img);
+    });
+  };
+  window.addEventListener('load', () => {
+    setTimeout(prepStatic, 700);
+    setTimeout(prepStatic, 1600);
+  });
+}
+</script>
+</head>
+<body data-page="technology" class="dk">
+  <div class="s-wipe" id="wipe"><i></i></div>
+  <div id="app-header"></div>
+
+  <main>
+  <section class="s-hero" style="padding-bottom:clamp(60px,7vw,110px)">
+    <div class="p-wrap">
+      <div class="s-eyebrow">04 / Technology</div>
+      <h1 class="s-title">Packaging, <em>engineered</em> like a product.</h1>
+      <p class="s-sub">Packaging is one of India's largest sectors — and still one of the least engineered. Our Design & Engineering vertical changes that with CAD, simulation, material science and a 10-step development process.</p>
+      <div class="s-cta"><a class="f-btn-rect f-btn-lime-white" href="#process"><span>See the process</span><span class="f-btn-arrow" aria-hidden="true"></span></a><a class="f-btn-rect f-btn-aqua-blue" href="#board"><span>Peek inside the board</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <section class="p-section">
+    <div class="p-wrap"><div class="p-grid c3">
+      <div class="p-stat p-rv"><b data-count="3" data-suf="">0</b><span>Technology platforms built in-house</span></div>
+      <div class="p-stat p-rv"><b data-count="8" data-suf="">0</b><span>In-house packaging innovations</span></div>
+      <div class="p-stat p-rv"><b data-count="10" data-suf="">0</b><span>Steps in our development process</span></div></div></div>
+  </section>
+
+  <section class="p-section lt" id="platforms">
+    <div class="p-wrap">
+      <div class="p-head"><h2 class="p-h2">Technology that controls, protects and measures.</h2>
+        <p class="p-lead" style="margin:0">Three in-house platforms run our CKD operations, keep lithium-ion batteries safe and track carbon.</p></div>
+      <div class="cl-platforms" data-c="platforms"></div>
+    </div>
+  </section>
+
+  <section class="p-section sage" id="board">
+    <div class="p-wrap"><div class="p-grid c2" style="align-items:center">
+      <div><div class="s-card" style="margin:0;width:100%"><canvas id="bd-seq"></canvas><span class="badge">AAA board · 7 layers</span></div></div>
+      <div><div class="p-kicker">Material technology</div><h2 class="p-h2">The AAA board: seven layers of strength.</h2>
+        <p class="p-lead">A 7-layer, 15 mm corrugated board with 2000+ GSM — carrying roughly 2 tonnes static and 1.3 tonnes dynamic load — replaces wooden packaging without the fumigation, splinters or weight.</p>
+        <div class="p-grid c2" style="margin-top:30px;gap:0"><div class="p-spec"><small>Bursting strength</small><b>32 kg/cm²</b></div><div class="p-spec"><small>ECT</small><b>21 kN/m</b></div><div class="p-spec"><small>Moisture</small><b>7–10%</b></div><div class="p-spec"><small>Thickness</small><b>15 mm</b></div></div></div>
+    </div></div>
+  </section>
+
+  <section class="p-section lt" id="process">
+    <div class="p-wrap">
+      <div class="p-head"><div><div class="p-kicker">ENPDP</div><h2 class="p-h2">Econovus New Packaging Development Process.</h2></div>
+        <p class="p-lead" style="margin:0">Ten steps from brief to SOVP — built around five design pillars: technical performance, cost, regulatory compliance, resource optimisation and sustainability.</p></div>
+      <div class="p-steps" id="enpdp"></div>
+    </div>
+  </section>
+
+  <section class="p-section dark" id="testing">
+    <div class="p-wrap"><div class="p-grid c2" style="align-items:center">
+      <div class="s-card" style="margin:0;width:100%"><img src="./figma/about-validation.png" alt="Econovus packaging validation" style="width:100%;height:100%;object-fit:cover"><span class="badge">Validation lab · Pune</span></div>
+      <div><div class="p-kicker">Packaging testing</div><h2 class="p-h2">Proven before it ships.</h2>
+        <p class="p-lead">Simulation and physical trials validate every design against real transport profiles — drop, stack, vibration and moisture — before volume production begins.</p>
+        <ul class="p-list" style="margin-top:26px"><li>FEA across multiple load cases, including real-world usage patterns</li><li>Box compression, drop and vibration testing</li><li>Edge-crush, burst and moisture testing</li><li>Trials with the end user before volume production</li></ul></div>
+    </div></div>
+  </section>
+
+  <section class="p-section lt" id="innovations">
+    <div class="p-wrap">
+      <div class="p-head"><h2 class="p-h2">Our own answers to wood, foam and plastic.</h2>
+        <p class="p-lead" style="margin:0">Developed in-house and protected by registered designs and patent filings.</p></div>
+      <div class="cl-innov" data-c="innovations"></div>
+    </div>
+  </section>
+
+  <section class="p-section dark patent-band" id="patent">
+    <div class="p-wrap">
+      <div class="patent-grid">
+        <div class="p-rv">
+          <div class="p-kicker">Intellectual property · Design No. 350011-001</div>
+          <h2 class="p-h2">Patented Design.</h2>
+          <p class="p-lead">Innovation and Technology is a foundational pillar of Econovus. Our design team blends Design Thinking, Cost Optimisation and Sustainability deeply into every packaging system.</p>
+          <p class="p-lead" style="margin-top:16px">Econovus holds an official Patent — Design Registration for the <strong style="color:#fff;font-weight:500">ESP Paper Pallet</strong>, demonstrating our commitment to measurable, defensible innovation.</p>
+          <div class="p-grid c2" style="margin-top:28px;gap:0">
+            <div class="p-spec"><small>Design No.</small><b>350011-001</b></div>
+            <div class="p-spec"><small>Class</small><b>09-08 · Paper Pallet</b></div>
+            <div class="p-spec"><small>Registered</small><b>23 Sep 2021</b></div>
+            <div class="p-spec"><small>Authority</small><b>Patent Office, India</b></div>
+          </div>
+          <ul class="p-list" style="margin-top:26px">
+            <li>Design-to-Cost methodology &amp; sustainable material selection</li>
+            <li>Robust 10-step Econovus New Packaging Development Process (ENPDP)</li>
+            <li>Co-Design &amp; Co-Innovation with customer engineering teams</li>
+          </ul>
+        </div>
+        <figure class="patent-frame p-rv">
+          <div class="patent-mat">
+            <img src="./client/patent-paper-pallet.webp" alt="Government of India Patent Office Certificate of Registration of Design No. 350011-001 for Paper Pallet — Econovus Packaging Pvt Ltd" loading="lazy">
+          </div>
+          <figcaption><span>Certificate of Registration of Design</span><small>Intellectual Property India · Original</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section lt alt" id="container">
+    <div class="p-wrap"><div class="p-grid c2" style="align-items:center">
+      <div><div class="p-kicker">Container optimisation</div><h2 class="p-h2">Every cubic metre, accounted for.</h2>
+        <p class="p-lead">We design to the container, not just the product — maximising load and utilisation by transport mode so you ship more goods and less air.</p>
+        <ul class="p-list" style="margin-top:26px"><li>ISPM-15, ISO, ASTM and customer-standard compliance</li><li>Design-to-cost and co-innovation with your engineers</li><li>Dedicated design team supporting clients 24×7</li><li>Registered design for the ESP paper pallet</li></ul></div>
+      <div class="ct-stage">
+        <div class="s-card" style="margin:0;width:100%"><canvas id="ct-seq"></canvas></div>
+        <div class="ct-read">
+          <div class="ct-meta"><span>Container volume utilised</span><div class="ct-track"><i id="ct-bar"></i></div></div>
+          <div class="ct-val"><b id="ct-out">0%</b><span>full</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="p-cta-band"><div class="p-wrap"><h3 class="p-rv">Bring us your hardest-to-pack product.</h3><a class="f-btn-rect f-btn-lime-white" href="./contact.html"><span>Talk to our engineers</span><span class="f-btn-arrow" aria-hidden="true"></span></a></div></section>
+  </main>
+  <div id="app-footer"></div>
+</body>
+</html>
